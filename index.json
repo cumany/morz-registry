@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1795950778646,
+  "updatedAt": 1796042167731,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -139,6 +139,31 @@
   ],
   "themes": [
     {
+      "id": "catppuccin",
+      "name": "Catppuccin",
+      "description": "Catppuccin theme for Morz with Latte, Frappé, Macchiato, and Mocha palette variants.",
+      "author": "Huajin",
+      "repo": "xhuajin/morz-catppuccin",
+      "version": "1.0.2",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "9a7f8f4a01030956e49e8c3acc887655a20a1f9fd7871c7812d3680334f227fc"
+      },
+      "stars": 0,
+      "pushedAt": "2026-11-29T12:50:55Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.png",
+      "commit": "744b8e6a926137ea00c6a8ee4a05ed17e059036d",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Catppuccin"
+    },
+    {
       "id": "blue-topaz",
       "name": "蓝托帕石",
       "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
@@ -163,31 +188,6 @@
         "dark"
       ],
       "nameEn": "Blue Topaz"
-    },
-    {
-      "id": "catppuccin",
-      "name": "Catppuccin",
-      "description": "Catppuccin theme for Morz with Latte, Frappé, Macchiato, and Mocha palette variants.",
-      "author": "Huajin",
-      "repo": "xhuajin/morz-catppuccin",
-      "version": "1.0.1",
-      "permissions": [],
-      "sha256": {
-        "theme.css": "42862883e90eedd83c26f182021e3aba62e325de92edf720483a58ca8854ee20"
-      },
-      "stars": 0,
-      "pushedAt": "2026-11-29T01:55:38Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "preview": "preview.png",
-      "commit": "674940e64ee013a3c2ebd8a91c6e78162dd18336",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "nameEn": "Catppuccin"
     }
   ]
 }
