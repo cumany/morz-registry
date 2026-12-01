@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796042167731,
+  "updatedAt": 1796155586211,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
       "name": "日历与任务 Calendar & Tasks",
-      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回。",
+      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；界面跟随 Morz 中英文自动切换。",
       "author": "PKMer",
       "repo": "juestchaos/morz-calendar-task",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "permissions": [
         "vault:read",
         "vault:write",
@@ -19,16 +19,16 @@
         "editor:insert"
       ],
       "sha256": {
-        "main.js": "acb32ac5deb1ebf4ecd9b043c594b828f1c81491a515a39381722ac3a29363dd"
+        "main.js": "f44632ec4fb2fc6ae44b7ba05943a278d65150032204a3e91f9fc10b6018dda0"
       },
       "stars": 0,
-      "pushedAt": "2026-11-27T06:03:04Z",
+      "pushedAt": "2026-12-01T02:40:02Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v0.3.4",
+      "tag": "v0.3.5",
       "main": "main.js"
     },
     {
