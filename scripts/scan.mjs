@@ -82,8 +82,14 @@ async function readRepoFile(repo, ref, path) {
   const response = await fetch(`${API}/repos/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`, { headers: HEADERS });
   if (!response.ok) return null;
   const json = await response.json();
-  if (json.encoding !== "base64" || json.size > MAX_MAIN_BYTES) return null;
-  return Buffer.from(json.content, "base64").toString("utf8");
+  if (json.size > MAX_MAIN_BYTES) return null;
+  if (json.encoding === "base64") return Buffer.from(json.content, "base64").toString("utf8");
+  // GitHub's contents API omits the body for files over 1 MB (encoding "none").
+  // Self-contained themes can exceed that once fonts/textures are inlined; read the blob.
+  if (!json.sha) return null;
+  const blob = await gh(`/repos/${repo}/git/blobs/${json.sha}`);
+  if (blob.encoding !== "base64" || typeof blob.content !== "string") return null;
+  return Buffer.from(blob.content, "base64").toString("utf8");
 }
 
 function sha256(text) {
