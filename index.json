@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796264713628,
+  "updatedAt": 1796265181906,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -138,6 +138,32 @@
     }
   ],
   "themes": [
+    {
+      "id": "morz-gray-paper",
+      "name": "灰纸",
+      "description": "第三方亮色主题：灰纸、透印、宋体；三张纸分别联动冷/暖侧栏与强调色。",
+      "author": "Morz",
+      "repo": "cumany/morz-gray-paper",
+      "version": "1.1.0",
+      "minAppVersion": "0.3.0",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "07a26baea5a5c498f418a625fc58a56d0a7d65388fdb1157cd77af73d7c07a57"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-03T02:23:32Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.webp",
+      "tag": "v1.1.0",
+      "modes": [
+        "light"
+      ],
+      "nameEn": "Gray Paper",
+      "changelog": "1.1.0：三张新纸面；换纸联动侧栏、标题栏、代码块与强调色；浮动/贴边大纲面板铺纸，激活行中性灰。"
+    },
     {
       "id": "catppuccin",
       "name": "Catppuccin",
