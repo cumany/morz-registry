@@ -1,65 +1,65 @@
 {
-  "generatedAt": "2026-12-01T20:06:26.212Z",
+  "generatedAt": "2026-12-03T01:16:25.472Z",
   "log": [
     {
       "level": "WARN",
       "repo": "ai",
       "message": "LLM_API_KEY 未配置：本次只做确定性校验，review.status=skipped",
-      "at": "2026-12-01T20:06:19.343Z"
+      "at": "2026-12-03T01:16:19.687Z"
     },
     {
       "level": "INFO",
       "repo": "morz-plugin",
       "message": "发现 5 个仓库",
-      "at": "2026-12-01T20:06:19.969Z"
+      "at": "2026-12-03T01:16:20.288Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-calendar-task",
       "message": "v0.3.5 @ v0.3.5 · AI skipped",
-      "at": "2026-12-01T20:06:20.663Z"
+      "at": "2026-12-03T01:16:21.192Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-ribbon-style-toolbar",
       "message": "v0.1.5 @ v0.1.5 · AI skipped",
-      "at": "2026-12-01T20:06:21.472Z"
+      "at": "2026-12-03T01:16:21.792Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-folder-icons",
       "message": "v1.0.1 @ v1.0.1 · AI skipped",
-      "at": "2026-12-01T20:06:22.280Z"
+      "at": "2026-12-03T01:16:22.361Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-smart-filter",
       "message": "v1.0.0 @ v1.0.0 · AI skipped",
-      "at": "2026-12-01T20:06:22.923Z"
+      "at": "2026-12-03T01:16:22.958Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-reading-progress",
       "message": "v1.0.0 @ v1.0.0 · AI skipped",
-      "at": "2026-12-01T20:06:23.832Z"
+      "at": "2026-12-03T01:16:23.597Z"
     },
     {
       "level": "INFO",
       "repo": "morz-theme",
       "message": "发现 2 个仓库",
-      "at": "2026-12-01T20:06:24.241Z"
+      "at": "2026-12-03T01:16:23.899Z"
     },
     {
       "level": "INCLUDE",
       "repo": "xhuajin/morz-catppuccin",
-      "message": "v1.0.2 @ 744b8e6a926137ea00c6a8ee4a05ed17e059036d · AI skipped",
-      "at": "2026-12-01T20:06:25.299Z"
+      "message": "v1.0.3 @ e42f2fecc169fbfb3299d9be74e088952ca30155 · AI skipped",
+      "at": "2026-12-03T01:16:24.795Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-bluetopaz",
       "message": "v1.0.2 @ v1.0.2 · AI skipped",
-      "at": "2026-12-01T20:06:26.211Z"
+      "at": "2026-12-03T01:16:25.471Z"
     }
   ],
   "counts": {

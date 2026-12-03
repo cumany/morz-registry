@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796155586211,
+  "updatedAt": 1796260585471,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -144,19 +144,19 @@
       "description": "Catppuccin theme for Morz with Latte, Frappé, Macchiato, and Mocha palette variants.",
       "author": "Huajin",
       "repo": "xhuajin/morz-catppuccin",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "permissions": [],
       "sha256": {
-        "theme.css": "9a7f8f4a01030956e49e8c3acc887655a20a1f9fd7871c7812d3680334f227fc"
+        "theme.css": "03d7ef59065afc44d4dc11ed7cd9915d73368556b6acbd49a16af25f540e8522"
       },
       "stars": 0,
-      "pushedAt": "2026-11-29T12:50:55Z",
+      "pushedAt": "2026-12-02T16:10:52Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.png",
-      "commit": "744b8e6a926137ea00c6a8ee4a05ed17e059036d",
+      "commit": "e42f2fecc169fbfb3299d9be74e088952ca30155",
       "modes": [
         "light",
         "dark"
