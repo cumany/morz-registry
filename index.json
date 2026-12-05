@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796445647175,
+  "updatedAt": 1796448605847,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -144,25 +144,25 @@
       "description": "第三方亮色主题：灰纸、透印、宋体；三张纸分别联动冷/暖侧栏与强调色。",
       "author": "Morz",
       "repo": "cumany/morz-gray-paper",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "minAppVersion": "0.3.0",
       "permissions": [],
       "sha256": {
-        "theme.css": "4e0026e9298578a74fa678f6f4a24562377b932e8e5ac8f1acbfba6e138b6b8d"
+        "theme.css": "a7b27baf32c813fa691a1b36417d221b7dba5b11ed6a51a062cdbe69ceb3c9cd"
       },
       "stars": 0,
-      "pushedAt": "2026-12-05T04:40:25Z",
+      "pushedAt": "2026-12-05T05:29:41Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.webp",
-      "tag": "v1.1.1",
+      "tag": "v1.1.2",
       "modes": [
         "light"
       ],
       "nameEn": "Gray Paper",
-      "changelog": "1.1.1：移动端标题栏和顶部安全区跟随纸面，不再与状态栏纯色一致；桌面端保持纸面标题栏。"
+      "changelog": "1.1.2：分屏两栏共用同一张纸，活动栏/标签栏不再铺纯色底，只留焦点线；移动端标题栏与安全区继续跟随纸面。"
     },
     {
       "id": "catppuccin",
