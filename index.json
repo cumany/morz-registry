@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796448605847,
+  "updatedAt": 1796458730086,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -144,25 +144,25 @@
       "description": "第三方亮色主题：灰纸、透印、宋体；三张纸分别联动冷/暖侧栏与强调色。",
       "author": "Morz",
       "repo": "cumany/morz-gray-paper",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "minAppVersion": "0.3.0",
       "permissions": [],
       "sha256": {
-        "theme.css": "a7b27baf32c813fa691a1b36417d221b7dba5b11ed6a51a062cdbe69ceb3c9cd"
+        "theme.css": "3cc709f74f1ddc3cbabcfa28592aa50738d0d0eb8422b15dfff88a4f5faf4527"
       },
       "stars": 0,
-      "pushedAt": "2026-12-05T05:29:41Z",
+      "pushedAt": "2026-12-05T08:18:25Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.webp",
-      "tag": "v1.1.2",
+      "tag": "v1.1.3",
       "modes": [
         "light"
       ],
       "nameEn": "Gray Paper",
-      "changelog": "1.1.2：分屏两栏共用同一张纸，活动栏/标签栏不再铺纯色底，只留焦点线；移动端标题栏与安全区继续跟随纸面。"
+      "changelog": "1.1.3：补齐四/五/六级标题字号，h1–h6 逐级递减；不再受编辑器默认 h4/h5/h6 尺寸影响。"
     },
     {
       "id": "catppuccin",
