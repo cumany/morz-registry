@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796646057178,
+  "updatedAt": 1796737640768,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
       "name": "日历与任务 Calendar & Tasks",
-      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；界面跟随 Morz 中英文自动切换。",
+      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；界面跟随 Morz 中英文自动切换。",
       "author": "PKMer",
       "repo": "juestchaos/morz-calendar-task",
-      "version": "0.3.5",
+      "version": "0.3.7",
       "permissions": [
         "vault:read",
         "vault:write",
@@ -19,17 +19,44 @@
         "editor:insert"
       ],
       "sha256": {
-        "main.js": "f44632ec4fb2fc6ae44b7ba05943a278d65150032204a3e91f9fc10b6018dda0"
+        "main.js": "9a7fb9076b463881ba432bf5fb9c50f9e653e086acc95b808e28bcc7085dbef0"
       },
       "stars": 0,
-      "pushedAt": "2026-12-01T02:40:02Z",
+      "pushedAt": "2026-12-08T05:47:38Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v0.3.5",
+      "tag": "v0.3.7",
       "main": "main.js"
+    },
+    {
+      "id": "morz.side-by-side-diff",
+      "name": "Side-by-side diff",
+      "description": "Compare two notes or a local text file side by side, line by line, with optional weak-difference filtering.",
+      "author": "Morz",
+      "repo": "cumany/morz-side-by-side-diff",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "f5ce9927eacc1f54f8b04f15c8368ce6d8154f5f506b05f5c166a2a1c7daad44"
+      },
+      "stars": 0,
+      "downloads": 7,
+      "pushedAt": "2026-12-08T01:16:45Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
     },
     {
       "id": "morz-ribbon",
