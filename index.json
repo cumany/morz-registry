@@ -1,8 +1,37 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796737640768,
+  "updatedAt": 1796830923895,
   "plugins": [
+    {
+      "id": "morz-ribbon",
+      "name": "Ribbon 工具栏",
+      "description": "把单行格式栏重排为两行分组 Ribbon，启用即隐藏原生格式栏，窄屏自动折叠",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-ribbon-style-toolbar",
+      "version": "0.1.5",
+      "minAppVersion": "0.3.0",
+      "permissions": [
+        "workspace",
+        "views",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "vault:write"
+      ],
+      "sha256": {
+        "main.js": "39b626e0a0b178791c4c4c159bf0424f6c70cbcf53a5b83f0d6e6c4baf08c50f"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-09T07:18:12Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.5",
+      "main": "main.js"
+    },
     {
       "id": "morz-calendar-tasks",
       "name": "日历与任务 Calendar & Tasks",
@@ -57,35 +86,6 @@
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
-    },
-    {
-      "id": "morz-ribbon",
-      "name": "Ribbon 工具栏",
-      "description": "把单行格式栏重排为两行分组 Ribbon，启用即隐藏原生格式栏，窄屏自动折叠",
-      "author": "PKMer",
-      "repo": "juestchaos/morz-ribbon-style-toolbar",
-      "version": "0.1.5",
-      "minAppVersion": "0.3.0",
-      "permissions": [
-        "workspace",
-        "views",
-        "editor:insert",
-        "editor:direct",
-        "settings",
-        "vault:write"
-      ],
-      "sha256": {
-        "main.js": "39b626e0a0b178791c4c4c159bf0424f6c70cbcf53a5b83f0d6e6c4baf08c50f"
-      },
-      "stars": 0,
-      "pushedAt": "2026-11-27T04:12:37Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.1.5",
-      "main": "main.js"
     },
     {
       "id": "folder-icons",
