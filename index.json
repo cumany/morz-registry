@@ -1,8 +1,87 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796830923895,
+  "updatedAt": 1796923644512,
   "plugins": [
+    {
+      "id": "morz.title-filename",
+      "name": "Title and filename",
+      "description": "One title per document: use the first H1 when it exists, otherwise the file name, and rename the file when the H1 changes",
+      "author": "虑得先生",
+      "repo": "6dooo/morz-title-filename",
+      "version": "1.1.0",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "0f1231fa6bd52478295d868a01f4dd5af427443501fa6ce20eb8b88cd290d76a"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-10T04:45:47Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.1.0",
+      "main": "main.js"
+    },
+    {
+      "id": "smart-filter",
+      "name": "智能筛选",
+      "description": "按目录/标签/frontmatter 条件筛选全库文件，表格/列表/画廊视图，支持分页、结果内快速筛选、排序、选列与预设；frontmatter 标量可直接就地编辑。",
+      "author": "Morz",
+      "repo": "cumany/morz-smart-filter",
+      "version": "1.0.1",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "fa03990a316fd7cafde74f2aa9db0746855638f8b84ad39cc87e13e20a44591e"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-09T22:39:56Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.1"
+    },
+    {
+      "id": "morz.reading-progress",
+      "name": "Reading progress",
+      "description": "Show reading progress and remaining time in the status bar.",
+      "author": "Morz",
+      "repo": "cumany/morz-reading-progress",
+      "version": "1.0.1",
+      "permissions": [
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "e09722ad97a9e793d9d7215b216426a09c44c684a3247cba0a662814bcfbc6c3"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-09T22:39:37Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.1"
+    },
     {
       "id": "morz-ribbon",
       "name": "Ribbon 工具栏",
@@ -112,56 +191,6 @@
       },
       "icon": "icon-128.svg",
       "tag": "v1.0.1"
-    },
-    {
-      "id": "smart-filter",
-      "name": "智能筛选",
-      "description": "按目录/标签/frontmatter 条件筛选全库文件，表格/列表/画廊视图，支持分页、结果内快速筛选、排序、选列与预设；frontmatter 标量可直接就地编辑。",
-      "author": "Morz",
-      "repo": "cumany/morz-smart-filter",
-      "version": "1.0.0",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "fa03990a316fd7cafde74f2aa9db0746855638f8b84ad39cc87e13e20a44591e"
-      },
-      "stars": 0,
-      "downloads": 4,
-      "pushedAt": "2026-11-14T00:18:37Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "tag": "v1.0.0"
-    },
-    {
-      "id": "morz.reading-progress",
-      "name": "阅读进度",
-      "description": "在状态栏显示当前文档的阅读进度和剩余时间。",
-      "author": "Morz",
-      "repo": "cumany/morz-reading-progress",
-      "version": "1.0.0",
-      "permissions": [
-        "workspace",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "69d1fe5bfb7335bd0ea9548383f36c08af6190894ca705f3bf7bcd75061ba4a6"
-      },
-      "stars": 0,
-      "downloads": 5,
-      "pushedAt": "2026-11-13T18:57:12Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "v1.0.0"
     }
   ],
   "themes": [
