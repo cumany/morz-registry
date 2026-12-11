@@ -1,8 +1,39 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1796923644512,
+  "updatedAt": 1797015062460,
   "plugins": [
+    {
+      "id": "morz-translate",
+      "name": "墨译 InkTrans",
+      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+      "author": "ChaoQiezi",
+      "repo": "ChaoQiezi/morz-inktrans",
+      "version": "2.2.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "http",
+        "views"
+      ],
+      "sha256": {
+        "main.js": "2485e80ee3ee1f673fa6cb00cbeab1fcf1b68a116917dfb9dd64ab63afa97ccc"
+      },
+      "stars": 1,
+      "downloads": 2,
+      "pushedAt": "2026-12-11T08:41:12Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v2.2.0",
+      "main": "main.js",
+      "changelog": "v2.2.0: 新增学术 PDF 句中断行自动合并、同语自动互译（第二目标语言）、翻译历史一键导出 Markdown 笔记，并补齐桌面端词典与音频请求头。"
+    },
     {
       "id": "morz.title-filename",
       "name": "Title and filename",
@@ -29,6 +60,34 @@
       },
       "icon": "icon.svg",
       "tag": "v1.1.0",
+      "main": "main.js"
+    },
+    {
+      "id": "morz-neovim",
+      "name": "Morz Neovim",
+      "description": "Use a real Neovim for source-mode editing in Morz",
+      "author": "morz-neovim contributors",
+      "repo": "Immortal-Sty/morz-neovim",
+      "version": "0.1.1",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "tools",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "596aee10313432756410f9503961d493412fc611151c9d8a7300ee3cbc20c545"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-10T01:53:56Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "tag": "v0.1.1",
       "main": "main.js"
     },
     {
