@@ -96,6 +96,15 @@ function sha256(text) {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
+/** manifest 的 nameI18n/descriptionI18n → 索引条目；空表按缺失处理。 */
+function localizedMap(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const out = Object.fromEntries(
+    Object.entries(value).filter(([, text]) => typeof text === "string" && text.trim()),
+  );
+  return Object.keys(out).length ? out : undefined;
+}
+
 /** 校验 manifest；返回 { ok, errors, warnings, manifest }。主题无 sdk 字段，插件必须 sdk:1。 */
 function validateManifest(raw, repo, kind) {
   const errors = [];
@@ -110,6 +119,10 @@ function validateManifest(raw, repo, kind) {
   if (!manifest.name) errors.push("name 缺失");
   if (!/^v?\d+\.\d+\.\d+/.test(String(manifest.version ?? ""))) errors.push("version 缺失或非 semver");
   if (kind === "plugins" && manifest.sdk !== 1) errors.push("sdk 必须为 1");
+  // 规范要求中文界面至少有中文名/说明（见 llm.md / PLUGIN-SDK.md）；只提示不排除，
+  // 避免存量插件因为缺译文突然从市场消失。
+  if (!manifest.nameI18n?.zh) warnings.push("nameI18n.zh 缺失，中文市场会显示英文名");
+  if (!manifest.descriptionI18n?.zh) warnings.push("descriptionI18n.zh 缺失，中文市场会显示英文说明");
   const permissions = Array.isArray(manifest.permissions) ? manifest.permissions : [];
   for (const permission of permissions) {
     if (typeof permission !== "string") errors.push("permissions 必须是字符串数组");
@@ -206,10 +219,14 @@ async function scanKind(kind, topic, previous) {
       const icon = kind === "plugins" ? pickExisting(manifest.icon, ICON_CANDIDATES) : undefined;
       const preview = kind === "themes" ? pickExisting(manifest.preview, PREVIEW_CANDIDATES) : undefined;
 
+      const nameI18n = localizedMap(manifest.nameI18n);
+      const descriptionI18n = localizedMap(manifest.descriptionI18n);
       const entry = {
         id: String(manifest.id),
         name: String(manifest.name ?? manifest.id),
         description: String(manifest.description ?? "").slice(0, MAX_CHANGELOG),
+        ...(nameI18n ? { nameI18n } : {}),
+        ...(descriptionI18n ? { descriptionI18n } : {}),
         author: String(manifest.author ?? repo.owner.login),
         repo: fullName,
         version: String(manifest.version),
