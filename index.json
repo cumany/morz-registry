@@ -1,12 +1,20 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797015062460,
+  "updatedAt": 1797045934580,
   "plugins": [
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
       "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+      "nameI18n": {
+        "zh": "墨译",
+        "en": "InkTrans"
+      },
+      "descriptionI18n": {
+        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
+      },
       "author": "ChaoQiezi",
       "repo": "ChaoQiezi/morz-inktrans",
       "version": "2.2.0",
@@ -38,6 +46,12 @@
       "id": "morz.title-filename",
       "name": "Title and filename",
       "description": "One title per document: use the first H1 when it exists, otherwise the file name, and rename the file when the H1 changes",
+      "nameI18n": {
+        "zh": "主标题与文件名"
+      },
+      "descriptionI18n": {
+        "zh": "主标题二选一：有一级标题就用它并隐去文件名标题，没有才用文件名；改一级标题同步改文件名"
+      },
       "author": "虑得先生",
       "repo": "6dooo/morz-title-filename",
       "version": "1.1.0",
@@ -66,6 +80,12 @@
       "id": "morz-neovim",
       "name": "Morz Neovim",
       "description": "Use a real Neovim for source-mode editing in Morz",
+      "nameI18n": {
+        "zh": "Morz Neovim"
+      },
+      "descriptionI18n": {
+        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
+      },
       "author": "morz-neovim contributors",
       "repo": "Immortal-Sty/morz-neovim",
       "version": "0.1.1",
@@ -121,6 +141,12 @@
       "id": "morz.reading-progress",
       "name": "Reading progress",
       "description": "Show reading progress and remaining time in the status bar.",
+      "nameI18n": {
+        "zh": "阅读进度"
+      },
+      "descriptionI18n": {
+        "zh": "在状态栏显示当前文档的阅读进度和剩余时间。"
+      },
       "author": "Morz",
       "repo": "cumany/morz-reading-progress",
       "version": "1.0.1",
@@ -202,6 +228,12 @@
       "id": "morz.side-by-side-diff",
       "name": "Side-by-side diff",
       "description": "Compare two notes or a local text file side by side, line by line, with optional weak-difference filtering.",
+      "nameI18n": {
+        "zh": "文本并排比较"
+      },
+      "descriptionI18n": {
+        "zh": "把两篇笔记或一个本地文本文件按源码逐行并排比较，可忽略行尾空白、空行等弱差异。"
+      },
       "author": "Morz",
       "repo": "cumany/morz-side-by-side-diff",
       "version": "1.0.0",
