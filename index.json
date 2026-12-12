@@ -1,8 +1,43 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797045934580,
+  "updatedAt": 1797096619968,
   "plugins": [
+    {
+      "id": "morz-neovim",
+      "name": "Morz Neovim",
+      "description": "Use a real Neovim for source-mode editing in Morz",
+      "nameI18n": {
+        "zh": "Morz Neovim"
+      },
+      "descriptionI18n": {
+        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
+      },
+      "author": "morz-neovim contributors",
+      "repo": "Immortal-Sty/morz-neovim",
+      "version": "0.3.0",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "tools",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "74aebadce6ea561c626903a6d6b6c546d129b2c1a474242143b411d80d0c775d"
+      },
+      "stars": 1,
+      "pushedAt": "2026-12-12T14:37:02Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.3.0",
+      "main": "main.js"
+    },
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
@@ -74,40 +109,6 @@
       },
       "icon": "icon.svg",
       "tag": "v1.1.0",
-      "main": "main.js"
-    },
-    {
-      "id": "morz-neovim",
-      "name": "Morz Neovim",
-      "description": "Use a real Neovim for source-mode editing in Morz",
-      "nameI18n": {
-        "zh": "Morz Neovim"
-      },
-      "descriptionI18n": {
-        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
-      },
-      "author": "morz-neovim contributors",
-      "repo": "Immortal-Sty/morz-neovim",
-      "version": "0.1.1",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "tools",
-        "workspace",
-        "editor:insert",
-        "editor:direct",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "596aee10313432756410f9503961d493412fc611151c9d8a7300ee3cbc20c545"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-10T01:53:56Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "tag": "v0.1.1",
       "main": "main.js"
     },
     {
