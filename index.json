@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797096619968,
+  "updatedAt": 1797180648079,
   "plugins": [
     {
       "id": "morz-neovim",
@@ -15,7 +15,7 @@
       },
       "author": "morz-neovim contributors",
       "repo": "Immortal-Sty/morz-neovim",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "minAppVersion": "0.3.16",
       "permissions": [
         "tools",
@@ -26,16 +26,16 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "74aebadce6ea561c626903a6d6b6c546d129b2c1a474242143b411d80d0c775d"
+        "main.js": "c1869c025fe1e55d46ded54d5877b53dd5813a036d89b3581afe5669e211477f"
       },
       "stars": 1,
-      "pushedAt": "2026-12-12T14:37:02Z",
+      "pushedAt": "2026-12-13T09:17:54Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v0.3.0",
+      "tag": "v0.3.2",
       "main": "main.js"
     },
     {
@@ -287,6 +287,31 @@
   ],
   "themes": [
     {
+      "id": "wallpaper-engine",
+      "name": "壁纸引擎",
+      "description": "多款壁纸，随心切换",
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-theme",
+      "version": "1.0.0",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "f48697a07d95f0f7ce4500cbe97dd08423ce2092bb7007c2951fcaaf53d1a471"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-13T11:33:40Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.png",
+      "commit": "991319e531cec5e8f42d95899e655ada3d9721b6",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Wallpaper Engine"
+    },
+    {
       "id": "morz-gray-paper",
       "name": "灰纸",
       "description": "第三方亮色主题：灰纸、透印、宋体；三张纸分别联动冷/暖侧栏与强调色。",
@@ -349,7 +374,7 @@
         "theme.css": "52b795c9ff8180bc853635107b26d949ca3d0a4ee9e9984d20a8442d7ab49889"
       },
       "stars": 0,
-      "downloads": 2,
+      "downloads": 3,
       "pushedAt": "2026-11-29T04:50:59Z",
       "trust": "community",
       "review": {
