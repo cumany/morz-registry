@@ -1,8 +1,101 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797271767194,
+  "updatedAt": 1797373378636,
   "plugins": [
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "9456f9bcefc18ea45522915bc5bd4d7b19fbb65171a0186f8742d600e3213861"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-15T19:30:39Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "commit": "c7757ab2f125f88e84c60943a36dfc179eec04ed"
+    },
+    {
+      "id": "morz.zh-segmenter",
+      "name": "Chinese segmentation",
+      "description": "More accurate Chinese word boundaries for Ctrl+B, Ctrl+Arrow and double-click word selection, powered by a bundled segmentit dictionary.",
+      "nameI18n": {
+        "zh": "中文分词"
+      },
+      "descriptionI18n": {
+        "zh": "为 Ctrl+B、Ctrl+方向键和双击选词提供更准确的中文分词（内置 segmentit 词典，不增加主包体积）。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-zh-segmenter",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.18",
+      "permissions": [
+        "editor:word-segmenter",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "2bf0d2ed3444b6e2d8f61d402eeecbceece04aabe75cb34e4d9ef600ffeb9bdd"
+      },
+      "stars": 0,
+      "downloads": 8,
+      "pushedAt": "2026-12-15T13:35:35Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
+    },
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.1",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "f04979701bd7f1316a44dbe2b25364ca36d642f9bede44bc7805bbfbac370c50"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-15T12:41:52Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.1"
+    },
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
@@ -30,7 +123,7 @@
       "sha256": {
         "main.js": "29f327445b050ba124e2de184503525475056ed2bfca3ca8c2566681a1c85bd4"
       },
-      "stars": 1,
+      "stars": 2,
       "downloads": 1,
       "pushedAt": "2026-12-14T02:53:39Z",
       "trust": "community",
@@ -41,37 +134,6 @@
       "tag": "v2.2.1",
       "main": "main.js",
       "changelog": "v2.2.1: 修复弹窗在屏幕底部/边缘越界不可见问题；新增短句紧凑、长段舒展的分档自适应尺寸；新增译文 LaTeX 公式与 Markdown 富渲染；彻底拦截点击图片/公式/链接/代码块时的误弹窗。"
-    },
-    {
-      "id": "morz.weather",
-      "name": "Weather",
-      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
-      "nameI18n": {
-        "zh": "天气"
-      },
-      "descriptionI18n": {
-        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.0",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "settings",
-        "http"
-      ],
-      "sha256": {
-        "main.js": "a981b0c5d96f2b8c0f694f372a2fefe0ad4ee164cafec641ac9226f6986758e6"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-13T21:43:53Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.0"
     },
     {
       "id": "morz-neovim",
@@ -323,19 +385,19 @@
       "description": "多款壁纸，随心切换",
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "permissions": [],
       "sha256": {
-        "theme.css": "37e60ea9bb49ae8462985406ebc3a58e68dc10c060f244b21b845dc973f9286a"
+        "theme.css": "3eae22eda2998f677734db3e3554d24be3b724eeb6e8395310e4aabf7535a52a"
       },
       "stars": 0,
-      "pushedAt": "2026-12-14T15:28:40Z",
+      "pushedAt": "2026-12-15T08:55:48Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.png",
-      "commit": "d909823e01eb74e2c4deff7400a6c29375d47ca6",
+      "commit": "7ce756a3cd9e9fd685c26744c1a24f6832a33ffa",
       "modes": [
         "light",
         "dark"
