@@ -1,8 +1,42 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797373378636,
+  "updatedAt": 1797428982644,
   "plugins": [
+    {
+      "id": "easy-note-font",
+      "name": "Easy Note Fonts",
+      "description": "Easily change fonts: whole-note font via yaml frontmatter, inline font via selection menu; built-in Hei/Song/Kai presets with cross-platform system font stacks, fully customizable",
+      "nameI18n": {
+        "zh": "轻松笔记字体"
+      },
+      "descriptionI18n": {
+        "zh": "方便地更换字体：单篇全局用 yaml 元数据，行内局部用右键菜单；内置黑体、宋体、楷体三个预设，覆盖常见系统的自带字体，可自由自定义"
+      },
+      "author": "dacarota",
+      "repo": "dacarota/easy-note-font",
+      "version": "1.0.1",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "dfb6daba0d420b5f22c0ea067e2c617757746c09bd56fb297a7430ea5695caf1"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-16T06:25:19Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "tag": "v1.0.1",
+      "main": "main.js"
+    },
     {
       "id": "morz.wallpaper-engine",
       "name": "Wallpaper Engine",
@@ -15,7 +49,7 @@
       },
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "minAppVersion": "0.3.16",
       "permissions": [
         "vault:read",
@@ -23,16 +57,16 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "9456f9bcefc18ea45522915bc5bd4d7b19fbb65171a0186f8742d600e3213861"
+        "main.js": "45e0d23d9e60c359ac8434cb68f4a042e433e41c23bc58a3a8117cb661beb79a"
       },
       "stars": 0,
-      "pushedAt": "2026-12-15T19:30:39Z",
+      "pushedAt": "2026-12-16T06:16:14Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "commit": "c7757ab2f125f88e84c60943a36dfc179eec04ed"
+      "commit": "6a415f49484ac15798019146c0d976583c5dfccb"
     },
     {
       "id": "morz.zh-segmenter",
