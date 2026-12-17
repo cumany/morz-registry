@@ -1,8 +1,47 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797428982644,
+  "updatedAt": 1797498104748,
   "plugins": [
+    {
+      "id": "morz-translate",
+      "name": "墨译 InkTrans",
+      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+      "nameI18n": {
+        "zh": "墨译",
+        "en": "InkTrans"
+      },
+      "descriptionI18n": {
+        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
+      },
+      "author": "ChaoQiezi",
+      "repo": "ChaoQiezi/morz-inktrans",
+      "version": "2.3.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "http",
+        "views"
+      ],
+      "sha256": {
+        "main.js": "c742c997c25a8a8d58c7a40a3363f48f104944a522e2eb703f9344975e622019"
+      },
+      "stars": 2,
+      "downloads": 1,
+      "pushedAt": "2026-12-17T01:40:51Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v2.3.0",
+      "main": "main.js",
+      "changelog": "v2.3.0: 支持表格单元格、PDF 与 TXT 划词翻译并深度优化 PDF 双栏/连字/断词文本；新增悬浮图标与修饰键两种防打扰触发方式；词典弹窗升级层层递进展示；新增分标签设置中心（含应用不关窗、未保存确认、各引擎 API 控制台一键直达）与内置新手帮助；彻底修复设置界面排版重叠、弹窗被设置遮挡及底部通知被遮挡等层级问题。"
+    },
     {
       "id": "easy-note-font",
       "name": "Easy Note Fonts",
@@ -15,7 +54,7 @@
       },
       "author": "dacarota",
       "repo": "dacarota/easy-note-font",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "minAppVersion": "0.3.15",
       "permissions": [
         "vault:read",
@@ -29,12 +68,13 @@
         "main.js": "dfb6daba0d420b5f22c0ea067e2c617757746c09bd56fb297a7430ea5695caf1"
       },
       "stars": 0,
-      "pushedAt": "2026-12-16T06:25:19Z",
+      "pushedAt": "2026-12-16T23:53:37Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
-      "tag": "v1.0.1",
+      "icon": "icon.svg",
+      "tag": "v1.0.2",
       "main": "main.js"
     },
     {
@@ -49,7 +89,7 @@
       },
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "minAppVersion": "0.3.16",
       "permissions": [
         "vault:read",
@@ -57,16 +97,47 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "45e0d23d9e60c359ac8434cb68f4a042e433e41c23bc58a3a8117cb661beb79a"
+        "main.js": "ce113ea84cb0afd8e0a3b3e232110e5411bb24e31274e094bc0fc20cb8d3c670"
       },
       "stars": 0,
-      "pushedAt": "2026-12-16T06:16:14Z",
+      "pushedAt": "2026-12-16T18:22:12Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "commit": "6a415f49484ac15798019146c0d976583c5dfccb"
+      "commit": "7211a8c82f758da8db418f947815e57aad41f88c"
+    },
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.1",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "f04979701bd7f1316a44dbe2b25364ca36d642f9bede44bc7805bbfbac370c50"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-16T16:22:11Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.1"
     },
     {
       "id": "morz.zh-segmenter",
@@ -98,76 +169,6 @@
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
-    },
-    {
-      "id": "morz.weather",
-      "name": "Weather",
-      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
-      "nameI18n": {
-        "zh": "天气"
-      },
-      "descriptionI18n": {
-        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.1",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "settings",
-        "http"
-      ],
-      "sha256": {
-        "main.js": "f04979701bd7f1316a44dbe2b25364ca36d642f9bede44bc7805bbfbac370c50"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-15T12:41:52Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.1"
-    },
-    {
-      "id": "morz-translate",
-      "name": "墨译 InkTrans",
-      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
-      "nameI18n": {
-        "zh": "墨译",
-        "en": "InkTrans"
-      },
-      "descriptionI18n": {
-        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
-        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
-      },
-      "author": "ChaoQiezi",
-      "repo": "ChaoQiezi/morz-inktrans",
-      "version": "2.2.1",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "editor:insert",
-        "editor:direct",
-        "settings",
-        "http",
-        "views"
-      ],
-      "sha256": {
-        "main.js": "29f327445b050ba124e2de184503525475056ed2bfca3ca8c2566681a1c85bd4"
-      },
-      "stars": 2,
-      "downloads": 1,
-      "pushedAt": "2026-12-14T02:53:39Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "v2.2.1",
-      "main": "main.js",
-      "changelog": "v2.2.1: 修复弹窗在屏幕底部/边缘越界不可见问题；新增短句紧凑、长段舒展的分档自适应尺寸；新增译文 LaTeX 公式与 Markdown 富渲染；彻底拦截点击图片/公式/链接/代码块时的误弹窗。"
     },
     {
       "id": "morz-neovim",
