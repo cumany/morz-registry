@@ -1,8 +1,70 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797498104748,
+  "updatedAt": 1797584333766,
   "plugins": [
+    {
+      "id": "morz.html-viewer",
+      "name": "HTML Viewer",
+      "description": "Preview .html / .htm documents from the vault in a sandboxed main-area view, with source toggle and file picker.",
+      "nameI18n": {
+        "zh": "HTML 文档预览"
+      },
+      "descriptionI18n": {
+        "zh": "在沙箱主区域视图中预览仓库内的 .html / .htm 文档，支持源码切换与文件选择器。"
+      },
+      "author": "虑得先生",
+      "repo": "6dooo/morz-html-viewer",
+      "version": "1.1.1",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "views",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "a169cdfd2f4bdb1f50d8d30b3f6823dce81dd7f72c30ea66a691a274d5e0c570"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-18T07:48:28Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "tag": "v1.1.1"
+    },
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.4",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "2766f6f6ea30c75457e3431a0387663741093f69d650118cc1ad0d3f7396a19f"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-18T07:15:22Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "commit": "abaa8925d2da06e35129214b39fc0ea3ae743449"
+    },
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
@@ -78,37 +140,6 @@
       "main": "main.js"
     },
     {
-      "id": "morz.wallpaper-engine",
-      "name": "Wallpaper Engine",
-      "description": "Full-screen wallpapers with built-in presets and custom imports",
-      "nameI18n": {
-        "zh": "壁纸引擎"
-      },
-      "descriptionI18n": {
-        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.2",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "vault:read",
-        "workspace",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "ce113ea84cb0afd8e0a3b3e232110e5411bb24e31274e094bc0fc20cb8d3c670"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-16T18:22:12Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "commit": "7211a8c82f758da8db418f947815e57aad41f88c"
-    },
-    {
       "id": "morz.weather",
       "name": "Weather",
       "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
@@ -120,7 +151,7 @@
       },
       "author": "Kevin",
       "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "minAppVersion": "0.3.16",
       "permissions": [
         "workspace",
@@ -128,16 +159,16 @@
         "http"
       ],
       "sha256": {
-        "main.js": "f04979701bd7f1316a44dbe2b25364ca36d642f9bede44bc7805bbfbac370c50"
+        "main.js": "6ce7503592806936a88e50de37a94571355c7ce29c3b3a1f78d9f908b1907d14"
       },
       "stars": 0,
-      "pushedAt": "2026-12-16T16:22:11Z",
+      "pushedAt": "2026-12-18T07:27:42Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "1.0.1"
+      "tag": "1.0.2"
     },
     {
       "id": "morz.zh-segmenter",
@@ -420,19 +451,19 @@
       "description": "多款壁纸，随心切换",
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "permissions": [],
       "sha256": {
-        "theme.css": "3eae22eda2998f677734db3e3554d24be3b724eeb6e8395310e4aabf7535a52a"
+        "theme.css": "b3bbe6c09a0034e7f1d9f620b807b11f8e5bb9a1e849c57f77a1f20a96e0d07e"
       },
       "stars": 0,
-      "pushedAt": "2026-12-15T08:55:48Z",
+      "pushedAt": "2026-12-18T07:19:25Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.png",
-      "commit": "7ce756a3cd9e9fd685c26744c1a24f6832a33ffa",
+      "commit": "c67a4db1c7a659f2492397da3fa8aeeb729a8046",
       "modes": [
         "light",
         "dark"
