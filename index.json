@@ -1,8 +1,71 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797584333766,
+  "updatedAt": 1797669980184,
   "plugins": [
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.2",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "6ce7503592806936a88e50de37a94571355c7ce29c3b3a1f78d9f908b1907d14"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-18T20:16:11Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.2"
+    },
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.5",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "4138eacfee91fab4162039ac69e494583afc883c8665610e131b3c19e40b598a"
+      },
+      "stars": 0,
+      "downloads": 5,
+      "pushedAt": "2026-12-18T19:52:54Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1,0,5"
+    },
     {
       "id": "morz.html-viewer",
       "name": "HTML Viewer",
@@ -35,37 +98,6 @@
       "tag": "v1.1.1"
     },
     {
-      "id": "morz.wallpaper-engine",
-      "name": "Wallpaper Engine",
-      "description": "Full-screen wallpapers with built-in presets and custom imports",
-      "nameI18n": {
-        "zh": "壁纸引擎"
-      },
-      "descriptionI18n": {
-        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.4",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "vault:read",
-        "workspace",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "2766f6f6ea30c75457e3431a0387663741093f69d650118cc1ad0d3f7396a19f"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-18T07:15:22Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "commit": "abaa8925d2da06e35129214b39fc0ea3ae743449"
-    },
-    {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
       "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
@@ -93,7 +125,7 @@
         "main.js": "c742c997c25a8a8d58c7a40a3363f48f104944a522e2eb703f9344975e622019"
       },
       "stars": 2,
-      "downloads": 1,
+      "downloads": 2,
       "pushedAt": "2026-12-17T01:40:51Z",
       "trust": "community",
       "review": {
@@ -138,37 +170,6 @@
       "icon": "icon.svg",
       "tag": "v1.0.2",
       "main": "main.js"
-    },
-    {
-      "id": "morz.weather",
-      "name": "Weather",
-      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
-      "nameI18n": {
-        "zh": "天气"
-      },
-      "descriptionI18n": {
-        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.2",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "settings",
-        "http"
-      ],
-      "sha256": {
-        "main.js": "6ce7503592806936a88e50de37a94571355c7ce29c3b3a1f78d9f908b1907d14"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-18T07:27:42Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.2"
     },
     {
       "id": "morz.zh-segmenter",
@@ -451,19 +452,20 @@
       "description": "多款壁纸，随心切换",
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.4",
+      "version": "1.0.6",
       "permissions": [],
       "sha256": {
-        "theme.css": "b3bbe6c09a0034e7f1d9f620b807b11f8e5bb9a1e849c57f77a1f20a96e0d07e"
+        "theme.css": "4a7a1caffd4b11cf0928e4de81e0af6be205092275c6c5b637f0b6d715e001bd"
       },
       "stars": 0,
-      "pushedAt": "2026-12-18T07:19:25Z",
+      "downloads": 2,
+      "pushedAt": "2026-12-18T19:34:26Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.png",
-      "commit": "c67a4db1c7a659f2492397da3fa8aeeb729a8046",
+      "tag": "1.0.6",
       "modes": [
         "light",
         "dark"
