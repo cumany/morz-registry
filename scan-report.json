@@ -1,137 +1,137 @@
 {
-  "generatedAt": "2026-12-19T08:46:20.186Z",
+  "generatedAt": "2026-12-20T08:51:50.226Z",
   "log": [
     {
       "level": "WARN",
       "repo": "ai",
       "message": "LLM_API_KEY 未配置：本次只做确定性校验，review.status=skipped",
-      "at": "2026-12-19T08:46:05.466Z"
+      "at": "2026-12-20T08:51:34.283Z"
     },
     {
       "level": "INFO",
       "repo": "morz-plugin",
       "message": "发现 14 个仓库",
-      "at": "2026-12-19T08:46:06.239Z"
+      "at": "2026-12-20T08:51:35.275Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-weather-plugin",
       "message": "v1.0.2 @ 1.0.2 · AI skipped",
-      "at": "2026-12-19T08:46:07.040Z"
+      "at": "2026-12-20T08:51:36.058Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "message": "v1.0.5 @ 1,0,5 · AI skipped",
-      "at": "2026-12-19T08:46:08.384Z"
+      "message": "v1.0.5 @ 1.0.5 · AI skipped",
+      "at": "2026-12-20T08:51:37.245Z"
     },
     {
       "level": "INCLUDE",
       "repo": "6dooo/morz-html-viewer",
       "message": "v1.1.1 @ v1.1.1 · AI skipped",
-      "at": "2026-12-19T08:46:08.924Z"
+      "at": "2026-12-20T08:51:37.888Z"
     },
     {
       "level": "WARN",
       "repo": "ChaoQiezi/morz-inktrans",
       "message": "外部域名: platform.deepseek.com, api.deepseek.com, cloud.siliconflow.cn, api.siliconflow.cn, openrouter.ai, platform.moonshot.cn, api.moonshot.cn, open.bigmodel.cn, console.volcengine.com, ark.cn-beijing.volces.com, console.groq.com, api.groq.com",
-      "at": "2026-12-19T08:46:09.957Z"
+      "at": "2026-12-20T08:51:38.872Z"
     },
     {
       "level": "INCLUDE",
       "repo": "ChaoQiezi/morz-inktrans",
       "message": "v2.3.0 @ v2.3.0 · AI skipped",
-      "at": "2026-12-19T08:46:09.958Z"
+      "at": "2026-12-20T08:51:38.872Z"
     },
     {
       "level": "INCLUDE",
       "repo": "dacarota/easy-note-font",
       "message": "v1.0.2 @ v1.0.2 · AI skipped",
-      "at": "2026-12-19T08:46:10.617Z"
+      "at": "2026-12-20T08:51:39.588Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-zh-segmenter",
       "message": "v1.0.0 @ v1.0.0 · AI skipped (未知权限: editor:word-segmenter)",
-      "at": "2026-12-19T08:46:11.784Z"
+      "at": "2026-12-20T08:51:40.827Z"
     },
     {
       "level": "INCLUDE",
       "repo": "Immortal-Sty/morz-neovim",
       "message": "v0.3.2 @ v0.3.2 · AI skipped (未知权限: tools)",
-      "at": "2026-12-19T08:46:12.509Z"
+      "at": "2026-12-20T08:51:41.639Z"
     },
     {
       "level": "INCLUDE",
       "repo": "6dooo/morz-title-filename",
       "message": "v1.1.0 @ v1.1.0 · AI skipped",
-      "at": "2026-12-19T08:46:13.077Z"
+      "at": "2026-12-20T08:51:42.310Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-smart-filter",
       "message": "v1.0.1 @ v1.0.1 · AI skipped",
-      "at": "2026-12-19T08:46:13.607Z"
+      "at": "2026-12-20T08:51:43.103Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-reading-progress",
       "message": "v1.0.1 @ v1.0.1 · AI skipped",
-      "at": "2026-12-19T08:46:14.312Z"
+      "at": "2026-12-20T08:51:43.875Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-ribbon-style-toolbar",
       "message": "v0.1.5 @ v0.1.5 · AI skipped",
-      "at": "2026-12-19T08:46:14.909Z"
+      "at": "2026-12-20T08:51:44.497Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-calendar-task",
       "message": "v0.3.7 @ v0.3.7 · AI skipped",
-      "at": "2026-12-19T08:46:15.741Z"
+      "at": "2026-12-20T08:51:45.197Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-side-by-side-diff",
       "message": "v1.0.0 @ v1.0.0 · AI skipped",
-      "at": "2026-12-19T08:46:16.279Z"
+      "at": "2026-12-20T08:51:45.844Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-folder-icons",
       "message": "v1.0.1 @ v1.0.1 · AI skipped",
-      "at": "2026-12-19T08:46:16.886Z"
+      "at": "2026-12-20T08:51:46.678Z"
     },
     {
       "level": "INFO",
       "repo": "morz-theme",
       "message": "发现 4 个仓库",
-      "at": "2026-12-19T08:46:17.191Z"
+      "at": "2026-12-20T08:51:46.946Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
       "message": "v1.0.6 @ 1.0.6 · AI skipped",
-      "at": "2026-12-19T08:46:17.676Z"
+      "at": "2026-12-20T08:51:47.619Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-gray-paper",
       "message": "v1.1.3 @ v1.1.3 · AI skipped",
-      "at": "2026-12-19T08:46:18.751Z"
+      "at": "2026-12-20T08:51:48.667Z"
     },
     {
       "level": "INCLUDE",
       "repo": "xhuajin/morz-catppuccin",
       "message": "v1.0.3 @ e42f2fecc169fbfb3299d9be74e088952ca30155 · AI skipped",
-      "at": "2026-12-19T08:46:19.591Z"
+      "at": "2026-12-20T08:51:49.494Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-bluetopaz",
       "message": "v1.0.2 @ v1.0.2 · AI skipped",
-      "at": "2026-12-19T08:46:20.184Z"
+      "at": "2026-12-20T08:51:50.223Z"
     }
   ],
   "counts": {

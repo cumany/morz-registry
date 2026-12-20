@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797669980184,
+  "updatedAt": 1797756710223,
   "plugins": [
     {
       "id": "morz.weather",
@@ -26,7 +26,7 @@
         "main.js": "6ce7503592806936a88e50de37a94571355c7ce29c3b3a1f78d9f908b1907d14"
       },
       "stars": 0,
-      "pushedAt": "2026-12-18T20:16:11Z",
+      "pushedAt": "2026-12-19T13:51:37Z",
       "trust": "community",
       "review": {
         "status": "skipped"
@@ -54,17 +54,17 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "4138eacfee91fab4162039ac69e494583afc883c8665610e131b3c19e40b598a"
+        "main.js": "b346270a6a66bb45f32ba53efeec986943b7549571d5f8ba1cc077651ea891eb"
       },
       "stars": 0,
-      "downloads": 5,
-      "pushedAt": "2026-12-18T19:52:54Z",
+      "downloads": 2,
+      "pushedAt": "2026-12-19T13:50:37Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "1,0,5"
+      "tag": "1.0.5"
     },
     {
       "id": "morz.html-viewer",
@@ -125,7 +125,7 @@
         "main.js": "c742c997c25a8a8d58c7a40a3363f48f104944a522e2eb703f9344975e622019"
       },
       "stars": 2,
-      "downloads": 2,
+      "downloads": 3,
       "pushedAt": "2026-12-17T01:40:51Z",
       "trust": "community",
       "review": {
@@ -455,11 +455,11 @@
       "version": "1.0.6",
       "permissions": [],
       "sha256": {
-        "theme.css": "4a7a1caffd4b11cf0928e4de81e0af6be205092275c6c5b637f0b6d715e001bd"
+        "theme.css": "c4a09b3a02aa79b5900d6c1a0dbe82852b471131a229c457e0537c88b0d0671f"
       },
       "stars": 0,
       "downloads": 2,
-      "pushedAt": "2026-12-18T19:34:26Z",
+      "pushedAt": "2026-12-19T17:55:45Z",
       "trust": "community",
       "review": {
         "status": "skipped"
