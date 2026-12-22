@@ -1,8 +1,106 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797905237177,
+  "updatedAt": 1797932453771,
   "plugins": [
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.4",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "2fc1e9a3a874e9dd5b04eff21901b903299bdf837a27cc99cf99da919695ff6e"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T07:22:41Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.4"
+    },
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.7",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "b346270a6a66bb45f32ba53efeec986943b7549571d5f8ba1cc077651ea891eb"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T07:16:57Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.7"
+    },
+    {
+      "id": "morz-easy-copy",
+      "name": "Easy Copy",
+      "description": "Copy formatted text and links to headings or blocks at the cursor",
+      "nameI18n": {
+        "zh": "Easy Copy 轻松复制",
+        "zh-Hant": "Easy Copy 輕鬆複製"
+      },
+      "descriptionI18n": {
+        "zh": "根据光标位置复制格式化文本、标题链接或块链接",
+        "zh-Hant": "依照游標位置複製格式化文字、標題連結或區塊連結"
+      },
+      "author": "Moy",
+      "repo": "Moyf/morz-easy-copy",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.20",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "editor:insert",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "ab4b52b935acc339b4fd1d6881829323f664e8ff71aed22e7d9300c2b35e70e1"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-22T03:58:47Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
+    },
     {
       "id": "rune-canvas",
       "name": "Rune Canvas",
@@ -15,7 +113,7 @@
       },
       "author": "Boninall",
       "repo": "Quorafind/rune-canvas-morz",
-      "version": "0.4.1",
+      "version": "0.4.3",
       "minAppVersion": "0.3.21",
       "permissions": [
         "vault:read",
@@ -26,17 +124,17 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "a200022dcafaa2c670a5280651f42d224f8640f088f9baa764ef71a7dcc81871"
+        "main.js": "52716a55e4cd46b716c115eab9cd8867e0603f15a06921dc7b59d8923787dcd3"
       },
-      "stars": 0,
-      "downloads": 3,
-      "pushedAt": "2026-12-22T01:40:18Z",
+      "stars": 1,
+      "downloads": 2,
+      "pushedAt": "2026-12-22T03:36:42Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v0.4.1",
+      "tag": "v0.4.3",
       "main": "main.js"
     },
     {
@@ -107,70 +205,6 @@
       "tag": "v2.3.0",
       "main": "main.js",
       "changelog": "v2.3.0: 支持表格单元格、PDF 与 TXT 划词翻译并深度优化 PDF 双栏/连字/断词文本；新增悬浮图标与修饰键两种防打扰触发方式；词典弹窗升级层层递进展示；新增分标签设置中心（含应用不关窗、未保存确认、各引擎 API 控制台一键直达）与内置新手帮助；彻底修复设置界面排版重叠、弹窗被设置遮挡及底部通知被遮挡等层级问题。"
-    },
-    {
-      "id": "morz.weather",
-      "name": "Weather",
-      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
-      "nameI18n": {
-        "zh": "天气"
-      },
-      "descriptionI18n": {
-        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.3",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "settings",
-        "http"
-      ],
-      "sha256": {
-        "main.js": "2fc1e9a3a874e9dd5b04eff21901b903299bdf837a27cc99cf99da919695ff6e"
-      },
-      "stars": 0,
-      "downloads": 1,
-      "pushedAt": "2026-12-20T09:54:46Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.3"
-    },
-    {
-      "id": "morz.wallpaper-engine",
-      "name": "Wallpaper Engine",
-      "description": "Full-screen wallpapers with built-in presets and custom imports",
-      "nameI18n": {
-        "zh": "壁纸引擎"
-      },
-      "descriptionI18n": {
-        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.6",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "vault:read",
-        "workspace",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "b346270a6a66bb45f32ba53efeec986943b7549571d5f8ba1cc077651ea891eb"
-      },
-      "stars": 0,
-      "downloads": 1,
-      "pushedAt": "2026-12-20T09:54:19Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.6"
     },
     {
       "id": "morz.html-viewer",
@@ -519,20 +553,20 @@
       "description": "多款壁纸，随心切换",
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "permissions": [],
       "sha256": {
-        "theme.css": "c4a09b3a02aa79b5900d6c1a0dbe82852b471131a229c457e0537c88b0d0671f"
+        "theme.css": "ca1566ab37826835edee46a5f0df86be0462adc4a9703e150df9ec9a518e312d"
       },
       "stars": 1,
       "downloads": 1,
-      "pushedAt": "2026-12-20T09:55:23Z",
+      "pushedAt": "2026-12-22T07:18:32Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "preview": "preview.png",
-      "tag": "1.0.7",
+      "tag": "1.0.8",
       "modes": [
         "light",
         "dark"
