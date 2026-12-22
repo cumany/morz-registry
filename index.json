@@ -1,8 +1,74 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797846784761,
+  "updatedAt": 1797905237177,
   "plugins": [
+    {
+      "id": "rune-canvas",
+      "name": "Rune Canvas",
+      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
+      "nameI18n": {
+        "zh": "Rune Canvas 画布"
+      },
+      "descriptionI18n": {
+        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
+      },
+      "author": "Boninall",
+      "repo": "Quorafind/rune-canvas-morz",
+      "version": "0.4.1",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "a200022dcafaa2c670a5280651f42d224f8640f088f9baa764ef71a7dcc81871"
+      },
+      "stars": 0,
+      "downloads": 3,
+      "pushedAt": "2026-12-22T01:40:18Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.4.1",
+      "main": "main.js"
+    },
+    {
+      "id": "css-snippets",
+      "name": "CSS Snippets",
+      "description": "Manage and apply multiple custom CSS snippets.",
+      "nameI18n": {
+        "zh": "CSS 片段管理"
+      },
+      "descriptionI18n": {
+        "zh": "管理并应用多个自定义 CSS 片段。"
+      },
+      "author": "Community",
+      "repo": "xhuajin/css-snippets",
+      "version": "1.0.0",
+      "permissions": [
+        "settings",
+        "views",
+        "workspace",
+        "editor:direct"
+      ],
+      "sha256": {
+        "main.js": "01cc84592a6d518c26ed857af077f2ee2b1b1b18e45edeb4a16a660ab5e6a628"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:46:40Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "commit": "03711ec8bd13f0021d4a546792e6fb74e893ca95"
+    },
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
@@ -458,7 +524,7 @@
       "sha256": {
         "theme.css": "c4a09b3a02aa79b5900d6c1a0dbe82852b471131a229c457e0537c88b0d0671f"
       },
-      "stars": 0,
+      "stars": 1,
       "downloads": 1,
       "pushedAt": "2026-12-20T09:55:23Z",
       "trust": "community",
@@ -535,7 +601,7 @@
       "sha256": {
         "theme.css": "52b795c9ff8180bc853635107b26d949ca3d0a4ee9e9984d20a8442d7ab49889"
       },
-      "stars": 0,
+      "stars": 1,
       "downloads": 3,
       "pushedAt": "2026-11-29T04:50:59Z",
       "trust": "community",
