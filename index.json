@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798017659489,
+  "updatedAt": 1798027268382,
   "plugins": [
     {
       "id": "local-images-plus",
@@ -29,7 +29,7 @@
         "main.js": "540c8d9bb527ed61573436ef87c3802cdc7afe6796de4a846aa0e640ef3c9677"
       },
       "stars": 0,
-      "pushedAt": "2026-12-23T08:40:52Z",
+      "pushedAt": "2026-12-23T11:47:05Z",
       "trust": "community",
       "review": {
         "status": "skipped"
@@ -197,7 +197,7 @@
       },
       "stars": 0,
       "downloads": 2,
-      "pushedAt": "2026-12-22T16:24:04Z",
+      "pushedAt": "2026-12-23T11:27:09Z",
       "trust": "community",
       "review": {
         "status": "skipped"
