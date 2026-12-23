@@ -1,39 +1,112 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1797932453771,
+  "updatedAt": 1798017659489,
   "plugins": [
     {
-      "id": "morz.weather",
-      "name": "Weather",
-      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "id": "local-images-plus",
+      "name": "Local Images Plus",
+      "description": "Download remote media and inline images into your local vault, rewrite links to the saved files, and clean up orphaned attachments.",
       "nameI18n": {
-        "zh": "天气"
+        "zh": "本地图片 Plus"
       },
       "descriptionI18n": {
-        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+        "zh": "将远程媒体和网页内嵌图片下载到本地仓库，自动改写链接，并清理孤立附件。"
       },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-weather-plugin",
-      "version": "1.0.4",
-      "minAppVersion": "0.3.16",
+      "author": "liuke101",
+      "repo": "liuke101/morz-local-attachments",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.21",
       "permissions": [
+        "vault:read",
+        "vault:write",
         "workspace",
+        "editor:insert",
         "settings",
         "http"
       ],
       "sha256": {
-        "main.js": "2fc1e9a3a874e9dd5b04eff21901b903299bdf837a27cc99cf99da919695ff6e"
+        "main.js": "540c8d9bb527ed61573436ef87c3802cdc7afe6796de4a846aa0e640ef3c9677"
       },
       "stars": 0,
-      "downloads": 1,
-      "pushedAt": "2026-12-22T07:22:41Z",
+      "pushedAt": "2026-12-23T08:40:52Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "1.0.4"
+      "tag": "v1.0.0",
+      "main": "main.js"
+    },
+    {
+      "id": "number-headings",
+      "name": "Number Headings",
+      "description": "Automatically number or re-number headings in a document with outline-style numbers and a table of contents.",
+      "nameI18n": {
+        "zh": "标题编号"
+      },
+      "descriptionI18n": {
+        "zh": "自动为文档中的标题编号或重新编号，生成大纲式编号并插入目录。"
+      },
+      "author": "liuke101",
+      "repo": "liuke101/morz-number-headings",
+      "version": "1.2.1",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "workspace",
+        "editor:insert",
+        "vault:read",
+        "vault:write",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "f4276f24bef535f31046a03553ebea3c9efdf0595453cae961590dc7d8e56874"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-23T02:48:55Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.2.1",
+      "main": "main.js"
+    },
+    {
+      "id": "rune-canvas",
+      "name": "Rune Canvas",
+      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
+      "nameI18n": {
+        "zh": "Rune Canvas 画布"
+      },
+      "descriptionI18n": {
+        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
+      },
+      "author": "Boninall",
+      "repo": "Quorafind/rune-canvas-morz",
+      "version": "0.5.1",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "27387a7a5f70abbc194ef46be436d75862bb1332e251ea78ab99a4b8cbb1b34d"
+      },
+      "stars": 2,
+      "downloads": 2,
+      "pushedAt": "2026-12-23T01:13:02Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.5.1",
+      "main": "main.js"
     },
     {
       "id": "morz.wallpaper-engine",
@@ -59,13 +132,78 @@
       },
       "stars": 0,
       "downloads": 1,
-      "pushedAt": "2026-12-22T07:16:57Z",
+      "pushedAt": "2026-12-22T16:32:40Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
       "tag": "1.0.7"
+    },
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.4",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "2fc1e9a3a874e9dd5b04eff21901b903299bdf837a27cc99cf99da919695ff6e"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T16:31:52Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.4"
+    },
+    {
+      "id": "morz.buttons-panel",
+      "name": "Buttons Panel",
+      "description": "A customizable buttons panel",
+      "nameI18n": {
+        "zh": "按钮面板"
+      },
+      "descriptionI18n": {
+        "zh": "一个可自定义的按钮面板"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-buttons-panel-plugin",
+      "version": "1.0.1",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "vault:read",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "528763dbda71a85d15e65ebd34e792f2a870685bd9d6ac706eb5ae90e40fa32c"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-22T16:24:04Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.1"
     },
     {
       "id": "morz-easy-copy",
@@ -100,42 +238,6 @@
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
-    },
-    {
-      "id": "rune-canvas",
-      "name": "Rune Canvas",
-      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
-      "nameI18n": {
-        "zh": "Rune Canvas 画布"
-      },
-      "descriptionI18n": {
-        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
-      },
-      "author": "Boninall",
-      "repo": "Quorafind/rune-canvas-morz",
-      "version": "0.4.3",
-      "minAppVersion": "0.3.21",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "editor:direct",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "52716a55e4cd46b716c115eab9cd8867e0603f15a06921dc7b59d8923787dcd3"
-      },
-      "stars": 1,
-      "downloads": 2,
-      "pushedAt": "2026-12-22T03:36:42Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.4.3",
-      "main": "main.js"
     },
     {
       "id": "css-snippets",
@@ -560,7 +662,7 @@
       },
       "stars": 1,
       "downloads": 1,
-      "pushedAt": "2026-12-22T07:18:32Z",
+      "pushedAt": "2026-12-22T16:26:46Z",
       "trust": "community",
       "review": {
         "status": "skipped"
