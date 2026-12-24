@@ -70,25 +70,32 @@ function normalize(value) {
 export async function reviewPackage({ repo, ref, kind, manifest, code }) {
   if (!enabled()) return { status: "skipped", reason: "LLM_API_KEY not configured" };
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60_000);
+  const timer = setTimeout(() => controller.abort(), 180_000);
   try {
-    const response = await fetch(`${baseUrl()}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${process.env.LLM_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: model(),
-        temperature: 0,
-        max_tokens: 800,
-        messages: [
-          { role: "system", content: SYSTEM },
-          { role: "user", content: JSON.stringify({ repo, ref, kind, manifest, code: clip(code) }) },
-        ],
-      }),
-      signal: controller.signal,
+    const body = JSON.stringify({
+      model: model(),
+      temperature: 0,
+      max_tokens: 800,
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: JSON.stringify({ repo, ref, kind, manifest, code: clip(code) }) },
+      ],
     });
+    let response;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      response = await fetch(`${baseUrl()}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${process.env.LLM_API_KEY}`,
+        },
+        body,
+        signal: controller.signal,
+      });
+      if (response.ok || attempt === 2 || (response.status !== 429 && response.status < 500)) break;
+      const retryAfter = Number(response.headers.get("retry-after") || 0) * 1000;
+      await new Promise(resolve => setTimeout(resolve, Math.max(3000, retryAfter || 5000)));
+    }
     if (!response.ok) throw new Error(`LLM HTTP ${response.status}`);
     const data = await response.json();
     return normalize(parseJson(data?.choices?.[0]?.message?.content));

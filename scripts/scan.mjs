@@ -274,6 +274,12 @@ const OUT = {
   themes: await scanKind("themes", "morz-theme", previous),
 };
 
+const aiReviewErrors = scanLog.filter(entry => entry.level === "ERROR" && entry.message.startsWith("AI 审核失败")).length;
+if (aiReviewEnabled() && aiReviewErrors > 0) {
+  console.error(`AI 审核失败 ${aiReviewErrors} 个；取消本次发布，保留上一版索引。`);
+  process.exit(1);
+}
+
 const index = {
   schemaVersion: 1,
   name: "Morz 社区索引（自动生成）",
