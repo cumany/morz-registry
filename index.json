@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798086686974,
+  "updatedAt": 1798088732200,
   "plugins": [
     {
       "id": "morz-banners",
@@ -35,7 +35,17 @@
       "pushedAt": "2026-12-24T04:20:57Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "代码主体在中间省略了 122997 字节，无法确认被省略部分是否存在动态代码执行、数据外传或破坏性写入等恶意行为。",
+          "Manifest 声明了 `vault:write` 权限，插件包含 `writeField` 逻辑，具备修改用户笔记内容的风险，需确认具体写入目标是否受限于笔记属性。",
+          "插件允许用户配置多个第三方图片 API Key (Pexels, Unsplash 等) 并发起网络请求，若用户配置了 Key，插件会将密钥传输至这些第三方服务，存在密钥泄露风险。",
+          "使用 `innerHTML` 或 DOM 注入的方式渲染 UI（如 CSS 注入、DOM 操作），虽为插件常见做法，但需警惕潜在的 XSS 风险。"
+        ],
+        "summary": "代码存在大量不可见部分且拥有较高的文件写权限和网络请求权限，无法完全排除恶意行为，建议人工完整审计或限制网络权限。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:56:59.542Z"
       },
       "icon": "icon.svg",
       "tag": "v0.6.9"
@@ -62,7 +72,17 @@
       "pushedAt": "2026-12-23T16:54:49Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "manifest 未声明 permissions，导致插件默认拥有全部 L1/L2 权限，属于高风险配置。",
+          "代码量巨大（中间省略 144009 字节），且为打包后的内联代码，无法完全人工审查其所有分支逻辑。",
+          "使用了 localStorage ('faviconn-tool-v1') 进行持久化存储，虽非直接恶意外传，但涉及本地数据读写。",
+          "代码中包含复杂的 DOM 操作与 SVG 生成逻辑，虽然未见明显的 eval/Function 动态执行，但逻辑复杂度高，需警惕潜在的注入风险。"
+        ],
+        "summary": "代码未见明确恶意行为，但权限未声明导致默认全权，且代码过长无法完整审计，建议人工复核逻辑。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:57:21.086Z"
       },
       "icon": "icon.svg",
       "tag": "v0.1.0",
@@ -96,7 +116,18 @@
       "pushedAt": "2026-12-23T14:56:15Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Permissions are explicitly scoped to workspace, vault:read, settings, and editor:insert, matching the plugin's functionality without requesting excessive access.",
+          "The openExternal function enforces URL safety by rejecting javascript, data, file, and vbscript schemes, preventing malicious link execution.",
+          "Custom SVG icons are sanitized through a strict allowlist of tags and attributes, filtering out potentially dangerous elements and scripts.",
+          "The code uses standard DOM manipulation and Morz SDK APIs without resorting to dynamic code execution, innerHTML injection, or network data exfiltration.",
+          "State persistence is handled via the settings API with proper error handling and chaining, ensuring no direct or destructive file system writes."
+        ],
+        "summary": "The plugin safely implements a customizable button panel with strict input validation, URL sanitization, and permission-scoped operations, showing no signs of malicious behavior.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:57:40.355Z"
       },
       "icon": "icon.svg",
       "tag": "1.0.2"
@@ -129,7 +160,18 @@
       "pushedAt": "2026-12-23T14:14:46Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "manifest declares 'http' permission and network access to all http/https domains, allowing the plugin to fetch external URLs and download media as intended, but this broad network capability could theoretically be abused if user input is manipulated.",
+          "The code reads and writes files in the vault (vault:read/write) to download remote attachments and rewrite links, which is the primary function, but the ability to delete orphaned attachments without user interaction in auto-mode poses a risk of data loss.",
+          "The plugin uses a CORS proxy (images.weserv.nl by default) to bypass browser security for downloads, which may expose user requests to third-party services and depends on an external service's availability and trustworthiness.",
+          "Auto-proceeding real-time updates (when enabled) monitor file modifications and automatically trigger downloads/rewrites, which can lead to unexpected disk I/O or file changes if the user's vault syncs or files change rapidly.",
+          "The code is a large, minified/compiled bundle (partially omitted in the prompt), making it difficult to fully audit for subtle malicious logic embedded in the middle sections that are not visible."
+        ],
+        "summary": "The plugin functions as intended for localizing media but presents medium risk due to broad network permissions, reliance on external CORS proxies, and automated file modification/deletion capabilities that could lead to data loss or unexpected behavior.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:58:05.545Z"
       },
       "icon": "icon.svg",
       "tag": "v1.1.2",
@@ -163,7 +205,18 @@
       "pushedAt": "2026-12-23T13:45:26Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明完整：manifest 中声明了 workspace, editor:insert, vault:read, vault:write, settings，代码仅使用 ctx.vault, ctx.settings, ctx.active, ctx.ui, ctx.timers 等对应 API，未发现越权操作。",
+          "无网络外传行为：代码中未出现 fetch, XMLHttpRequest, WebSocket 等网络请求逻辑，所有数据处理均在本地完成。",
+          "DOM 操作安全：虽然代码手动创建并注入 <style> 标签用于对话框样式，但仅使用 textContent 和 createElement，未使用 innerHTML 或 eval，且通过 ctx.onDispose 正确清理资源，无 XSS 风险。",
+          "文件写入受限：通过 ctx.vault.process 仅修改当前活动文档的 Front Matter（YAML 头部）及编辑器文本内容，属于 vault:write 权限的正常用途，无破坏性全局文件操作。",
+          "代码结构清晰：纯函数逻辑与 UI 逻辑分离，错误处理完善（try-catch 包裹异步操作），无混淆代码，便于审计。"
+        ],
+        "summary": "该插件功能单一且实现规范，权限与行为匹配，未发现恶意网络请求或危险代码执行，可安全使用。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:58:26.859Z"
       },
       "icon": "icon.svg",
       "tag": "v1.3.0",
@@ -199,7 +252,18 @@
       "pushedAt": "2026-12-23T01:13:02Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "主代码为打包后的混淆/压缩产物，无法完整审计所有逻辑细节",
+          "使用了 WebAssembly 模块（WASM）执行核心逻辑，增加了行为不确定性",
+          "声明了 vault:write 权限，且代码中包含 vault.create 和文件读写操作，需确认是否符合预期功能边界",
+          "使用了 MutationObserver 监听 DOM 变化以管理嵌入视图的生命周期，虽常见但需关注其对应用性能的影响",
+          "代码中包含大量中文硬编码字符串，可能是多语言支持的一部分，但也可能用于规避审查或混淆意图"
+        ],
+        "summary": "插件功能复杂且包含 WASM 组件，代码为打包产物难以完全审计，建议谨慎安装并观察其行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:58:49.142Z"
       },
       "icon": "icon.svg",
       "tag": "v0.5.1",
@@ -232,7 +296,17 @@
       "pushedAt": "2026-12-22T16:32:40Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Manifest declares 'vault:read', 'workspace', and 'settings' permissions, which are strictly sufficient for the plugin's functionality (reading images, storing custom wallpapers, UI settings).",
+          "No network requests are made; all operations are local to the plugin storage and UI DOM.",
+          "Use of `innerHTML` is limited to static SVG icon constants defined within the code, not user-generated content.",
+          "Code is clean, well-structured, and includes proper cleanup (`deactivate`) and error handling."
+        ],
+        "summary": "The plugin operates within its declared permissions, uses local storage for custom wallpapers, and presents no security risks such as data exfiltration or dynamic code execution.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:59:12.155Z"
       },
       "icon": "icon.svg",
       "tag": "1.0.7"
@@ -264,7 +338,18 @@
       "pushedAt": "2026-12-22T16:31:52Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Permissions are strictly scoped to 'workspace', 'settings', and 'http' with network whitelist limited to QWeather domains",
+          "User credentials (API keys/JWTs) are stored securely via OS keychain and not exposed in logs",
+          "Dynamic HTML rendering uses proper escaping for all user-controlled and API data to prevent XSS",
+          "Network requests are limited to GET calls for weather data and city lookup within declared boundaries",
+          "No use of Node/Electron APIs, window.app access, or obfuscated code execution patterns"
+        ],
+        "summary": "The plugin behaves consistently with its manifest, securely handles user credentials, and restricts network access to trusted weather APIs without any signs of malicious behavior or permission overreach.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:59:31.641Z"
       },
       "icon": "icon.svg",
       "tag": "1.0.4"
@@ -298,7 +383,18 @@
       "pushedAt": "2026-12-22T03:58:47Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限最小化：manifest 仅声明 vault:read, workspace, editor:insert, settings，与代码行为一致。",
+          "无网络请求：代码中未发现 fetch, XMLHttpRequest, Websocket 或任何外部通信逻辑。",
+          "无动态代码执行：未使用 eval, new Function, innerHTML 或远程加载脚本。",
+          "写入行为受限：仅通过 ctx.active.replaceRange 在光标位置添加块 ID，且前置检查了只读状态和文件变更，风险可控。",
+          "数据流向安全：主要操作为读取当前文档内容生成链接并复制到剪贴板（ctx.ui.copy），未外传敏感数据。"
+        ],
+        "summary": "代码逻辑清晰，权限与行为匹配，无网络外传或恶意代码特征，属于安全的本地辅助插件。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:59:38.462Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
@@ -329,7 +425,18 @@
       "pushedAt": "2026-12-21T10:46:40Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限使用合理：'settings'用于持久化存储，'views'用于注册UI界面，'workspace'可能用于上下文访问，未发现越权行为",
+          "无网络请求：代码中未发现fetch、XMLHttpRequest、WebSocket或任何外部网络通信",
+          "无动态代码执行：未发现eval、new Function、setTimeout字符串参数等动态执行机制",
+          "DOM操作安全：所有innerHTML使用均配合escapeHtml函数进行转义，避免XSS风险",
+          "数据结构校验完善：对存储的snippets数组和单个snippet对象进行了严格的类型和结构验证"
+        ],
+        "summary": "代码实现CSS片段管理功能，权限使用适当，无网络外传、动态执行或破坏性操作，数据校验完善，未发现安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T04:59:58.701Z"
       },
       "commit": "03711ec8bd13f0021d4a546792e6fb74e893ca95"
     },
@@ -365,7 +472,18 @@
       "pushedAt": "2026-12-21T02:26:31Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "manifest 权限 (vault:read/write, editor:insert, http 等) 与插件功能 (翻译插入笔记, 调用翻译 API) 完全匹配",
+          "网络请求目标域名明确列出在 manifest 中，均指向各大翻译/LLM 厂商官方 API，未见未知外传地址",
+          "代码使用标准加密/哈希算法 (MD5/SHA/HMAC) 用于 API 签名，未用于窃取本地敏感信息",
+          "DOM 操作通过 Morz SDK (ctx.ui/ctx.views) 进行，未见违规使用 innerHTML 执行不可信数据或全屏遮挡",
+          "代码结构清晰，打包后的 JS 可追踪逻辑，无混淆或隐藏的 eval 动态执行代码"
+        ],
+        "summary": "合法的翻译辅助插件，权限最小化，网络行为透明，未见安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:00:19.490Z"
       },
       "icon": "icon.svg",
       "tag": "v2.3.0",
@@ -399,7 +517,18 @@
       "pushedAt": "2026-12-18T07:48:28Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Manifest permissions (vault:read, views, workspace, settings) are strictly limited to read-only vault access and UI manipulation, matching the plugin's functionality without write or network capabilities.",
+          "No network requests, external API calls, or data exfiltration attempts are present in the code.",
+          "HTML preview is rendered within a sandboxed iframe by default, with script execution explicitly disabled unless the user opts in via settings.",
+          "All DOM manipulation uses safe standard APIs (document.createElement, textContent) and avoids innerHTML or eval, preventing injection risks.",
+          "Code logic is transparent and focused solely on previewing local files, with no hidden execution paths or obfuscated instructions."
+        ],
+        "summary": "A secure, read-only HTML viewer plugin that properly sandboxes content and uses permissions consistent with its UI-only functionality.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:00:27.336Z"
       },
       "tag": "v1.1.1"
     },
@@ -432,7 +561,18 @@
       "pushedAt": "2026-12-16T23:53:37Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码行为与 manifest 权限一致：vault:read/write 用于修改 frontmatter 和导出备份文件，editor:insert/direct 用于插入字体 span，settings 用于管理字体配置。",
+          "无网络外传行为：未调用 fetch/XHR/WebSocket 等 API，数据仅在本地库或剪贴板中操作。",
+          "无动态代码执行：CSS 仅通过 document.createElement('style') 注入文本内容，未使用 eval、new Function 或 innerHTML 执行用户输入。",
+          "系统字体枚举使用标准 Local Font Access API (window.queryLocalFonts)，属于只读操作，未发现越权或破坏性写入。",
+          "代码逻辑清晰，包含完善的错误处理和资源清理（onDispose 移除样式节点并恢复 DOM 状态）。"
+        ],
+        "summary": "该插件是一个功能明确的字体管理工具，权限使用合理，未发现恶意行为或安全隐患。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:00:43.621Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.2",
@@ -464,7 +604,16 @@
       "pushedAt": "2026-12-15T13:35:35Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码完全本地运行，使用内联的 segmentit 词典进行分词，无任何网络请求或数据外传行为。",
+          "仅访问 manifest 声明的 `editor:word-segmenter` 和 `settings` 权限，未越权使用 Node.js 或破坏性 API。",
+          "无动态代码执行（eval/Function）、无 innerHTML 注入风险。"
+        ],
+        "summary": "合法的中文分词增强插件，本地计算且权限最小化，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:01:07.510Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
@@ -498,7 +647,16 @@
       "pushedAt": "2026-12-13T09:17:54Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "代码体积庞大且中间省略，无法完整审计所有网络与文件操作细节",
+          "manifest 声明了 'tools' 权限并依赖宿主提供的 'neovim' 工具，涉及进程启动与 stdio 交互，需确认宿主对工具执行范围的限制",
+          "插件直接操作 CodeMirror DOM 与事件（如 window.addEventListener keydown），虽在源码模式下合理，但涉及全局事件监听，需注意与其他插件的冲突"
+        ],
+        "summary": "代码逻辑看似正常且专注于编辑器同步，但因篇幅过长无法完整排除隐藏风险，且涉及工具执行权限，建议人工重点审查工具调用部分。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:01:27.716Z"
       },
       "icon": "icon.svg",
       "tag": "v0.3.2",
@@ -532,7 +690,16 @@
       "pushedAt": "2026-12-10T04:45:47Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明（vault:read/write, editor:direct）与代码行为一致，主要用于读取标题和重命名文件。",
+          "无网络请求、无动态代码执行（eval/Function）、无外部数据泄露风险。",
+          "文件重命名操作通过 ctx.vault.renameWithLinks 实现，符合插件预期功能，且包含重入保护（renaming 标志）。"
+        ],
+        "summary": "插件逻辑清晰，权限最小化，无恶意行为或安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:01:36.452Z"
       },
       "icon": "icon.svg",
       "tag": "v1.1.0",
@@ -560,7 +727,17 @@
       "pushedAt": "2026-12-09T22:39:56Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码逻辑清晰，实现了筛选、视图切换及 frontmatter 编辑功能，未包含恶意代码或后门。",
+          "网络请求仅限加载本地 vault 文件（URL.createObjectURL），无外部数据外传或窃取行为。",
+          "权限使用合理，vault:write 仅用于 frontmatter 的本地修改，未进行破坏性写入。",
+          "使用 innerHTML 仅为渲染静态 SVG 图标，无用户数据注入风险，代码安全性良好。"
+        ],
+        "summary": "该插件功能实现规范，权限与行为一致，未发现安全风险或恶意代码。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:01:56.647Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.1"
@@ -590,7 +767,18 @@
       "pushedAt": "2026-12-09T22:39:37Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限与行为匹配：manifest 仅声明 workspace 和 settings，代码中确实只使用了 settings 读写和 workspace 文档状态/滚动 API。",
+          "无网络行为：代码未调用 fetch、XMLHttpRequest、WebSocket 等任何网络 API，也没有远程加载外部资源。",
+          "无动态代码执行：没有使用 eval、new Function、innerHTML、document.write 等可能执行任意代码的机制。",
+          "无破坏性操作：所有修改仅限于通过 ctx.settings.set 写入用户配置，和通过 ctx.active.scrollTo 改变阅读位置，没有删除、重命名或覆盖文件。",
+          "代码可读性良好：虽然逻辑相对简单，但结构清晰，关键函数（countWords, render）职责明确，没有混淆或隐藏控制流。"
+        ],
+        "summary": "该插件行为透明，仅读写配置和文档进度，无网络、动态执行或破坏性操作，权限声明与实际使用一致。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:02:03.531Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.1"
@@ -618,7 +806,18 @@
       "pushedAt": "2026-12-09T07:18:12Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明（workspace, views, editor:insert, editor:direct, settings, vault:write）与代码行为一致，无越权操作。",
+          "代码逻辑清晰，主要功能为 DOM 构建、样式注入和编辑器命令调用，无混淆或隐藏行为。",
+          "网络行为仅限本地图片文件选择与写入（ctx.vault.writeBlob），无外部数据外传。",
+          "使用 innerHTML 构建静态 SVG 图标和 UI 元素，内容源自硬编码字符串，无用户输入直接拼接导致的 XSS 风险。",
+          "对原生 UI 的修改（隐藏 .toolbar-top）通过 CSS 类控制，具备完整的清理与恢复机制（cleanup），未破坏核心数据结构。"
+        ],
+        "summary": "插件功能正常，权限使用合规，代码结构清晰，未发现恶意行为或严重越权。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:02:22.730Z"
       },
       "icon": "icon.svg",
       "tag": "v0.1.5",
@@ -646,7 +845,18 @@
       "pushedAt": "2026-12-08T05:47:38Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Permissions ('vault:read', 'vault:write', 'workspace', 'views', 'settings', 'editor:insert') align with functionality (calendar/task management, local ICS reading, writing back task states).",
+          "No external network requests found; ICS parsing is strictly local using `ctx.vault.read` and user-defined patterns within the vault.",
+          "Code is readable (IIFE wrapper, no dynamic `eval`, no obfuscation, clear modular structure).",
+          "DOM manipulation uses standard `document.createElement` and `textContent`, avoiding `innerHTML` injection risks.",
+          "No access to Node/Electron APIs or forbidden host objects (`window.app`); interactions are limited to Morz SDK context."
+        ],
+        "summary": "A well-structured, local-first calendar and task management plugin with no malicious behaviors or excessive permissions.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:03:33.937Z"
       },
       "icon": "icon.svg",
       "tag": "v0.3.7",
@@ -680,7 +890,18 @@
       "pushedAt": "2026-12-08T01:16:45Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Permissions requested: ['vault:read','vault:write','views','settings'] are consistent with the code's behavior (reading vault files, writing edited diff target, rendering views, saving settings).",
+          "No network calls, external data exfiltration, or dynamic code execution detected.",
+          "The 'vault:write' permission is used specifically for the 'Save and compare' feature which writes the user-edited target file back to the vault, a logical extension of the plugin's function.",
+          "Code is readable, modular, and uses safe DOM manipulation (textContent, createElement) without innerHTML or eval.",
+          "External file selection is limited to local text files under 8MB, processed in-memory without persistent storage or external transmission."
+        ],
+        "summary": "Safe plugin: implements a side-by-side diff view with edit capability; permissions align strictly with observed behavior.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:03:48.447Z"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
@@ -706,7 +927,17 @@
       "pushedAt": "2026-11-25T16:48:41Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明与功能匹配，主要使用 UI 和配置操作，虽有 vault:write 但仅用于插件自备份文件",
+          "代码逻辑清晰，无网络请求、动态执行或远程代码加载行为",
+          "无数据窃取或敏感信息外传迹象",
+          "使用 document.body 挂载浮层属常规 UI 操作，无破坏性写入或阻塞主线程风险"
+        ],
+        "summary": "功能明确、行为良性，未发现安全风险",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:04:21.032Z"
       },
       "icon": "icon-128.svg",
       "tag": "v1.0.1"
@@ -729,7 +960,16 @@
       "pushedAt": "2026-12-22T16:26:46Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 主题，无 JavaScript 或外部网络请求",
+          "url() 仅引用本地 assets/ 下的 jpg 图片，无外链或 @import 风险",
+          "样式仅控制 UI 外观，未使用全屏遮挡或破坏性 DOM 操作"
+        ],
+        "summary": "该壁纸主题仅通过 CSS 实现视觉样式，权限与行为一致，未发现网络外传、动态执行或破坏性写入。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:04:27.426Z"
       },
       "preview": "preview.png",
       "tag": "1.0.8",
@@ -755,7 +995,17 @@
       "pushedAt": "2026-12-05T08:18:25Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码为纯 CSS 文件，不包含任何 JavaScript 逻辑、网络请求或动态执行代码。",
+          "使用 Base64 嵌入的 woff2 字体，仅用于本地主题渲染，无外部数据回传风险。",
+          "样式修改严格限定在 UI 视觉层面（背景、颜色、字体），未涉及 DOM 结构破坏或全屏遮挡。",
+          "未发现外链、可疑 @import 或 url() 指向外部恶意资源。"
+        ],
+        "summary": "该主题仅包含视觉样式定义和本地嵌入字体，无恶意行为或越权操作。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:04:49.509Z"
       },
       "preview": "preview.webp",
       "tag": "v1.1.3",
@@ -780,7 +1030,18 @@
       "pushedAt": "2026-12-02T16:10:52Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码为纯 CSS，仅包含颜色变量定义和样式选择器，无 JavaScript 逻辑",
+          "未使用 @import、url() 或任何外部链接，完全符合 theme 审查标准",
+          "无内联 SVG 数据 URI 之外的网络请求，data URI 仅用于图标 mask，属合法静态资源",
+          "manifest 仅声明 theme 相关元数据，无 permissions 字段，行为与权限一致",
+          "代码结构清晰，无混淆、动态执行或破坏性操作"
+        ],
+        "summary": "纯 CSS 主题文件，无任何安全风险，符合社区插件规范。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:05:11.251Z"
       },
       "preview": "preview.png",
       "commit": "e42f2fecc169fbfb3299d9be74e088952ca30155",
@@ -806,7 +1067,18 @@
       "pushedAt": "2026-11-29T04:50:59Z",
       "trust": "community",
       "review": {
-        "status": "skipped"
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码为纯 CSS 样式表，未包含任何 JavaScript 逻辑或动态执行风险。",
+          "未发现网络请求、外部资源加载或数据窃取行为。",
+          "未使用 innerHTML 或破坏性 DOM 操作，仅通过 CSS 选择器和变量控制外观。",
+          "代码结构清晰，注释详尽，遵循良好的 CSS 实践，包含对旧版浏览器特性（如 color-mix）的降级处理。",
+          "manifest 声明为 theme，行为与类型一致，无越权操作。"
+        ],
+        "summary": "纯 CSS 主题文件，无安全风险，代码质量良好。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-24T05:05:32.200Z"
       },
       "preview": "preview.jpg",
       "tag": "v1.0.2",
