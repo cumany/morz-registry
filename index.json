@@ -1,7 +1,820 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798086375753,
-  "plugins": [],
-  "themes": []
+  "updatedAt": 1798086686974,
+  "plugins": [
+    {
+      "id": "morz-banners",
+      "name": "Banners",
+      "description": "Add customizable image/video banners, page icons and effects to your notes.",
+      "nameI18n": {
+        "zh": "Banners 横幅"
+      },
+      "descriptionI18n": {
+        "zh": "为笔记添加可自定义的图片/视频横幅、页面图标与特效"
+      },
+      "author": "juestchaos",
+      "repo": "juestchaos/morz-banners",
+      "version": "0.6.9",
+      "minAppVersion": "0.3.23",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "editor:highlight",
+        "views",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "c245ab132168bedbbd4b2a662155c47d399ad06a3fde225be6c148fa54084b0e"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-24T04:20:57Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.6.9"
+    },
+    {
+      "id": "morz-pinout",
+      "name": "Pinout Preview",
+      "description": "Render aviation connector / D-Sub / RJ45 pinout diagrams from `pin` code blocks using a text DSL",
+      "nameI18n": {
+        "zh": "针脚配置预览"
+      },
+      "descriptionI18n": {
+        "zh": "在 `pin` 代码块里用文本 DSL 描述航空插头、D-Sub、RJ45 的逐针定义，实时渲染针脚视图、功能引线与接线表"
+      },
+      "author": "WorkBuddy (Morz native port)",
+      "repo": "asbg-bxzz/morz-pinout",
+      "version": "0.1.0",
+      "minAppVersion": "0.3.21",
+      "permissions": [],
+      "sha256": {
+        "main.js": "de680f851dcf9b48855d1fbf739b8877c670f1403ba0c7e685b801b8b53f9425"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-23T16:54:49Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.0",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.buttons-panel",
+      "name": "Buttons Panel",
+      "description": "A customizable buttons panel",
+      "nameI18n": {
+        "zh": "按钮面板"
+      },
+      "descriptionI18n": {
+        "zh": "一个可自定义的按钮面板"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-buttons-panel-plugin",
+      "version": "1.0.2",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "vault:read",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "d85768ef374b5791ace68b6f651e842caaac6b3c1ddabb85231b02b42e9bdc32"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-23T14:56:15Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.2"
+    },
+    {
+      "id": "local-attachments",
+      "name": "Local Attachments",
+      "description": "Download remote media and inline images into your local vault, rewrite links to the saved files, and clean up orphaned attachments.",
+      "nameI18n": {
+        "zh": "本地附件"
+      },
+      "descriptionI18n": {
+        "zh": "将远程媒体和网页内嵌图片下载到本地仓库，自动改写链接，并清理孤立附件。"
+      },
+      "author": "liuke101",
+      "repo": "liuke101/morz-local-attachments",
+      "version": "1.1.2",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "f271fc370d136e6b6287b54b411d8fca531952fa16d3d71292319bfcd846ad46"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-23T14:14:46Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.1.2",
+      "main": "main.js"
+    },
+    {
+      "id": "number-headings",
+      "name": "Number Headings",
+      "description": "Automatically number or re-number headings in a document with outline-style numbers and a table of contents.",
+      "nameI18n": {
+        "zh": "标题编号"
+      },
+      "descriptionI18n": {
+        "zh": "自动为文档中的标题编号或重新编号，生成大纲式编号并插入目录。"
+      },
+      "author": "liuke101",
+      "repo": "liuke101/morz-number-headings",
+      "version": "1.3.0",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "workspace",
+        "editor:insert",
+        "vault:read",
+        "vault:write",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "f57995ba368ca2ca6d6d6252435149e8f9c7f9ec5e89273c840cf50e7532b94e"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-23T13:45:26Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.3.0",
+      "main": "main.js"
+    },
+    {
+      "id": "rune-canvas",
+      "name": "Rune Canvas",
+      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
+      "nameI18n": {
+        "zh": "Rune Canvas 画布"
+      },
+      "descriptionI18n": {
+        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
+      },
+      "author": "Boninall",
+      "repo": "Quorafind/rune-canvas-morz",
+      "version": "0.5.1",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "27387a7a5f70abbc194ef46be436d75862bb1332e251ea78ab99a4b8cbb1b34d"
+      },
+      "stars": 2,
+      "downloads": 2,
+      "pushedAt": "2026-12-23T01:13:02Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.5.1",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.7",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "b346270a6a66bb45f32ba53efeec986943b7549571d5f8ba1cc077651ea891eb"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T16:32:40Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.7"
+    },
+    {
+      "id": "morz.weather",
+      "name": "Weather",
+      "description": "Phone-like weather sidebar with live conditions, hourly and 7-day forecasts, air quality, lifestyle indices and clothing advice",
+      "nameI18n": {
+        "zh": "天气"
+      },
+      "descriptionI18n": {
+        "zh": "右侧栏天气面板：实时天气、逐时与未来 7 天预报、空气质量、生活指数与穿衣提醒"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-weather-plugin",
+      "version": "1.0.4",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "2fc1e9a3a874e9dd5b04eff21901b903299bdf837a27cc99cf99da919695ff6e"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T16:31:52Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.4"
+    },
+    {
+      "id": "morz-easy-copy",
+      "name": "Easy Copy",
+      "description": "Copy formatted text and links to headings or blocks at the cursor",
+      "nameI18n": {
+        "zh": "Easy Copy 轻松复制",
+        "zh-Hant": "Easy Copy 輕鬆複製"
+      },
+      "descriptionI18n": {
+        "zh": "根据光标位置复制格式化文本、标题链接或块链接",
+        "zh-Hant": "依照游標位置複製格式化文字、標題連結或區塊連結"
+      },
+      "author": "Moy",
+      "repo": "Moyf/morz-easy-copy",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.20",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "editor:insert",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "ab4b52b935acc339b4fd1d6881829323f664e8ff71aed22e7d9300c2b35e70e1"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-22T03:58:47Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
+    },
+    {
+      "id": "css-snippets",
+      "name": "CSS Snippets",
+      "description": "Manage and apply multiple custom CSS snippets.",
+      "nameI18n": {
+        "zh": "CSS 片段管理"
+      },
+      "descriptionI18n": {
+        "zh": "管理并应用多个自定义 CSS 片段。"
+      },
+      "author": "Community",
+      "repo": "xhuajin/css-snippets",
+      "version": "1.0.0",
+      "permissions": [
+        "settings",
+        "views",
+        "workspace",
+        "editor:direct"
+      ],
+      "sha256": {
+        "main.js": "01cc84592a6d518c26ed857af077f2ee2b1b1b18e45edeb4a16a660ab5e6a628"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-21T10:46:40Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "commit": "03711ec8bd13f0021d4a546792e6fb74e893ca95"
+    },
+    {
+      "id": "morz-translate",
+      "name": "墨译 InkTrans",
+      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+      "nameI18n": {
+        "zh": "墨译",
+        "en": "InkTrans"
+      },
+      "descriptionI18n": {
+        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
+      },
+      "author": "ChaoQiezi",
+      "repo": "ChaoQiezi/morz-inktrans",
+      "version": "2.3.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "http",
+        "views"
+      ],
+      "sha256": {
+        "main.js": "c742c997c25a8a8d58c7a40a3363f48f104944a522e2eb703f9344975e622019"
+      },
+      "stars": 2,
+      "downloads": 3,
+      "pushedAt": "2026-12-21T02:26:31Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v2.3.0",
+      "main": "main.js",
+      "changelog": "v2.3.0: 支持表格单元格、PDF 与 TXT 划词翻译并深度优化 PDF 双栏/连字/断词文本；新增悬浮图标与修饰键两种防打扰触发方式；词典弹窗升级层层递进展示；新增分标签设置中心（含应用不关窗、未保存确认、各引擎 API 控制台一键直达）与内置新手帮助；彻底修复设置界面排版重叠、弹窗被设置遮挡及底部通知被遮挡等层级问题。"
+    },
+    {
+      "id": "morz.html-viewer",
+      "name": "HTML Viewer",
+      "description": "Preview .html / .htm documents from the vault in a sandboxed main-area view, with source toggle and file picker.",
+      "nameI18n": {
+        "zh": "HTML 文档预览"
+      },
+      "descriptionI18n": {
+        "zh": "在沙箱主区域视图中预览仓库内的 .html / .htm 文档，支持源码切换与文件选择器。"
+      },
+      "author": "虑得先生",
+      "repo": "6dooo/morz-html-viewer",
+      "version": "1.1.1",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "views",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "a169cdfd2f4bdb1f50d8d30b3f6823dce81dd7f72c30ea66a691a274d5e0c570"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-18T07:48:28Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "tag": "v1.1.1"
+    },
+    {
+      "id": "easy-note-font",
+      "name": "Easy Note Fonts",
+      "description": "Easily change fonts: whole-note font via yaml frontmatter, inline font via selection menu; built-in Hei/Song/Kai presets with cross-platform system font stacks, fully customizable",
+      "nameI18n": {
+        "zh": "轻松笔记字体"
+      },
+      "descriptionI18n": {
+        "zh": "方便地更换字体：单篇全局用 yaml 元数据，行内局部用右键菜单；内置黑体、宋体、楷体三个预设，覆盖常见系统的自带字体，可自由自定义"
+      },
+      "author": "dacarota",
+      "repo": "dacarota/easy-note-font",
+      "version": "1.0.2",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "dfb6daba0d420b5f22c0ea067e2c617757746c09bd56fb297a7430ea5695caf1"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-16T23:53:37Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.2",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.zh-segmenter",
+      "name": "Chinese segmentation",
+      "description": "More accurate Chinese word boundaries for Ctrl+B, Ctrl+Arrow and double-click word selection, powered by a bundled segmentit dictionary.",
+      "nameI18n": {
+        "zh": "中文分词"
+      },
+      "descriptionI18n": {
+        "zh": "为 Ctrl+B、Ctrl+方向键和双击选词提供更准确的中文分词（内置 segmentit 词典，不增加主包体积）。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-zh-segmenter",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.18",
+      "permissions": [
+        "editor:word-segmenter",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "2bf0d2ed3444b6e2d8f61d402eeecbceece04aabe75cb34e4d9ef600ffeb9bdd"
+      },
+      "stars": 0,
+      "downloads": 8,
+      "pushedAt": "2026-12-15T13:35:35Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
+    },
+    {
+      "id": "morz-neovim",
+      "name": "Morz Neovim",
+      "description": "Use a real Neovim for source-mode editing in Morz",
+      "nameI18n": {
+        "zh": "Morz Neovim"
+      },
+      "descriptionI18n": {
+        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
+      },
+      "author": "morz-neovim contributors",
+      "repo": "Immortal-Sty/morz-neovim",
+      "version": "0.3.2",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "tools",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "c1869c025fe1e55d46ded54d5877b53dd5813a036d89b3581afe5669e211477f"
+      },
+      "stars": 2,
+      "pushedAt": "2026-12-13T09:17:54Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.3.2",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.title-filename",
+      "name": "Title and filename",
+      "description": "One title per document: use the first H1 when it exists, otherwise the file name, and rename the file when the H1 changes",
+      "nameI18n": {
+        "zh": "主标题与文件名"
+      },
+      "descriptionI18n": {
+        "zh": "主标题二选一：有一级标题就用它并隐去文件名标题，没有才用文件名；改一级标题同步改文件名"
+      },
+      "author": "虑得先生",
+      "repo": "6dooo/morz-title-filename",
+      "version": "1.1.0",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "0f1231fa6bd52478295d868a01f4dd5af427443501fa6ce20eb8b88cd290d76a"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-10T04:45:47Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.1.0",
+      "main": "main.js"
+    },
+    {
+      "id": "smart-filter",
+      "name": "智能筛选",
+      "description": "按目录/标签/frontmatter 条件筛选全库文件，表格/列表/画廊视图，支持分页、结果内快速筛选、排序、选列与预设；frontmatter 标量可直接就地编辑。",
+      "author": "Morz",
+      "repo": "cumany/morz-smart-filter",
+      "version": "1.0.1",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "fa03990a316fd7cafde74f2aa9db0746855638f8b84ad39cc87e13e20a44591e"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-09T22:39:56Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.1"
+    },
+    {
+      "id": "morz.reading-progress",
+      "name": "Reading progress",
+      "description": "Show reading progress and remaining time in the status bar.",
+      "nameI18n": {
+        "zh": "阅读进度"
+      },
+      "descriptionI18n": {
+        "zh": "在状态栏显示当前文档的阅读进度和剩余时间。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-reading-progress",
+      "version": "1.0.1",
+      "permissions": [
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "e09722ad97a9e793d9d7215b216426a09c44c684a3247cba0a662814bcfbc6c3"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-09T22:39:37Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.1"
+    },
+    {
+      "id": "morz-ribbon",
+      "name": "Ribbon 工具栏",
+      "description": "把单行格式栏重排为两行分组 Ribbon，启用即隐藏原生格式栏，窄屏自动折叠",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-ribbon-style-toolbar",
+      "version": "0.1.5",
+      "minAppVersion": "0.3.0",
+      "permissions": [
+        "workspace",
+        "views",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "vault:write"
+      ],
+      "sha256": {
+        "main.js": "39b626e0a0b178791c4c4c159bf0424f6c70cbcf53a5b83f0d6e6c4baf08c50f"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-09T07:18:12Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.5",
+      "main": "main.js"
+    },
+    {
+      "id": "morz-calendar-tasks",
+      "name": "日历与任务 Calendar & Tasks",
+      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；界面跟随 Morz 中英文自动切换。",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-calendar-task",
+      "version": "0.3.7",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "9a7fb9076b463881ba432bf5fb9c50f9e653e086acc95b808e28bcc7085dbef0"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-08T05:47:38Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.3.7",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.side-by-side-diff",
+      "name": "Side-by-side diff",
+      "description": "Compare two notes or a local text file side by side, line by line, with optional weak-difference filtering.",
+      "nameI18n": {
+        "zh": "文本并排比较"
+      },
+      "descriptionI18n": {
+        "zh": "把两篇笔记或一个本地文本文件按源码逐行并排比较，可忽略行尾空白、空行等弱差异。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-side-by-side-diff",
+      "version": "1.0.0",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "f5ce9927eacc1f54f8b04f15c8368ce6d8154f5f506b05f5c166a2a1c7daad44"
+      },
+      "stars": 0,
+      "downloads": 7,
+      "pushedAt": "2026-12-08T01:16:45Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.0"
+    },
+    {
+      "id": "folder-icons",
+      "name": "文件夹图标",
+      "description": "给文件树的文件夹设置 Lucide 图标：右键设置、图标可搜索（支持中文）、内置 2102 个图标、可按文件夹名规则批量匹配",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-folder-icons",
+      "version": "1.0.1",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "489c481bb70251fb53854b3af7df217b54dce2b7d540899bbf23f60d50ef495b"
+      },
+      "stars": 0,
+      "pushedAt": "2026-11-25T16:48:41Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon-128.svg",
+      "tag": "v1.0.1"
+    }
+  ],
+  "themes": [
+    {
+      "id": "wallpaper-engine",
+      "name": "壁纸引擎",
+      "description": "多款壁纸，随心切换",
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-theme",
+      "version": "1.0.8",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "ca1566ab37826835edee46a5f0df86be0462adc4a9703e150df9ec9a518e312d"
+      },
+      "stars": 1,
+      "downloads": 1,
+      "pushedAt": "2026-12-22T16:26:46Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.png",
+      "tag": "1.0.8",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Wallpaper Engine"
+    },
+    {
+      "id": "morz-gray-paper",
+      "name": "灰纸",
+      "description": "第三方亮色主题：灰纸、透印、宋体；三张纸分别联动冷/暖侧栏与强调色。",
+      "author": "Morz",
+      "repo": "cumany/morz-gray-paper",
+      "version": "1.1.3",
+      "minAppVersion": "0.3.0",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "3cc709f74f1ddc3cbabcfa28592aa50738d0d0eb8422b15dfff88a4f5faf4527"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-05T08:18:25Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.webp",
+      "tag": "v1.1.3",
+      "modes": [
+        "light"
+      ],
+      "nameEn": "Gray Paper",
+      "changelog": "1.1.3：补齐四/五/六级标题字号，h1–h6 逐级递减；不再受编辑器默认 h4/h5/h6 尺寸影响。"
+    },
+    {
+      "id": "catppuccin",
+      "name": "Catppuccin",
+      "description": "Catppuccin theme for Morz with Latte, Frappé, Macchiato, and Mocha palette variants.",
+      "author": "Huajin",
+      "repo": "xhuajin/morz-catppuccin",
+      "version": "1.0.3",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "03d7ef59065afc44d4dc11ed7cd9915d73368556b6acbd49a16af25f540e8522"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-02T16:10:52Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.png",
+      "commit": "e42f2fecc169fbfb3299d9be74e088952ca30155",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Catppuccin"
+    },
+    {
+      "id": "blue-topaz",
+      "name": "蓝托帕石",
+      "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
+      "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
+      "repo": "cumany/morz-bluetopaz",
+      "version": "1.0.2",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "52b795c9ff8180bc853635107b26d949ca3d0a4ee9e9984d20a8442d7ab49889"
+      },
+      "stars": 1,
+      "downloads": 3,
+      "pushedAt": "2026-11-29T04:50:59Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "preview": "preview.jpg",
+      "tag": "v1.0.2",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Blue Topaz"
+    }
+  ]
 }

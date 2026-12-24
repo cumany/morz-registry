@@ -1,177 +1,201 @@
 {
-  "generatedAt": "2026-12-24T04:26:15.755Z",
+  "generatedAt": "2026-12-24T04:31:26.984Z",
   "log": [
+    {
+      "level": "WARN",
+      "repo": "ai",
+      "message": "LLM_API_KEY 未配置：本次只做确定性校验，review.status=skipped",
+      "at": "2026-12-24T04:31:10.448Z"
+    },
     {
       "level": "INFO",
       "repo": "morz-plugin",
       "message": "发现 22 个仓库",
-      "at": "2026-12-24T04:25:49.064Z"
+      "at": "2026-12-24T04:31:11.172Z"
     },
     {
-      "level": "ERROR",
+      "level": "WARN",
       "repo": "juestchaos/morz-banners",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:50.129Z"
+      "message": "外部域名: api.pexels.com, api.unsplash.com, pixabay.com, www.flickr.com, live.staticflickr.com, example.com",
+      "at": "2026-12-24T04:31:11.722Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
+      "repo": "juestchaos/morz-banners",
+      "message": "v0.6.9 @ v0.6.9 · AI skipped",
+      "at": "2026-12-24T04:31:11.723Z"
+    },
+    {
+      "level": "INCLUDE",
       "repo": "asbg-bxzz/morz-pinout",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:51.067Z"
+      "message": "v0.1.0 @ v0.1.0 · AI skipped",
+      "at": "2026-12-24T04:31:12.553Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "TracingOrigins/morz-buttons-panel-plugin",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:51.947Z"
+      "message": "v1.0.2 @ 1.0.2 · AI skipped",
+      "at": "2026-12-24T04:31:13.074Z"
     },
     {
-      "level": "ERROR",
+      "level": "WARN",
       "repo": "liuke101/morz-local-attachments",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:52.815Z"
+      "message": "外部域名: images.weserv.nl, example",
+      "at": "2026-12-24T04:31:13.691Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
+      "repo": "liuke101/morz-local-attachments",
+      "message": "v1.1.2 @ v1.1.2 · AI skipped",
+      "at": "2026-12-24T04:31:13.692Z"
+    },
+    {
+      "level": "INCLUDE",
       "repo": "liuke101/morz-number-headings",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:53.718Z"
+      "message": "v1.3.0 @ v1.3.0 · AI skipped",
+      "at": "2026-12-24T04:31:14.319Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "Quorafind/rune-canvas-morz",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:55.038Z"
+      "message": "v0.5.1 @ v0.5.1 · AI skipped",
+      "at": "2026-12-24T04:31:15.158Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:56.508Z"
+      "message": "v1.0.7 @ 1.0.7 · AI skipped",
+      "at": "2026-12-24T04:31:16.099Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "TracingOrigins/morz-weather-plugin",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:57.507Z"
+      "message": "v1.0.4 @ 1.0.4 · AI skipped",
+      "at": "2026-12-24T04:31:16.543Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "Moyf/morz-easy-copy",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:58.314Z"
+      "message": "v1.0.0 @ v1.0.0 · AI skipped",
+      "at": "2026-12-24T04:31:17.094Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "xhuajin/css-snippets",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:25:59.400Z"
+      "message": "v1.0.0 @ 03711ec8bd13f0021d4a546792e6fb74e893ca95 · AI skipped",
+      "at": "2026-12-24T04:31:17.852Z"
     },
     {
-      "level": "ERROR",
+      "level": "WARN",
       "repo": "ChaoQiezi/morz-inktrans",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:00.717Z"
+      "message": "外部域名: platform.deepseek.com, api.deepseek.com, cloud.siliconflow.cn, api.siliconflow.cn, openrouter.ai, platform.moonshot.cn, api.moonshot.cn, open.bigmodel.cn, console.volcengine.com, ark.cn-beijing.volces.com, console.groq.com, api.groq.com",
+      "at": "2026-12-24T04:31:18.642Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
+      "repo": "ChaoQiezi/morz-inktrans",
+      "message": "v2.3.0 @ v2.3.0 · AI skipped",
+      "at": "2026-12-24T04:31:18.643Z"
+    },
+    {
+      "level": "INCLUDE",
       "repo": "6dooo/morz-html-viewer",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:01.491Z"
+      "message": "v1.1.1 @ v1.1.1 · AI skipped",
+      "at": "2026-12-24T04:31:19.052Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "dacarota/easy-note-font",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:02.285Z"
+      "message": "v1.0.2 @ v1.0.2 · AI skipped",
+      "at": "2026-12-24T04:31:19.574Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-zh-segmenter",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:03.749Z"
+      "message": "v1.0.0 @ v1.0.0 · AI skipped (未知权限: editor:word-segmenter)",
+      "at": "2026-12-24T04:31:20.485Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "Immortal-Sty/morz-neovim",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:04.673Z"
+      "message": "v0.3.2 @ v0.3.2 · AI skipped (未知权限: tools)",
+      "at": "2026-12-24T04:31:20.835Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "6dooo/morz-title-filename",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:05.514Z"
+      "message": "v1.1.0 @ v1.1.0 · AI skipped",
+      "at": "2026-12-24T04:31:21.286Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-smart-filter",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:06.359Z"
+      "message": "v1.0.1 @ v1.0.1 · AI skipped",
+      "at": "2026-12-24T04:31:21.748Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-reading-progress",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:07.132Z"
+      "message": "v1.0.1 @ v1.0.1 · AI skipped",
+      "at": "2026-12-24T04:31:22.220Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "juestchaos/morz-ribbon-style-toolbar",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:08.035Z"
+      "message": "v0.1.5 @ v0.1.5 · AI skipped",
+      "at": "2026-12-24T04:31:22.671Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "juestchaos/morz-calendar-task",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:08.947Z"
+      "message": "v0.3.7 @ v0.3.7 · AI skipped",
+      "at": "2026-12-24T04:31:23.156Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-side-by-side-diff",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:09.760Z"
+      "message": "v1.0.0 @ v1.0.0 · AI skipped",
+      "at": "2026-12-24T04:31:23.630Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "juestchaos/morz-folder-icons",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:10.718Z"
+      "message": "v1.0.1 @ v1.0.1 · AI skipped",
+      "at": "2026-12-24T04:31:24.100Z"
     },
     {
       "level": "INFO",
       "repo": "morz-theme",
       "message": "发现 4 个仓库",
-      "at": "2026-12-24T04:26:11.001Z"
+      "at": "2026-12-24T04:31:24.395Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:11.777Z"
+      "message": "v1.0.8 @ 1.0.8 · AI skipped",
+      "at": "2026-12-24T04:31:24.865Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-gray-paper",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:13.541Z"
+      "message": "v1.1.3 @ v1.1.3 · AI skipped",
+      "at": "2026-12-24T04:31:25.797Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "xhuajin/morz-catppuccin",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:14.560Z"
+      "message": "v1.0.3 @ e42f2fecc169fbfb3299d9be74e088952ca30155 · AI skipped",
+      "at": "2026-12-24T04:31:26.398Z"
     },
     {
-      "level": "ERROR",
+      "level": "INCLUDE",
       "repo": "cumany/morz-bluetopaz",
-      "message": "AI 审核失败，暂不收录: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-      "at": "2026-12-24T04:26:15.753Z"
+      "message": "v1.0.2 @ v1.0.2 · AI skipped",
+      "at": "2026-12-24T04:31:26.974Z"
     }
   ],
   "counts": {
-    "plugins": 0,
-    "themes": 0
+    "plugins": 22,
+    "themes": 4
   }
 }
