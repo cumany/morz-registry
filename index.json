@@ -1,41 +1,138 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798027268382,
+  "updatedAt": 1798084352017,
   "plugins": [
     {
-      "id": "local-images-plus",
-      "name": "Local Images Plus",
+      "id": "morz-banners",
+      "name": "Banners",
+      "description": "Add customizable image/video banners, page icons and effects to your notes.",
+      "nameI18n": {
+        "zh": "Banners 横幅"
+      },
+      "descriptionI18n": {
+        "zh": "为笔记添加可自定义的图片/视频横幅、页面图标与特效"
+      },
+      "author": "juestchaos",
+      "repo": "juestchaos/morz-banners",
+      "version": "0.6.9",
+      "minAppVersion": "0.3.23",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "editor:highlight",
+        "views",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "c245ab132168bedbbd4b2a662155c47d399ad06a3fde225be6c148fa54084b0e"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-24T03:20:24Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.6.9"
+    },
+    {
+      "id": "morz-pinout",
+      "name": "Pinout Preview",
+      "description": "Render aviation connector / D-Sub / RJ45 pinout diagrams from `pin` code blocks using a text DSL",
+      "nameI18n": {
+        "zh": "针脚配置预览"
+      },
+      "descriptionI18n": {
+        "zh": "在 `pin` 代码块里用文本 DSL 描述航空插头、D-Sub、RJ45 的逐针定义，实时渲染针脚视图、功能引线与接线表"
+      },
+      "author": "WorkBuddy (Morz native port)",
+      "repo": "asbg-bxzz/morz-pinout",
+      "version": "0.1.0",
+      "minAppVersion": "0.3.21",
+      "permissions": [],
+      "sha256": {
+        "main.js": "de680f851dcf9b48855d1fbf739b8877c670f1403ba0c7e685b801b8b53f9425"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-23T16:54:49Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.0",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.buttons-panel",
+      "name": "Buttons Panel",
+      "description": "A customizable buttons panel",
+      "nameI18n": {
+        "zh": "按钮面板"
+      },
+      "descriptionI18n": {
+        "zh": "一个可自定义的按钮面板"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-buttons-panel-plugin",
+      "version": "1.0.2",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "vault:read",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "d85768ef374b5791ace68b6f651e842caaac6b3c1ddabb85231b02b42e9bdc32"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-23T14:56:15Z",
+      "trust": "community",
+      "review": {
+        "status": "skipped"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.2"
+    },
+    {
+      "id": "local-attachments",
+      "name": "Local Attachments",
       "description": "Download remote media and inline images into your local vault, rewrite links to the saved files, and clean up orphaned attachments.",
       "nameI18n": {
-        "zh": "本地图片 Plus"
+        "zh": "本地附件"
       },
       "descriptionI18n": {
         "zh": "将远程媒体和网页内嵌图片下载到本地仓库，自动改写链接，并清理孤立附件。"
       },
       "author": "liuke101",
       "repo": "liuke101/morz-local-attachments",
-      "version": "1.0.0",
+      "version": "1.1.2",
       "minAppVersion": "0.3.21",
       "permissions": [
         "vault:read",
         "vault:write",
         "workspace",
-        "editor:insert",
         "settings",
         "http"
       ],
       "sha256": {
-        "main.js": "540c8d9bb527ed61573436ef87c3802cdc7afe6796de4a846aa0e640ef3c9677"
+        "main.js": "f271fc370d136e6b6287b54b411d8fca531952fa16d3d71292319bfcd846ad46"
       },
       "stars": 0,
-      "pushedAt": "2026-12-23T11:47:05Z",
+      "pushedAt": "2026-12-23T14:14:46Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v1.0.0",
+      "tag": "v1.1.2",
       "main": "main.js"
     },
     {
@@ -50,7 +147,7 @@
       },
       "author": "liuke101",
       "repo": "liuke101/morz-number-headings",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "minAppVersion": "0.3.21",
       "permissions": [
         "workspace",
@@ -60,16 +157,16 @@
         "settings"
       ],
       "sha256": {
-        "main.js": "f4276f24bef535f31046a03553ebea3c9efdf0595453cae961590dc7d8e56874"
+        "main.js": "f57995ba368ca2ca6d6d6252435149e8f9c7f9ec5e89273c840cf50e7532b94e"
       },
       "stars": 0,
-      "pushedAt": "2026-12-23T02:48:55Z",
+      "pushedAt": "2026-12-23T13:45:26Z",
       "trust": "community",
       "review": {
         "status": "skipped"
       },
       "icon": "icon.svg",
-      "tag": "v1.2.1",
+      "tag": "v1.3.0",
       "main": "main.js"
     },
     {
@@ -171,39 +268,6 @@
       },
       "icon": "icon.svg",
       "tag": "1.0.4"
-    },
-    {
-      "id": "morz.buttons-panel",
-      "name": "Buttons Panel",
-      "description": "A customizable buttons panel",
-      "nameI18n": {
-        "zh": "按钮面板"
-      },
-      "descriptionI18n": {
-        "zh": "一个可自定义的按钮面板"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-buttons-panel-plugin",
-      "version": "1.0.1",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "vault:read",
-        "settings",
-        "editor:insert"
-      ],
-      "sha256": {
-        "main.js": "528763dbda71a85d15e65ebd34e792f2a870685bd9d6ac706eb5ae90e40fa32c"
-      },
-      "stars": 0,
-      "downloads": 2,
-      "pushedAt": "2026-12-23T11:27:09Z",
-      "trust": "community",
-      "review": {
-        "status": "skipped"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.1"
     },
     {
       "id": "morz-easy-copy",
