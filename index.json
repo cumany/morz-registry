@@ -1,8 +1,135 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798088732200,
+  "updatedAt": 1798192387329,
   "plugins": [
+    {
+      "id": "rune-canvas",
+      "name": "Rune Canvas",
+      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
+      "nameI18n": {
+        "zh": "Rune Canvas 画布"
+      },
+      "descriptionI18n": {
+        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
+      },
+      "author": "Boninall",
+      "repo": "Quorafind/rune-canvas-morz",
+      "version": "0.8.1",
+      "minAppVersion": "0.3.21",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:direct",
+        "views",
+        "settings",
+        "ai"
+      ],
+      "sha256": {
+        "main.js": "1687cd39c51653beb157cd26e0f7d82d3a58aea301bb1cc0fc9fcbdf6f4b167d"
+      },
+      "stars": 2,
+      "downloads": 10,
+      "pushedAt": "2026-12-25T09:43:35Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Manifest 权限包含 'ai', 'vault:write' 及 'editor:direct'，行为与功能（画布编辑、AI 生成、保存）匹配。",
+          "代码使用 WebAssembly 处理核心逻辑（节点布局、解析），未见远程加载代码或混淆指令。",
+          "未检测到外部网络请求或数据外传行为，仅涉及本地 Vault 文件操作。",
+          "存在 1.4MB+ 的打包代码，虽无法逐行审计，但结构清晰，无恶意模式。"
+        ],
+        "summary": "功能完整的画布插件，权限合理，未发现恶意或越权行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-25T09:50:59.680Z"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.8.1",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "description": "Full-screen wallpapers with built-in presets and custom imports",
+      "nameI18n": {
+        "zh": "壁纸引擎"
+      },
+      "descriptionI18n": {
+        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
+      "version": "1.0.8",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "vault:read",
+        "workspace",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "e0607ff3142e717c2cc05e312096dfc2b349f01d7fb319fda841e37ccf5e70fa"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-25T08:20:04Z",
+      "trust": "community",
+      "review": {
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "代码包含约 2MB 的内联 Base64 数据 (BUILTIN_IMAGES)，导致无法完整静态审查，且大量占用内存。",
+          "manifest 声明 'workspace' 和 'vault:read' 权限，代码调用 `ctx.vault.readBlob` 读取文件并压缩后存储在本地 storage (dataURL)，行为与权限基本一致，但涉及大量 IO 操作。",
+          "代码使用 `innerHTML` 注入 SVG 图标 (header.js)，虽内容为常量且无 XSS 风险，但属于动态 DOM 操作。"
+        ],
+        "summary": "壁纸插件功能正常，权限匹配，但包含巨大的内联 Base64 资源导致代码不可完整审查，且涉及本地文件读取。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-25T09:51:22.258Z"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.8"
+    },
+    {
+      "id": "morz-calendar-tasks",
+      "name": "日历与任务 Calendar & Tasks",
+      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；右栏今日工作台（快捷输入、今天/逾期/未排期分组、就地完成与改期）；界面跟随 Morz 中英文自动切换。",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-calendar-task",
+      "version": "0.4.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "31b2a8820040cc0a96315eee87ae9e9d58f9113bf31a7f0f27e9b40ce758558b"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-25T05:21:31Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限范围合理：仅使用 vault:read/write, editor:insert 等本地操作，无网络请求。",
+          "代码结构清晰：本地优先，无动态执行、无混淆、无远程加载代码。",
+          "数据操作安全：写入操作仅限用户配置路径或宿主日记目录，且有二次确认机制。",
+          "UI 渲染规范：使用 textContent 和 SVG 创建节点，避免 innerHTML 注入风险。",
+          "无破坏性行为：删除任务需两步确认，无静默删除或数据覆盖逻辑。"
+        ],
+        "summary": "本地日历与任务插件，功能完整且权限最小化，无安全恶意行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-25T09:51:43.352Z"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.4.0",
+      "main": "main.js"
+    },
     {
       "id": "morz-banners",
       "name": "Banners",
@@ -13,9 +140,9 @@
       "descriptionI18n": {
         "zh": "为笔记添加可自定义的图片/视频横幅、页面图标与特效"
       },
-      "author": "juestchaos",
+      "author": "morz",
       "repo": "juestchaos/morz-banners",
-      "version": "0.6.9",
+      "version": "0.6.10",
       "minAppVersion": "0.3.23",
       "permissions": [
         "vault:read",
@@ -29,26 +156,114 @@
         "http"
       ],
       "sha256": {
-        "main.js": "c245ab132168bedbbd4b2a662155c47d399ad06a3fde225be6c148fa54084b0e"
+        "main.js": "6ebf306bba2c5b2247d96196a2478b921bd88b54b966e70d5222857fdb78d475"
       },
       "stars": 0,
-      "pushedAt": "2026-12-24T04:20:57Z",
+      "pushedAt": "2026-12-25T01:06:56Z",
       "trust": "community",
       "review": {
-        "status": "warn",
-        "risk": "medium",
+        "status": "pass",
+        "risk": "low",
         "reasons": [
-          "代码主体在中间省略了 122997 字节，无法确认被省略部分是否存在动态代码执行、数据外传或破坏性写入等恶意行为。",
-          "Manifest 声明了 `vault:write` 权限，插件包含 `writeField` 逻辑，具备修改用户笔记内容的风险，需确认具体写入目标是否受限于笔记属性。",
-          "插件允许用户配置多个第三方图片 API Key (Pexels, Unsplash 等) 并发起网络请求，若用户配置了 Key，插件会将密钥传输至这些第三方服务，存在密钥泄露风险。",
-          "使用 `innerHTML` 或 DOM 注入的方式渲染 UI（如 CSS 注入、DOM 操作），虽为插件常见做法，但需警惕潜在的 XSS 风险。"
+          "网络请求限制在 manifest 声明的白名单域名内（Pexels, Unsplash, Pixabay, Flickr），用于下载横幅图片，未检测到其他外传行为。",
+          "权限声明（vault:read/write, editor, workspace, settings）与代码中通过 ctx 修改笔记属性、插入 DOM 及访问设置的行为一致。",
+          "代码通过 URL.createObjectURL 处理本地或下载的图片资源，并在 deactivate 钩子中正确清理 blob URLs，未泄露敏感数据。",
+          "无动态代码执行、无混淆逻辑，代码逻辑清晰，通过 IIFE 和 module.exports 导出标准插件接口。",
+          "CSS 注入仅包含插件内部样式类（.pb-*），未使用 position: fixed 覆盖全屏 DOM，也未使用同步阻塞主线程的 API。"
         ],
-        "summary": "代码存在大量不可见部分且拥有较高的文件写权限和网络请求权限，无法完全排除恶意行为，建议人工完整审计或限制网络权限。",
+        "summary": "功能正常的横幅插件，权限使用得当，网络行为透明且符合声明，无安全风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:56:59.542Z"
+        "at": "2026-12-25T09:52:05.523Z"
       },
       "icon": "icon.svg",
-      "tag": "v0.6.9"
+      "tag": "v0.6.10"
+    },
+    {
+      "id": "morz.buttons-panel",
+      "name": "Buttons Panel",
+      "description": "A customizable buttons panel",
+      "nameI18n": {
+        "zh": "按钮面板"
+      },
+      "descriptionI18n": {
+        "zh": "一个可自定义的按钮面板"
+      },
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-buttons-panel-plugin",
+      "version": "1.0.3",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "workspace",
+        "vault:read",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "b4e37b7c2906caf77306b121165ca2248b82afd94c9d4480848aefce7760277b"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-24T19:53:59Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明清晰且仅用于本地UI渲染、设置存储及文件/命令索引，未发现越权网络传输",
+          "openExternal 函数仅使用 window.open 和标准 DOM 锚点点击，并包含 isSafeUrl 过滤 javascript/data 协议",
+          "safeSvg 函数严格白名单过滤 SVG 标签与属性，有效防止 SVG 注入导致的 XSS 风险",
+          "代码结构清晰，无动态执行代码 (eval/Function) 或混淆逻辑，无同步阻塞主线程行为"
+        ],
+        "summary": "该插件代码质量良好，权限使用合规，具备完善的安全防护措施，未发现恶意行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-25T09:52:25.287Z"
+      },
+      "icon": "icon.svg",
+      "tag": "1.0.3"
+    },
+    {
+      "id": "keyboard-binding",
+      "name": "Keyboard Bindings",
+      "description": "Draw a collapsible simulated keyboard above the shortcut search bar; bound keys are green and binding conflicts are red. Click keys to filter shortcuts or bind them directly.",
+      "nameI18n": {
+        "en": "Keyboard Bindings",
+        "zh": "快捷键键盘"
+      },
+      "descriptionI18n": {
+        "en": "Draw a collapsible simulated keyboard above the shortcut search bar; bound keys are green and binding conflicts are red. Click keys to filter shortcuts or bind them directly.",
+        "zh": "在快捷键页搜索栏上方绘制可折叠的模拟键盘，已绑定为绿色、绑定冲突为红色；可点击按键筛选或直接绑定快捷键。"
+      },
+      "author": "Blontern",
+      "repo": "Blontern/morz-keyboard-binding",
+      "version": "1.1.0",
+      "minAppVersion": "0.3.22",
+      "permissions": [
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "0cd2776a86861956a7d2a0bb1b8a050dd8611e486c48fce92bb6b0ba1a9681b1"
+      },
+      "stars": 0,
+      "downloads": 2,
+      "pushedAt": "2026-12-24T08:09:50Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码逻辑清晰，仅在设置界面插入模拟键盘 UI，无网络请求或外部数据传输。",
+          "使用 MutationObserver 监听 DOM 变化以刷新键盘状态，属于常见的 UI 交互技术，无恶意行为。",
+          "通过 window.plugins.hostApp 读取快捷键配置，符合插件读取宿主数据的正常权限范围。",
+          "无动态执行代码（eval/new Function）、无混淆、无敏感文件操作。",
+          "manifest 权限声明为 settings，与代码行为（读取快捷键设置）一致。"
+        ],
+        "summary": "插件在设置页插入模拟键盘以辅助快捷键绑定，代码可读，无网络外传或恶意行为，权限使用合理。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-25T09:52:44.759Z"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.1.0",
+      "main": "main.js"
     },
     {
       "id": "morz-pinout",
@@ -87,50 +302,6 @@
       "icon": "icon.svg",
       "tag": "v0.1.0",
       "main": "main.js"
-    },
-    {
-      "id": "morz.buttons-panel",
-      "name": "Buttons Panel",
-      "description": "A customizable buttons panel",
-      "nameI18n": {
-        "zh": "按钮面板"
-      },
-      "descriptionI18n": {
-        "zh": "一个可自定义的按钮面板"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-buttons-panel-plugin",
-      "version": "1.0.2",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "workspace",
-        "vault:read",
-        "settings",
-        "editor:insert"
-      ],
-      "sha256": {
-        "main.js": "d85768ef374b5791ace68b6f651e842caaac6b3c1ddabb85231b02b42e9bdc32"
-      },
-      "stars": 0,
-      "downloads": 1,
-      "pushedAt": "2026-12-23T14:56:15Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "Permissions are explicitly scoped to workspace, vault:read, settings, and editor:insert, matching the plugin's functionality without requesting excessive access.",
-          "The openExternal function enforces URL safety by rejecting javascript, data, file, and vbscript schemes, preventing malicious link execution.",
-          "Custom SVG icons are sanitized through a strict allowlist of tags and attributes, filtering out potentially dangerous elements and scripts.",
-          "The code uses standard DOM manipulation and Morz SDK APIs without resorting to dynamic code execution, innerHTML injection, or network data exfiltration.",
-          "State persistence is handled via the settings API with proper error handling and chaining, ensuring no direct or destructive file system writes."
-        ],
-        "summary": "The plugin safely implements a customizable button panel with strict input validation, URL sanitization, and permission-scoped operations, showing no signs of malicious behavior.",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:57:40.355Z"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.2"
     },
     {
       "id": "local-attachments",
@@ -221,95 +392,6 @@
       "icon": "icon.svg",
       "tag": "v1.3.0",
       "main": "main.js"
-    },
-    {
-      "id": "rune-canvas",
-      "name": "Rune Canvas",
-      "description": "Edit JSON Canvas and Excalidraw drawings with MindMap mode, live Markdown, LaTeX, Mermaid, PDF pages, media, autosave, and version history.",
-      "nameI18n": {
-        "zh": "Rune Canvas 画布"
-      },
-      "descriptionI18n": {
-        "zh": "支持脑图模式、JSON Canvas 与 Excalidraw 双向编辑、实时 Markdown、公式、图表、PDF、媒体、自动保存与历史版本。"
-      },
-      "author": "Boninall",
-      "repo": "Quorafind/rune-canvas-morz",
-      "version": "0.5.1",
-      "minAppVersion": "0.3.21",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "editor:direct",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "27387a7a5f70abbc194ef46be436d75862bb1332e251ea78ab99a4b8cbb1b34d"
-      },
-      "stars": 2,
-      "downloads": 2,
-      "pushedAt": "2026-12-23T01:13:02Z",
-      "trust": "community",
-      "review": {
-        "status": "warn",
-        "risk": "medium",
-        "reasons": [
-          "主代码为打包后的混淆/压缩产物，无法完整审计所有逻辑细节",
-          "使用了 WebAssembly 模块（WASM）执行核心逻辑，增加了行为不确定性",
-          "声明了 vault:write 权限，且代码中包含 vault.create 和文件读写操作，需确认是否符合预期功能边界",
-          "使用了 MutationObserver 监听 DOM 变化以管理嵌入视图的生命周期，虽常见但需关注其对应用性能的影响",
-          "代码中包含大量中文硬编码字符串，可能是多语言支持的一部分，但也可能用于规避审查或混淆意图"
-        ],
-        "summary": "插件功能复杂且包含 WASM 组件，代码为打包产物难以完全审计，建议谨慎安装并观察其行为。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:58:49.142Z"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.5.1",
-      "main": "main.js"
-    },
-    {
-      "id": "morz.wallpaper-engine",
-      "name": "Wallpaper Engine",
-      "description": "Full-screen wallpapers with built-in presets and custom imports",
-      "nameI18n": {
-        "zh": "壁纸引擎"
-      },
-      "descriptionI18n": {
-        "zh": "全屏壁纸引擎，内置多款预设，支持导入自定义图片"
-      },
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "version": "1.0.7",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "vault:read",
-        "workspace",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "b346270a6a66bb45f32ba53efeec986943b7549571d5f8ba1cc077651ea891eb"
-      },
-      "stars": 0,
-      "downloads": 1,
-      "pushedAt": "2026-12-22T16:32:40Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "Manifest declares 'vault:read', 'workspace', and 'settings' permissions, which are strictly sufficient for the plugin's functionality (reading images, storing custom wallpapers, UI settings).",
-          "No network requests are made; all operations are local to the plugin storage and UI DOM.",
-          "Use of `innerHTML` is limited to static SVG icon constants defined within the code, not user-generated content.",
-          "Code is clean, well-structured, and includes proper cleanup (`deactivate`) and error handling."
-        ],
-        "summary": "The plugin operates within its declared permissions, uses local storage for custom wallpapers, and presents no security risks such as data exfiltration or dynamic code execution.",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:59:12.155Z"
-      },
-      "icon": "icon.svg",
-      "tag": "1.0.7"
     },
     {
       "id": "morz.weather",
@@ -824,45 +906,6 @@
       "main": "main.js"
     },
     {
-      "id": "morz-calendar-tasks",
-      "name": "日历与任务 Calendar & Tasks",
-      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；界面跟随 Morz 中英文自动切换。",
-      "author": "PKMer",
-      "repo": "juestchaos/morz-calendar-task",
-      "version": "0.3.7",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "views",
-        "settings",
-        "editor:insert"
-      ],
-      "sha256": {
-        "main.js": "9a7fb9076b463881ba432bf5fb9c50f9e653e086acc95b808e28bcc7085dbef0"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-08T05:47:38Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "Permissions ('vault:read', 'vault:write', 'workspace', 'views', 'settings', 'editor:insert') align with functionality (calendar/task management, local ICS reading, writing back task states).",
-          "No external network requests found; ICS parsing is strictly local using `ctx.vault.read` and user-defined patterns within the vault.",
-          "Code is readable (IIFE wrapper, no dynamic `eval`, no obfuscation, clear modular structure).",
-          "DOM manipulation uses standard `document.createElement` and `textContent`, avoiding `innerHTML` injection risks.",
-          "No access to Node/Electron APIs or forbidden host objects (`window.app`); interactions are limited to Morz SDK context."
-        ],
-        "summary": "A well-structured, local-first calendar and task management plugin with no malicious behaviors or excessive permissions.",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:03:33.937Z"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.3.7",
-      "main": "main.js"
-    },
-    {
       "id": "morz.side-by-side-diff",
       "name": "Side-by-side diff",
       "description": "Compare two notes or a local text file side by side, line by line, with optional weak-difference filtering.",
@@ -950,29 +993,30 @@
       "description": "多款壁纸，随心切换",
       "author": "Kevin",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "permissions": [],
       "sha256": {
-        "theme.css": "ca1566ab37826835edee46a5f0df86be0462adc4a9703e150df9ec9a518e312d"
+        "theme.css": "fab7a8338678ee86e9cb07c024f01be0df209bb1405a105cc812531c2c282738"
       },
       "stars": 1,
       "downloads": 1,
-      "pushedAt": "2026-12-22T16:26:46Z",
+      "pushedAt": "2026-12-25T08:20:05Z",
       "trust": "community",
       "review": {
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "纯 CSS 主题，无 JavaScript 或外部网络请求",
-          "url() 仅引用本地 assets/ 下的 jpg 图片，无外链或 @import 风险",
-          "样式仅控制 UI 外观，未使用全屏遮挡或破坏性 DOM 操作"
+          "Manifest 仅声明 theme 相关字段（modes, dark, preview），无 JS 权限或网络访问声明，符合主题规范。",
+          "CSS 代码中所有资源引用均为本地相对路径（assets/light/1.jpg 等），未发现外链、@import 外部域名或可疑的 url()。",
+          "未包含任何 JavaScript 逻辑、动态执行代码、混淆内容或数据外传行为，纯样式定义。",
+          "使用 CSS 变量和标准属性（backdrop-filter, color-mix）实现视觉效果，无破坏性 DOM 操作或同步阻塞行为。"
         ],
-        "summary": "该壁纸主题仅通过 CSS 实现视觉样式，权限与行为一致，未发现网络外传、动态执行或破坏性写入。",
+        "summary": "纯 CSS 主题文件，资源引用安全，无 JS 逻辑，权限与行为一致，通过审查。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:04:27.426Z"
+        "at": "2026-12-25T09:53:04.347Z"
       },
       "preview": "preview.png",
-      "tag": "1.0.8",
+      "tag": "1.0.9",
       "modes": [
         "light",
         "dark"
