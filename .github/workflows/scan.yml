@@ -30,3 +30,9 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
           keep_files: false
+      # 客户端的社区索引优先读 jsDelivr；不主动 purge 会继续发昨天的旧索引
+      - name: Purge jsDelivr cache
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 30 "https://purge.jsdelivr.net/gh/cumany/morz-registry@gh-pages/index.json"
+          curl -fsSL --max-time 30 "https://purge.jsdelivr.net/gh/cumany/morz-registry@gh-pages/scan-report.json"
