@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798192387329,
+  "updatedAt": 1798277038920,
   "plugins": [
     {
       "id": "rune-canvas",
@@ -15,7 +15,7 @@
       },
       "author": "Boninall",
       "repo": "Quorafind/rune-canvas-morz",
-      "version": "0.8.1",
+      "version": "0.8.3",
       "minAppVersion": "0.3.21",
       "permissions": [
         "vault:read",
@@ -27,28 +27,71 @@
         "ai"
       ],
       "sha256": {
-        "main.js": "1687cd39c51653beb157cd26e0f7d82d3a58aea301bb1cc0fc9fcbdf6f4b167d"
+        "main.js": "47fdec6ae13fe0e01b88626c0c2297ba033b56a6674773f2a7026c0bd72781d8"
       },
       "stars": 2,
-      "downloads": 10,
-      "pushedAt": "2026-12-25T09:43:35Z",
+      "downloads": 5,
+      "pushedAt": "2026-12-26T04:21:21Z",
       "trust": "community",
       "review": {
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "Manifest 权限包含 'ai', 'vault:write' 及 'editor:direct'，行为与功能（画布编辑、AI 生成、保存）匹配。",
-          "代码使用 WebAssembly 处理核心逻辑（节点布局、解析），未见远程加载代码或混淆指令。",
-          "未检测到外部网络请求或数据外传行为，仅涉及本地 Vault 文件操作。",
-          "存在 1.4MB+ 的打包代码，虽无法逐行审计，但结构清晰，无恶意模式。"
+          "代码为合法的 Rust/WASM 打包产物，用于处理 Canvas/Excalidraw 布局计算，逻辑清晰无混淆。",
+          "manifest 声明的权限 (vault:read/write, editor:direct) 与代码行为（读写文件、编辑画布）一致。",
+          "未检测到动态网络请求、eval、或向外部服务器发送数据的行为。",
+          "虽然使用了 Web Worker 加载 WASM，但属于标准插件架构，非恶意动态执行。",
+          "无敏感密钥泄露或破坏性文件操作。"
         ],
-        "summary": "功能完整的画布插件，权限合理，未发现恶意或越权行为。",
+        "summary": "功能正常的画布编辑插件，权限与行为匹配，无安全风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:50:59.680Z"
+        "at": "2026-12-26T09:23:15.989Z"
       },
       "icon": "icon.svg",
-      "tag": "v0.8.1",
+      "tag": "v0.8.3",
       "main": "main.js"
+    },
+    {
+      "id": "morz.folder-icons",
+      "name": "File & Folder Icons",
+      "description": "Set Lucide icons or emoji on files and folders in the file tree: right-click to pick, search in English or Chinese, name rules, and recently used icons",
+      "nameI18n": {
+        "zh": "文件与文件夹图标"
+      },
+      "descriptionI18n": {
+        "zh": "给文件树的文件和文件夹设置图标：右键设置、可搜索（支持中文）、内置 2102 个 Lucide 图标与 199 个表情、按名称规则批量匹配、最近使用置顶"
+      },
+      "author": "PKMer",
+      "repo": "juestchaos/morz-folder-icons",
+      "version": "1.0.2",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "ea49a5d1e80776fa79b016c8af9e39bc2450223157177de4a465ccf67411b8f9"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-25T09:58:16Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码逻辑清晰，未发现网络请求、数据外传或混淆代码。",
+          "manifest 声明了 vault:write 权限，用于在库根目录保存/读取配置文件 (VAULT_FILE)，属于功能必要且范围可控。",
+          "UI 操作（右键菜单、视图、设置）均在 Morz 插件框架允许范围内，未使用 Node/Electron 或 window.app。",
+          "图标数据 (LUCIDE) 为静态资源，未动态加载或执行外部代码。"
+        ],
+        "summary": "插件功能完整且安全，权限声明与实际行为一致，无恶意代码特征。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T09:23:39.191Z"
+      },
+      "icon": "icon-128.svg",
+      "tag": "v1.0.2"
     },
     {
       "id": "morz.wallpaper-engine",
@@ -948,42 +991,6 @@
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
-    },
-    {
-      "id": "folder-icons",
-      "name": "文件夹图标",
-      "description": "给文件树的文件夹设置 Lucide 图标：右键设置、图标可搜索（支持中文）、内置 2102 个图标、可按文件夹名规则批量匹配",
-      "author": "PKMer",
-      "repo": "juestchaos/morz-folder-icons",
-      "version": "1.0.1",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "489c481bb70251fb53854b3af7df217b54dce2b7d540899bbf23f60d50ef495b"
-      },
-      "stars": 0,
-      "pushedAt": "2026-11-25T16:48:41Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "权限声明与功能匹配，主要使用 UI 和配置操作，虽有 vault:write 但仅用于插件自备份文件",
-          "代码逻辑清晰，无网络请求、动态执行或远程代码加载行为",
-          "无数据窃取或敏感信息外传迹象",
-          "使用 document.body 挂载浮层属常规 UI 操作，无破坏性写入或阻塞主线程风险"
-        ],
-        "summary": "功能明确、行为良性，未发现安全风险",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:04:21.032Z"
-      },
-      "icon": "icon-128.svg",
-      "tag": "v1.0.1"
     }
   ],
   "themes": [
