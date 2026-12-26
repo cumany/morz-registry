@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798277038920,
+  "updatedAt": 1798306293209,
   "plugins": [
     {
       "id": "rune-canvas",
@@ -34,18 +34,18 @@
       "pushedAt": "2026-12-26T04:21:21Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "代码为合法的 Rust/WASM 打包产物，用于处理 Canvas/Excalidraw 布局计算，逻辑清晰无混淆。",
-          "manifest 声明的权限 (vault:read/write, editor:direct) 与代码行为（读写文件、编辑画布）一致。",
-          "未检测到动态网络请求、eval、或向外部服务器发送数据的行为。",
-          "虽然使用了 Web Worker 加载 WASM，但属于标准插件架构，非恶意动态执行。",
-          "无敏感密钥泄露或破坏性文件操作。"
+          "代码体积巨大（省略约 1.5MB），无法完整审查所有逻辑，存在隐藏行为风险。",
+          "Manifest 声明了 'ai' 权限，暗示可能涉及 AI 调用或数据交互，需警惕潜在的数据外传。",
+          "包含 WebAssembly 模块（Rune Canvas 核心逻辑），虽然通常是性能优化，但也增加了代码审计难度。",
+          "权限列表包含 'vault:write' 和 'editor:direct'，属于高权限写操作，需确认其写入行为仅限于 Canvas 文件。"
         ],
-        "summary": "功能正常的画布编辑插件，权限与行为匹配，无安全风险。",
+        "summary": "功能强大的可视化插件，但因代码量过大无法完全审计且具备高权限，建议谨慎使用。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-26T09:23:15.989Z"
+        "at": "2026-12-26T17:21:27.040Z",
+        "inputHash": "212d99e7968f341b6f77a3dc24aebeb7eb3f291f9a68b3ccbc5c6bc18a8895e1"
       },
       "icon": "icon.svg",
       "tag": "v0.8.3",
@@ -81,14 +81,15 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码逻辑清晰，未发现网络请求、数据外传或混淆代码。",
-          "manifest 声明了 vault:write 权限，用于在库根目录保存/读取配置文件 (VAULT_FILE)，属于功能必要且范围可控。",
-          "UI 操作（右键菜单、视图、设置）均在 Morz 插件框架允许范围内，未使用 Node/Electron 或 window.app。",
-          "图标数据 (LUCIDE) 为静态资源，未动态加载或执行外部代码。"
+          "无网络请求行为：代码中未出现 fetch, XMLHttpRequest, WebSocket 或任何外链资源加载。",
+          "无动态代码执行：未使用 eval, new Function, document.write 或 innerHTML 注入脚本。",
+          "文件操作符合 manifest 权限：仅使用 C.vault 读写配置文件（folder-icons-config.json），用于持久化图标映射数据，未越权访问系统文件。",
+          "DOM 操作常规：使用 document.body.appendChild 创建浮层，属于正常的 UI 增强，未实施全屏遮挡或恶意 DOM 劫持。"
         ],
-        "summary": "插件功能完整且安全，权限声明与实际行为一致，无恶意代码特征。",
+        "summary": "该插件代码逻辑清晰，主要用于本地文件树图标定制，无网络外传或破坏性操作，权限声明与行为一致。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-26T09:23:39.191Z"
+        "at": "2026-12-26T17:21:50.384Z",
+        "inputHash": "1f079a211db950ec03bf93e3f2535379c3479255921bc42db6b667b2e4594443"
       },
       "icon": "icon-128.svg",
       "tag": "v1.0.2"
@@ -120,16 +121,18 @@
       "pushedAt": "2026-12-25T08:20:04Z",
       "trust": "community",
       "review": {
-        "status": "warn",
-        "risk": "medium",
+        "status": "pass",
+        "risk": "low",
         "reasons": [
-          "代码包含约 2MB 的内联 Base64 数据 (BUILTIN_IMAGES)，导致无法完整静态审查，且大量占用内存。",
-          "manifest 声明 'workspace' 和 'vault:read' 权限，代码调用 `ctx.vault.readBlob` 读取文件并压缩后存储在本地 storage (dataURL)，行为与权限基本一致，但涉及大量 IO 操作。",
-          "代码使用 `innerHTML` 注入 SVG 图标 (header.js)，虽内容为常量且无 XSS 风险，但属于动态 DOM 操作。"
+          "权限使用合理：manifest 声明了 'vault:read' 和 'workspace'，代码中仅调用 ctx.vault.readBlob 读取图片文件和 ctx.storage 管理设置，未发现未声明的写操作或数据外传。",
+          "无恶意网络行为：代码未包含 fetch/XHR 调用，所有资源（图片、SVG）均通过 base64 嵌入或本地 Canvas 生成，不存在数据泄露风险。",
+          "DOM 操作安全：使用 document.createElement 和 textContent 构建 UI，仅在固定 SVG 图标处使用 innerHTML，无动态执行外部脚本或注入风险。",
+          "资源管理得当：实现了 dispose/cleanup 逻辑，定时器有清理机制，Canvas 缩略图有缓存限制，避免内存泄漏。"
         ],
-        "summary": "壁纸插件功能正常，权限匹配，但包含巨大的内联 Base64 资源导致代码不可完整审查，且涉及本地文件读取。",
+        "summary": "该插件功能与权限一致，代码结构清晰且无安全隐患，准予通过。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:51:22.258Z"
+        "at": "2026-12-26T17:22:13.307Z",
+        "inputHash": "4a3fb1d284640cacc3a2357f1bc638918db49c07283268bb018dab528c9e080f"
       },
       "icon": "icon.svg",
       "tag": "1.0.8"
@@ -156,18 +159,18 @@
       "pushedAt": "2026-12-25T05:21:31Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "权限范围合理：仅使用 vault:read/write, editor:insert 等本地操作，无网络请求。",
-          "代码结构清晰：本地优先，无动态执行、无混淆、无远程加载代码。",
-          "数据操作安全：写入操作仅限用户配置路径或宿主日记目录，且有二次确认机制。",
-          "UI 渲染规范：使用 textContent 和 SVG 创建节点，避免 innerHTML 注入风险。",
-          "无破坏性行为：删除任务需两步确认，无静默删除或数据覆盖逻辑。"
+          "代码量巨大且被截断（省略 165KB），无法完整审计所有逻辑，存在潜在未审查区域。",
+          "使用 `ctx.vault.read` 读取本地 ICS 文件，虽然限制在本地库内，但 `icsAutoScan` 开启时会扫描全库，增加了读取范围的不确定性。",
+          "依赖 `localStorage` (`morz.language`) 和宿主全局变量 (`window.morzApp`) 进行语言检测，存在与宿主版本兼容性风险。",
+          "动态生成 SVG 路径和 DOM 元素，虽未见明显注入，但复杂 UI 逻辑可能带来维护性风险。"
         ],
-        "summary": "本地日历与任务插件，功能完整且权限最小化，无安全恶意行为。",
+        "summary": "功能完善的本地日历插件，无恶意外传行为，但代码过长且包含大量 DOM 操作，无法完全排除未审计区域的风险，建议作为 warn 通过并关注版本更新。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:51:43.352Z"
+        "at": "2026-12-26T17:23:12.345Z",
+        "inputHash": "61b1848f70058da8f833d62791e35811f682e3489d45830b1a09b9101788f793"
       },
       "icon": "icon.svg",
       "tag": "v0.4.0",
@@ -205,18 +208,18 @@
       "pushedAt": "2026-12-25T01:06:56Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "网络请求限制在 manifest 声明的白名单域名内（Pexels, Unsplash, Pixabay, Flickr），用于下载横幅图片，未检测到其他外传行为。",
-          "权限声明（vault:read/write, editor, workspace, settings）与代码中通过 ctx 修改笔记属性、插入 DOM 及访问设置的行为一致。",
-          "代码通过 URL.createObjectURL 处理本地或下载的图片资源，并在 deactivate 钩子中正确清理 blob URLs，未泄露敏感数据。",
-          "无动态代码执行、无混淆逻辑，代码逻辑清晰，通过 IIFE 和 module.exports 导出标准插件接口。",
-          "CSS 注入仅包含插件内部样式类（.pb-*），未使用 position: fixed 覆盖全屏 DOM，也未使用同步阻塞主线程的 API。"
+          "代码量过大（包含126KB省略），无法完整审查所有逻辑",
+          "权限偏大：同时声明了 vault:write, workspace, http 等，且网络请求包含多张图床源（Pexels/Unsplash/Pixabay/Flickr），超出单纯显示图片的范围",
+          "涉及大量 DOM 操作与 CSS 注入（injectStyle），存在潜在的 UI 干扰或样式污染风险",
+          "未声明明确的 Node/Electron 越权，但使用了 window.addEventListener 和复杂的 CM6 扩展逻辑，维护复杂度高"
         ],
-        "summary": "功能正常的横幅插件，权限使用得当，网络行为透明且符合声明，无安全风险。",
+        "summary": "功能丰富但代码庞大且权限较宽，建议关注网络请求安全与 DOM 修改的副作用。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:52:05.523Z"
+        "at": "2026-12-26T17:23:32.508Z",
+        "inputHash": "b4c038bbc2e4da9eaea90692e066109e2944a58690e472d5fc9936a5a70da66f"
       },
       "icon": "icon.svg",
       "tag": "v0.6.10"
@@ -252,14 +255,14 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "权限声明清晰且仅用于本地UI渲染、设置存储及文件/命令索引，未发现越权网络传输",
-          "openExternal 函数仅使用 window.open 和标准 DOM 锚点点击，并包含 isSafeUrl 过滤 javascript/data 协议",
-          "safeSvg 函数严格白名单过滤 SVG 标签与属性，有效防止 SVG 注入导致的 XSS 风险",
-          "代码结构清晰，无动态执行代码 (eval/Function) 或混淆逻辑，无同步阻塞主线程行为"
+          "代码结构清晰，无混淆或动态代码执行",
+          "网络行为仅涉及打开用户指定URL，且包含安全过滤",
+          "权限使用符合功能需求，未发现越权行为"
         ],
-        "summary": "该插件代码质量良好，权限使用合规，具备完善的安全防护措施，未发现恶意行为。",
+        "summary": "插件功能正常，无安全风险",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:52:25.287Z"
+        "at": "2026-12-26T17:23:50.974Z",
+        "inputHash": "9dcd6d96da2512f244679b83d665d58f901db38a8e4d853a0936b30486c395f2"
       },
       "icon": "icon.svg",
       "tag": "1.0.3"
@@ -294,15 +297,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码逻辑清晰，仅在设置界面插入模拟键盘 UI，无网络请求或外部数据传输。",
-          "使用 MutationObserver 监听 DOM 变化以刷新键盘状态，属于常见的 UI 交互技术，无恶意行为。",
-          "通过 window.plugins.hostApp 读取快捷键配置，符合插件读取宿主数据的正常权限范围。",
-          "无动态执行代码（eval/new Function）、无混淆、无敏感文件操作。",
-          "manifest 权限声明为 settings，与代码行为（读取快捷键设置）一致。"
+          "权限声明仅限 'settings'，与插件功能（在快捷键设置页注入模拟键盘）完全一致，无越权。",
+          "代码中未发现任何网络请求（fetch/XMLHttpRequest）、文件写入、数据外传或混淆痕迹。",
+          "通过 DOM 操作插入 UI 并监听宿主快捷键列表变化，使用 MutationObserver 和标准事件监听，逻辑清晰且包含完整的清理机制（deactivate/uninstall）。",
+          "使用 `KeyboardEvent` 模拟按键以辅助绑定，行为局限于本地 UI 交互，未尝试突破沙箱或访问敏感系统 API。",
+          "代码结构规范，无动态执行 `eval` 或远程代码加载，符合社区插件安全标准。"
         ],
-        "summary": "插件在设置页插入模拟键盘以辅助快捷键绑定，代码可读，无网络外传或恶意行为，权限使用合理。",
+        "summary": "插件行为与声明权限严格匹配，仅进行本地 UI 渲染与事件交互，无恶意或越权行为。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:52:44.759Z"
+        "at": "2026-12-26T17:24:09.452Z",
+        "inputHash": "7745c2368a73dd8a43ed34d2397aa30aa7745daa60fd46a894e4eef2c9de7ed5"
       },
       "icon": "icon.svg",
       "tag": "v1.1.0",
@@ -331,16 +335,17 @@
       "trust": "community",
       "review": {
         "status": "warn",
-        "risk": "medium",
+        "risk": "low",
         "reasons": [
-          "manifest 未声明 permissions，导致插件默认拥有全部 L1/L2 权限，属于高风险配置。",
-          "代码量巨大（中间省略 144009 字节），且为打包后的内联代码，无法完全人工审查其所有分支逻辑。",
-          "使用了 localStorage ('faviconn-tool-v1') 进行持久化存储，虽非直接恶意外传，但涉及本地数据读写。",
-          "代码中包含复杂的 DOM 操作与 SVG 生成逻辑，虽然未见明显的 eval/Function 动态执行，但逻辑复杂度高，需警惕潜在的注入风险。"
+          "manifest.json 中 permissions 数组为空。根据 Morz 规范，未声明权限通常意味着请求全部 L1/L2 权限，这属于高风险配置。",
+          "代码中存在约 144KB 的中间省略部分，无法完整审查被省略代码的安全性，虽然可见部分未见明显恶意行为。",
+          "代码包含大量硬编码的连接器定义（如 GX、DB、RJ45 型号库）及纯计算逻辑，未见网络外传、动态代码执行或破坏性写入操作。",
+          "可见代码主要使用 DOM 和 SVG API 进行渲染，逻辑集中在 UI 交互与数据解析，行为与插件描述（针脚配置预览）一致。"
         ],
-        "summary": "代码未见明确恶意行为，但权限未声明导致默认全权，且代码过长无法完整审计，建议人工复核逻辑。",
+        "summary": "插件权限配置不当（空权限列表）且代码不完整无法全量审计，但可见逻辑无明显恶意，建议修复权限声明后通过。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:57:21.086Z"
+        "at": "2026-12-26T17:24:30.560Z",
+        "inputHash": "d881337f9ac8450035f138578a994537f6570420613f10f39df620fea6028e7c"
       },
       "icon": "icon.svg",
       "tag": "v0.1.0",
@@ -374,18 +379,17 @@
       "pushedAt": "2026-12-23T14:14:46Z",
       "trust": "community",
       "review": {
-        "status": "warn",
-        "risk": "medium",
+        "status": "pass",
+        "risk": "low",
         "reasons": [
-          "manifest declares 'http' permission and network access to all http/https domains, allowing the plugin to fetch external URLs and download media as intended, but this broad network capability could theoretically be abused if user input is manipulated.",
-          "The code reads and writes files in the vault (vault:read/write) to download remote attachments and rewrite links, which is the primary function, but the ability to delete orphaned attachments without user interaction in auto-mode poses a risk of data loss.",
-          "The plugin uses a CORS proxy (images.weserv.nl by default) to bypass browser security for downloads, which may expose user requests to third-party services and depends on an external service's availability and trustworthiness.",
-          "Auto-proceeding real-time updates (when enabled) monitor file modifications and automatically trigger downloads/rewrites, which can lead to unexpected disk I/O or file changes if the user's vault syncs or files change rapidly.",
-          "The code is a large, minified/compiled bundle (partially omitted in the prompt), making it difficult to fully audit for subtle malicious logic embedded in the middle sections that are not visible."
+          "权限声明明确且使用一致：vault:read/write用于附件操作，http用于媒体下载，无隐藏权限",
+          "网络行为受限且透明：使用 ctx.http 下载用户指定的媒体资源，提供可配置的 CORS 代理，无数据外传",
+          "破坏性操作有保护：删除孤立附件前有确认对话框，且限制在特定文件夹内"
         ],
-        "summary": "The plugin functions as intended for localizing media but presents medium risk due to broad network permissions, reliance on external CORS proxies, and automated file modification/deletion capabilities that could lead to data loss or unexpected behavior.",
+        "summary": "该插件实现本地附件管理功能，代码逻辑清晰，权限使用规范，未发现安全风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:58:05.545Z"
+        "at": "2026-12-26T17:24:49.466Z",
+        "inputHash": "6119191c28d2f31e7097f02b81bce9de3d3668d4247ba2198a27f5e4222409c8"
       },
       "icon": "icon.svg",
       "tag": "v1.1.2",
@@ -419,18 +423,17 @@
       "pushedAt": "2026-12-23T13:45:26Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "权限声明完整：manifest 中声明了 workspace, editor:insert, vault:read, vault:write, settings，代码仅使用 ctx.vault, ctx.settings, ctx.active, ctx.ui, ctx.timers 等对应 API，未发现越权操作。",
-          "无网络外传行为：代码中未出现 fetch, XMLHttpRequest, WebSocket 等网络请求逻辑，所有数据处理均在本地完成。",
-          "DOM 操作安全：虽然代码手动创建并注入 <style> 标签用于对话框样式，但仅使用 textContent 和 createElement，未使用 innerHTML 或 eval，且通过 ctx.onDispose 正确清理资源，无 XSS 风险。",
-          "文件写入受限：通过 ctx.vault.process 仅修改当前活动文档的 Front Matter（YAML 头部）及编辑器文本内容，属于 vault:write 权限的正常用途，无破坏性全局文件操作。",
-          "代码结构清晰：纯函数逻辑与 UI 逻辑分离，错误处理完善（try-catch 包裹异步操作），无混淆代码，便于审计。"
+          "使用 document.head.append(dialogStyle) 注入全局 <style> 标签，虽在 deactivate/cleanup 中移除，但修改全局 DOM 行为略超出普通插件范围。",
+          "使用 ctx.active.applyChanges 修改文档内容，属于 editor:insert 权限，需确认用户预期该插件会在自动模式下静默修改笔记。",
+          "代码中有大量 console.warn，虽非恶意，但可能干扰调试或暴露内部状态。"
         ],
-        "summary": "该插件功能单一且实现规范，权限与行为匹配，未发现恶意网络请求或危险代码执行，可安全使用。",
+        "summary": "功能为标题自动编号，核心逻辑纯计算且无网络外传，但存在 DOM 样式注入及自动修改文档的行为，建议用户确认自动编号功能符合预期。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:58:26.859Z"
+        "at": "2026-12-26T17:25:12.077Z",
+        "inputHash": "439736bfeee74d94b90c4a1da0e66d2a3c70a0d3e4ca9489477cf05990b9484f"
       },
       "icon": "icon.svg",
       "tag": "v1.3.0",
@@ -463,18 +466,19 @@
       "pushedAt": "2026-12-22T16:31:52Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "Permissions are strictly scoped to 'workspace', 'settings', and 'http' with network whitelist limited to QWeather domains",
-          "User credentials (API keys/JWTs) are stored securely via OS keychain and not exposed in logs",
-          "Dynamic HTML rendering uses proper escaping for all user-controlled and API data to prevent XSS",
-          "Network requests are limited to GET calls for weather data and city lookup within declared boundaries",
-          "No use of Node/Electron APIs, window.app access, or obfuscated code execution patterns"
+          "manifest 中声明了 \"workspace\" 权限，但代码仅通过 ctx.storage 写入内部缓存（scope 'cache'），未执行文件读写操作，权限与行为不完全匹配",
+          "使用 crypto.subtle 生成 JWT 签名（src/core/crypto.js），属于动态加密操作，逻辑正确但增加了审查复杂度",
+          "网络请求目标仅限 manifest 声明的 qweather.com 域，未发现数据外传行为，但 debugLog 开启时会输出部分响应内容到控制台",
+          "渲染时使用 innerHTML 构建 DOM（src/ui/render.js, panel.js），虽经过 esc() 转义处理，但仍属高风险实践",
+          "代码为打包产物，模块边界清晰且无混淆，可读性尚可，但整体逻辑较复杂"
         ],
-        "summary": "The plugin behaves consistently with its manifest, securely handles user credentials, and restricts network access to trusted weather APIs without any signs of malicious behavior or permission overreach.",
+        "summary": "天气插件功能完整、无数据外传或破坏性操作，但声明了未使用的 workspace 权限且依赖动态加密与 innerHTML，建议最小化权限后通过",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:59:31.641Z"
+        "at": "2026-12-26T17:25:31.471Z",
+        "inputHash": "23b30dad63039dbb7ca8bbef93ffea7b604703d05bfe5cc574df97c3716d2ec9"
       },
       "icon": "icon.svg",
       "tag": "1.0.4"
@@ -511,15 +515,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "权限最小化：manifest 仅声明 vault:read, workspace, editor:insert, settings，与代码行为一致。",
-          "无网络请求：代码中未发现 fetch, XMLHttpRequest, Websocket 或任何外部通信逻辑。",
-          "无动态代码执行：未使用 eval, new Function, innerHTML 或远程加载脚本。",
-          "写入行为受限：仅通过 ctx.active.replaceRange 在光标位置添加块 ID，且前置检查了只读状态和文件变更，风险可控。",
-          "数据流向安全：主要操作为读取当前文档内容生成链接并复制到剪贴板（ctx.ui.copy），未外传敏感数据。"
+          "权限声明包含 'settings'，但代码中仅通过 ctx.settings 读取配置，未发现对应用数据或系统设置的写入操作，权限使用合理。",
+          "代码通过 ctx.active.replaceRange 修改当前打开的文件内容（添加块 ID），该行为与 'editor:insert' 权限一致，且仅在用户交互触发。",
+          "未发现任何网络请求、数据外传或远程代码加载行为。",
+          "代码逻辑清晰，未使用 innerHTML 或动态 eval，无混淆迹象。",
+          "插件仅操作当前活动文档和剪贴板，未超出 manifest 声明的功能范围。"
         ],
-        "summary": "代码逻辑清晰，权限与行为匹配，无网络外传或恶意代码特征，属于安全的本地辅助插件。",
+        "summary": "该插件是一个安全的本地文本处理工具，权限与行为匹配，无恶意代码或数据泄露风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:59:38.462Z"
+        "at": "2026-12-26T17:25:38.982Z",
+        "inputHash": "9801934f0998c7836d8957524b649a1598dda29c6296cbeeb6a2f6e50b68b032"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
@@ -550,18 +555,18 @@
       "pushedAt": "2026-12-21T10:46:40Z",
       "trust": "community",
       "review": {
-        "status": "pass",
+        "status": "warn",
         "risk": "low",
         "reasons": [
-          "权限使用合理：'settings'用于持久化存储，'views'用于注册UI界面，'workspace'可能用于上下文访问，未发现越权行为",
-          "无网络请求：代码中未发现fetch、XMLHttpRequest、WebSocket或任何外部网络通信",
-          "无动态代码执行：未发现eval、new Function、setTimeout字符串参数等动态执行机制",
-          "DOM操作安全：所有innerHTML使用均配合escapeHtml函数进行转义，避免XSS风险",
-          "数据结构校验完善：对存储的snippets数组和单个snippet对象进行了严格的类型和结构验证"
+          "manifest 声明了 'editor:direct' 权限，但代码未使用编辑器插入 API，而是通过 CSS 管理，权限略显宽泛",
+          "代码通过 <style> 标签注入 CSS 到 document.head，虽然用于应用用户定义的 CSS 片段，但直接操作 DOM 头元素",
+          "使用 MutationObserver 监听 document.body 的 class 属性变化以同步主题，范围较大",
+          "代码包含内嵌的 'Mokai' 编辑器实现（打包产物），虽然逻辑清晰，但体积较大且非标准编辑器库"
         ],
-        "summary": "代码实现CSS片段管理功能，权限使用适当，无网络外传、动态执行或破坏性操作，数据校验完善，未发现安全风险。",
+        "summary": "功能正常，无网络外传或恶意行为，但直接操作 DOM 头及监听全局 Body 属性略偏激进，权限声明稍宽。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T04:59:58.701Z"
+        "at": "2026-12-26T17:25:58.571Z",
+        "inputHash": "8044b968378f2baaf575a496d2dc159687df62d0badeaa1a666838ede6b89639"
       },
       "commit": "03711ec8bd13f0021d4a546792e6fb74e893ca95"
     },
@@ -597,18 +602,18 @@
       "pushedAt": "2026-12-21T02:26:31Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "manifest 权限 (vault:read/write, editor:insert, http 等) 与插件功能 (翻译插入笔记, 调用翻译 API) 完全匹配",
-          "网络请求目标域名明确列出在 manifest 中，均指向各大翻译/LLM 厂商官方 API，未见未知外传地址",
-          "代码使用标准加密/哈希算法 (MD5/SHA/HMAC) 用于 API 签名，未用于窃取本地敏感信息",
-          "DOM 操作通过 Morz SDK (ctx.ui/ctx.views) 进行，未见违规使用 innerHTML 执行不可信数据或全屏遮挡",
-          "代码结构清晰，打包后的 JS 可追踪逻辑，无混淆或隐藏的 eval 动态执行代码"
+          "manifest 声明了 'vault:write' 和 'editor:direct' 权限，允许插件直接修改用户笔记，权限偏大。",
+          "代码为 esbuild 打包产物，中间省略了约 1.1MB 字节，无法完整审查所有网络请求逻辑，存在隐藏行为风险。",
+          "network 列表包含 localhost/127.0.0.1，可能用于连接本地服务（如 Pot 桌面应用），需确认是否有本地文件读写风险。",
+          "插件支持大量 LLM API 引擎，用户提供的 API Key 存储在本地设置中，需确认传输和存储的安全性。"
         ],
-        "summary": "合法的翻译辅助插件，权限最小化，网络行为透明，未见安全风险。",
+        "summary": "翻译插件功能丰富但权限偏大，且代码打包且部分省略，无法完全排除风险，建议谨慎使用。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:00:19.490Z"
+        "at": "2026-12-26T17:26:20.129Z",
+        "inputHash": "ef11dda0b69758a0c46b0157743a781b4622fc82cf108f5866a4e370f1cdc60c"
       },
       "icon": "icon.svg",
       "tag": "v2.3.0",
@@ -642,18 +647,17 @@
       "pushedAt": "2026-12-18T07:48:28Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "Manifest permissions (vault:read, views, workspace, settings) are strictly limited to read-only vault access and UI manipulation, matching the plugin's functionality without write or network capabilities.",
-          "No network requests, external API calls, or data exfiltration attempts are present in the code.",
-          "HTML preview is rendered within a sandboxed iframe by default, with script execution explicitly disabled unless the user opts in via settings.",
-          "All DOM manipulation uses safe standard APIs (document.createElement, textContent) and avoids innerHTML or eval, preventing injection risks.",
-          "Code logic is transparent and focused solely on previewing local files, with no hidden execution paths or obfuscated instructions."
+          "权限声明包含 'workspace' 和 'settings'，对于仅读取文件并预览 HTML 的插件而言，权限范围偏大，存在越权风险。",
+          "默认配置 allowScripts 为 false，但允许用户开启后 iframe 将获得 'allow-same-origin'，这会导致沙箱失效，使得 HTML 中的脚本能访问宿主环境，安全风险高。",
+          "代码中直接操作 document.head 注入样式并在销毁时移除，虽然清理逻辑存在，但属于对宿主全局 DOM 的直接修改，若销毁逻辑失败可能残留样式，且社区插件通常不建议直接操作全局 DOM。"
         ],
-        "summary": "A secure, read-only HTML viewer plugin that properly sandboxes content and uses permissions consistent with its UI-only functionality.",
+        "summary": "插件功能清晰且无网络外传行为，但权限声明过大且沙箱配置允许解除隔离，需用户警惕配置风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:00:27.336Z"
+        "at": "2026-12-26T17:26:30.902Z",
+        "inputHash": "f4f0258ef43f2a608d0f8c89c1157962a537febcb29b461ba74d5f119493fc38"
       },
       "tag": "v1.1.1"
     },
@@ -686,18 +690,18 @@
       "pushedAt": "2026-12-16T23:53:37Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "代码行为与 manifest 权限一致：vault:read/write 用于修改 frontmatter 和导出备份文件，editor:insert/direct 用于插入字体 span，settings 用于管理字体配置。",
-          "无网络外传行为：未调用 fetch/XHR/WebSocket 等 API，数据仅在本地库或剪贴板中操作。",
-          "无动态代码执行：CSS 仅通过 document.createElement('style') 注入文本内容，未使用 eval、new Function 或 innerHTML 执行用户输入。",
-          "系统字体枚举使用标准 Local Font Access API (window.queryLocalFonts)，属于只读操作，未发现越权或破坏性写入。",
-          "代码逻辑清晰，包含完善的错误处理和资源清理（onDispose 移除样式节点并恢复 DOM 状态）。"
+          "使用了 Local Font Access API (`window.queryLocalFonts`)，可能会暴露用户设备上的大量系统字体列表，属于用户信息泄露风险，且该 API 权限未在 manifest 中明确说明。",
+          "直接通过 `document.head.append` 注入 `<style>` 标签到 DOM 中，绕过了宿主应用可能提供的样式沙箱或管理机制。",
+          "通过直接操作 `contentDOM` (DOM 元素) 的 `style` 属性并添加 class 来应用字体，这属于对 UI 渲染层的直接修改，可能干扰宿主应用的样式管理。",
+          "代码中存在直接操作 DOM (`document.createElement`, `classList.add`) 的行为，未使用 Morz 提供的 API 进行样式管理。"
         ],
-        "summary": "该插件是一个功能明确的字体管理工具，权限使用合理，未发现恶意行为或安全隐患。",
+        "summary": "功能正常但使用了非标准的 DOM 操作和 Local Font API，存在样式冲突和用户隐私（字体列表）风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:00:43.621Z"
+        "at": "2026-12-26T17:26:46.273Z",
+        "inputHash": "3a78eea44fa4621ecb500937e581d346202828dcef601c4bbb70c2dc606a61ac"
       },
       "icon": "icon.svg",
       "tag": "v1.0.2",
@@ -732,13 +736,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码完全本地运行，使用内联的 segmentit 词典进行分词，无任何网络请求或数据外传行为。",
-          "仅访问 manifest 声明的 `editor:word-segmenter` 和 `settings` 权限，未越权使用 Node.js 或破坏性 API。",
-          "无动态代码执行（eval/Function）、无 innerHTML 注入风险。"
+          "代码无网络请求，无动态代码执行（eval/Function），无文件破坏操作",
+          "行为与 manifest 权限一致：仅使用 ctx.wordSegmenter 和 ctx.settings",
+          "内联词典数据虽大但为静态字符串，非混淆规避",
+          "插件功能明确：注册分词器提供中文词边界",
+          "生命周期清理逻辑规范"
         ],
-        "summary": "合法的中文分词增强插件，本地计算且权限最小化，无安全风险。",
+        "summary": "安全的中文分词插件，无恶意行为，权限使用恰当",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:01:07.510Z"
+        "at": "2026-12-26T17:27:09.657Z",
+        "inputHash": "db4e39d695641a9c05650266cc26f7f7d46a88ca393bac1d66ab96bf0450653f"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
@@ -775,13 +782,15 @@
         "status": "warn",
         "risk": "medium",
         "reasons": [
-          "代码体积庞大且中间省略，无法完整审计所有网络与文件操作细节",
-          "manifest 声明了 'tools' 权限并依赖宿主提供的 'neovim' 工具，涉及进程启动与 stdio 交互，需确认宿主对工具执行范围的限制",
-          "插件直接操作 CodeMirror DOM 与事件（如 window.addEventListener keydown），虽在源码模式下合理，但涉及全局事件监听，需注意与其他插件的冲突"
+          "插件申请了 'workspace' 权限，但代码中仅处理 Neovim 缓冲区同步和 UI 渲染，未发现实际的文件系统读写逻辑，权限使用边界不明确。",
+          "使用 ctx.tools 托管 Neovim 进程进行远程交互，涉及进程生命周期管理，依赖宿主 API 的稳定性与安全性。",
+          "通过 'editor:direct' 权限深度介入 CodeMirror 编辑器的 ViewPlugin 和底层 DOM 事件（keydown），直接修改编辑器状态，存在干扰宿主编辑器核心逻辑的风险。",
+          "代码量大且包含部分省略逻辑，部分深层交互逻辑无法完整人工审计，难以完全排除潜在的边界情况下的逻辑漏洞。"
         ],
-        "summary": "代码逻辑看似正常且专注于编辑器同步，但因篇幅过长无法完整排除隐藏风险，且涉及工具执行权限，建议人工重点审查工具调用部分。",
+        "summary": "逻辑严谨的 Neovim 插件，但 'workspace' 权限声明与实际功能表现不符，且深度操控编辑器 DOM 存在较高维护与安全风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:01:27.716Z"
+        "at": "2026-12-26T17:27:29.918Z",
+        "inputHash": "52a61b8ce30a7843316db00a1186001aa54010e345c0cc3a7624e39dacc46047"
       },
       "icon": "icon.svg",
       "tag": "v0.3.2",
@@ -818,13 +827,15 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "权限声明（vault:read/write, editor:direct）与代码行为一致，主要用于读取标题和重命名文件。",
-          "无网络请求、无动态代码执行（eval/Function）、无外部数据泄露风险。",
-          "文件重命名操作通过 ctx.vault.renameWithLinks 实现，符合插件预期功能，且包含重入保护（renaming 标志）。"
+          "权限声明 (vault:write, editor:direct) 与代码行为一致，重命名文件操作在 vault:write 范围内",
+          "无网络请求、无外部资源加载、无动态执行代码 (eval/Function)",
+          "代码结构清晰，纯函数逻辑明确，无混淆或隐藏指令",
+          "文件重命名逻辑包含合法性字符过滤和长度限制，行为可预测"
         ],
-        "summary": "插件逻辑清晰，权限最小化，无恶意行为或安全风险。",
+        "summary": "插件实现主标题与文件名同步功能，权限使用规范，无恶意行为或高风险操作。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:01:36.452Z"
+        "at": "2026-12-26T17:27:40.707Z",
+        "inputHash": "9be6cfa30538da4dc039a11da6e435c9a9922dbdd97a76122d456f93e52ebc13"
       },
       "icon": "icon.svg",
       "tag": "v1.1.0",
@@ -855,14 +866,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码逻辑清晰，实现了筛选、视图切换及 frontmatter 编辑功能，未包含恶意代码或后门。",
-          "网络请求仅限加载本地 vault 文件（URL.createObjectURL），无外部数据外传或窃取行为。",
-          "权限使用合理，vault:write 仅用于 frontmatter 的本地修改，未进行破坏性写入。",
-          "使用 innerHTML 仅为渲染静态 SVG 图标，无用户数据注入风险，代码安全性良好。"
+          "Permissions are appropriately scoped: 'vault:write' is used only for frontmatter editing via 'r.vault.setFrontmatter', which aligns with the plugin's stated purpose.",
+          "No network requests or external data exfiltration are present; all data processing occurs locally within the vault.",
+          "Code is readable and modular, using standard DOM manipulation and Morz API calls without obfuscation or dynamic code execution.",
+          "The use of 'URL.createObjectURL' for image previews is handled correctly with proper cleanup ('URL.revokeObjectURL' on disposal), preventing memory leaks.",
+          "Security checks for frontmatter editing are in place, verifying types and preventing injection of complex structures via scalar editing."
         ],
-        "summary": "该插件功能实现规范，权限与行为一致，未发现安全风险或恶意代码。",
+        "summary": "Safe and functional plugin that provides smart filtering and frontmatter editing with appropriate permission usage and no malicious behavior.",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:01:56.647Z"
+        "at": "2026-12-26T17:28:00.107Z",
+        "inputHash": "8dd700d2d29f6febfe70ac7ea8aa36a1874ad6e927825b09395881263881caf7"
       },
       "icon": "icon.svg",
       "tag": "v1.0.1"
@@ -895,15 +908,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "权限与行为匹配：manifest 仅声明 workspace 和 settings，代码中确实只使用了 settings 读写和 workspace 文档状态/滚动 API。",
-          "无网络行为：代码未调用 fetch、XMLHttpRequest、WebSocket 等任何网络 API，也没有远程加载外部资源。",
-          "无动态代码执行：没有使用 eval、new Function、innerHTML、document.write 等可能执行任意代码的机制。",
-          "无破坏性操作：所有修改仅限于通过 ctx.settings.set 写入用户配置，和通过 ctx.active.scrollTo 改变阅读位置，没有删除、重命名或覆盖文件。",
-          "代码可读性良好：虽然逻辑相对简单，但结构清晰，关键函数（countWords, render）职责明确，没有混淆或隐藏控制流。"
+          "权限声明为 ['workspace', 'settings']，代码行为仅涉及读取当前文档文本、设置及状态栏 UI，未越权访问文件系统或执行网络请求。",
+          "无网络通信代码（无 fetch/XHR/Socket 等），不向外部发送数据。",
+          "无动态代码执行（无 eval/new Function），逻辑可读且无混淆。",
+          "字数统计与滚动进度计算为本地同步操作，使用防抖避免阻塞主线程，符合性能规范。",
+          "未发现写入破坏性文件、窃取密钥或覆盖用户数据的行为。"
         ],
-        "summary": "该插件行为透明，仅读写配置和文档进度，无网络、动态执行或破坏性操作，权限声明与实际使用一致。",
+        "summary": "插件功能与权限一致，无网络外传或动态执行风险，代码逻辑清晰安全。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:02:03.531Z"
+        "at": "2026-12-26T17:28:04.159Z",
+        "inputHash": "950b2c3d0e104848dece1417f0f1a6a68a89feddc79e1d72b327e4d96a4551ec"
       },
       "icon": "icon.svg",
       "tag": "v1.0.1"
@@ -934,15 +948,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "权限声明（workspace, views, editor:insert, editor:direct, settings, vault:write）与代码行为一致，无越权操作。",
-          "代码逻辑清晰，主要功能为 DOM 构建、样式注入和编辑器命令调用，无混淆或隐藏行为。",
-          "网络行为仅限本地图片文件选择与写入（ctx.vault.writeBlob），无外部数据外传。",
-          "使用 innerHTML 构建静态 SVG 图标和 UI 元素，内容源自硬编码字符串，无用户输入直接拼接导致的 XSS 风险。",
-          "对原生 UI 的修改（隐藏 .toolbar-top）通过 CSS 类控制，具备完整的清理与恢复机制（cleanup），未破坏核心数据结构。"
+          "manifest 声明的 permissions（workspace, views, editor:insert, editor:direct, settings, vault:write）与代码行为一致，vault:write 用于图片插入功能",
+          "代码结构清晰可读，无混淆、无动态 eval/Function、无远程代码加载",
+          "无网络外传行为：insertImage 仅使用本地文件选择器和 ctx.vault.writeBlob 写入本地 vault",
+          "DOM 操作限于注入 Ribbon 工具栏 UI，通过 CSS 隐藏原生格式栏，未破坏文档内容或文件系统",
+          "使用 innerHTML 仅用于构建静态 SVG 图标和 UI 结构，数据来源为硬编码常量，无 XSS 风险"
         ],
-        "summary": "插件功能正常，权限使用合规，代码结构清晰，未发现恶意行为或严重越权。",
+        "summary": "纯 UI 重构插件，将单行工具栏重排为 Ribbon 布局，权限匹配、代码可读、无恶意行为",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:02:22.730Z"
+        "at": "2026-12-26T17:28:23.254Z",
+        "inputHash": "8da0d1d1dc11aecbf12a64add6440016269b7c5cce9a93b19adf2b6bf834c9fa"
       },
       "icon": "icon.svg",
       "tag": "v0.1.5",
@@ -976,24 +991,797 @@
       "pushedAt": "2026-12-08T01:16:45Z",
       "trust": "community",
       "review": {
-        "status": "pass",
-        "risk": "low",
+        "status": "warn",
+        "risk": "medium",
         "reasons": [
-          "Permissions requested: ['vault:read','vault:write','views','settings'] are consistent with the code's behavior (reading vault files, writing edited diff target, rendering views, saving settings).",
-          "No network calls, external data exfiltration, or dynamic code execution detected.",
-          "The 'vault:write' permission is used specifically for the 'Save and compare' feature which writes the user-edited target file back to the vault, a logical extension of the plugin's function.",
-          "Code is readable, modular, and uses safe DOM manipulation (textContent, createElement) without innerHTML or eval.",
-          "External file selection is limited to local text files under 8MB, processed in-memory without persistent storage or external transmission."
+          "manifest 声明了 `vault:write` 权限，代码中存在 `saveEdit` 函数直接调用 `ctx.vault.write` 写入用户选择的对比文件，虽然符合插件功能描述（编辑并保存对比文件），但属于敏感写操作。",
+          "代码使用 `document.createElement` 和 `textContent` 构建 DOM，避免了 `innerHTML`，安全性良好。",
+          "外部文件选择通过本地 `<input type=\"file\">` 实现，未涉及网络请求，`file.text()` 在本地处理，无外传风险。",
+          "监听 `window` 事件（`morz:plugin-view-visible` 等）属于标准前端交互，未滥用 `window.app` 或 Electron 特有 API。",
+          "逻辑清晰，无明显混淆或动态代码执行，主要风险在于 `vault:write` 权限的潜在误用，需用户确认该写操作符合预期。"
         ],
-        "summary": "Safe plugin: implements a side-by-side diff view with edit capability; permissions align strictly with observed behavior.",
+        "summary": "功能与权限基本一致，无网络外传或恶意行为，但声明并使用了 `vault:write` 进行文件写入，建议确认写入逻辑符合用户预期。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:03:48.447Z"
+        "at": "2026-12-26T17:28:41.505Z",
+        "inputHash": "e9e9e492f9c3ea356018053dfce776bc63c8b79141bca3eadb049a3350bd5566"
       },
       "icon": "icon.svg",
       "tag": "v1.0.0"
     }
   ],
   "themes": [
+    {
+      "id": "cai-hong-biao-ti",
+      "name": "彩虹标题",
+      "description": "彩虹标题：H1–H6 低饱和六色阶，两档可选——彩字或正文色加彩色下划线，设置页带色卡预览。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "833b444aa7f75e07ff57e0b90291587246a86796d28abfbc390c2cab2d2e2c3b",
+        "cai-hong-biao-ti/modules/headings.css": "0d22f4893e92b66d992aaea6f4906ede6fcf5a11f9071bbedea129619c828508",
+        "cai-hong-biao-ti/modules/headings-dark.css": "71247ff36b45963708641adce59ca661934254dd8c6c10bf57f1961f97166b2c"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯CSS样式片段，无JavaScript执行风险",
+          "仅修改标题颜色和下划线样式，无网络请求或外部资源加载",
+          "使用标准CSS属性，无动态代码或DOM操作",
+          "manifest与代码行为一致，权限范围恰当",
+          "无混淆代码或可疑指令"
+        ],
+        "summary": "安全的纯CSS样式插件，仅修改标题视觉效果，无安全风险",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:28:49.051Z",
+        "inputHash": "7594f57f0d9bc28a8c4c890cb1812fffd579e6b43f079f3d0b991be52e6fa65a"
+      },
+      "preview": "cai-hong-biao-ti/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Rainbow Headings",
+      "kind": "style",
+      "slots": [
+        "headings"
+      ],
+      "manifest": "cai-hong-biao-ti/manifest.json"
+    },
+    {
+      "id": "cai-hong-wen-jian-jia",
+      "name": "彩虹文件夹",
+      "description": "彩虹文件夹：十二色低饱和彩虹给文件夹图标着色，子项导线同族淡色，一眼分清目录。着色由宿主按文件夹分配，本片段只定色板。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "60e0108dbff8fa483bdbb20a8b9359ef2660bd923d105b72c3fe45d16e4930ad",
+        "cai-hong-wen-jian-jia/modules/sidebar.css": "d1a6f5923dc3c876e8c4ec9e375fb83769101ff3deb7d226694b0467aee98bff",
+        "cai-hong-wen-jian-jia/modules/sidebar-dark.css": "fbf35ae35c160c78b1b1a84a31eb12ffeaf1e20da5c0cfcf2d3ff1dd5bd2a715"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "summary": "纯CSS样式片段，无网络请求、动态执行或恶意代码。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:28:54.546Z",
+        "inputHash": "ef6c2dbbde02bc931181efc634cfe65708b13851cd14609301de7873f0b5fd45"
+      },
+      "preview": "cai-hong-wen-jian-jia/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Rainbow Folders",
+      "kind": "style",
+      "slots": [
+        "sidebar"
+      ],
+      "manifest": "cai-hong-wen-jian-jia/manifest.json"
+    },
+    {
+      "id": "cai-se-ding-lan",
+      "name": "彩色顶栏",
+      "description": "彩色顶栏：顶栏以主题强调色淡染，与当前配色同族；只改外观，不动布局。变量驱动，明暗自动适配。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "b59edfd7869422cd226be92e9a3741a5748bfd3a7961269d46b51dd8179242b5",
+        "cai-se-ding-lan/modules/titlebar.css": "bc516c7fa739bd7cfda69384a23cc0a42180b4488850d1cd4d3df4fcfc3667c5"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 样式片段，无 JavaScript 代码",
+          "未使用外链、@import 或可疑 url()",
+          "仅修改 .titlebar 及其按钮样式，使用 CSS 变量，符合 manifest 声明的 titlebar 插槽"
+        ],
+        "summary": "这是一个安全的纯 CSS 样式片段，仅调整顶栏视觉外观，无安全风险",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:28:57.197Z",
+        "inputHash": "fa2272829559e5a5debc2aeb2525d0e0b504aa0105ef77a83a1eb9a91d071e99"
+      },
+      "preview": "cai-se-ding-lan/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Tinted Titlebar",
+      "kind": "style",
+      "slots": [
+        "titlebar"
+      ],
+      "manifest": "cai-se-ding-lan/manifest.json"
+    },
+    {
+      "id": "chang-qing-lin",
+      "name": "常青林",
+      "description": "常青林：暖绿护眼纸面与同族代码语法色，长时间阅读不刺眼。配色源自 Everforest（MIT）。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "116a3ab55f623689392c7e7abd8bd4ceabe2b973585b40c6c52d92b9ef7f1592",
+        "chang-qing-lin/modules/colors.css": "98faff237e6a565b82ba3208fe0587966fae68a50614c662ab0abfba253a8368",
+        "chang-qing-lin/modules/colors-dark.css": "e3f876be4838d4610d6fd3ac81c03859284f5eb3756cb00a2a64b6d5f22b916f",
+        "chang-qing-lin/modules/code.css": "3a9cafc375f3472407b891db74a397a703e93c6c90bf7424ea2c29a8433031b8",
+        "chang-qing-lin/modules/code-dark.css": "d8546197ea8a39359bc5ea20f06dc46cfe392f3ec72ef7201241b20ce943136d"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码为纯 CSS 片段，仅定义 CSS 变量和样式规则，无执行逻辑",
+          "未包含任何外部链接、@import、url() 或可疑资源引用",
+          "未使用内联脚本、事件处理器或动态代码生成"
+        ],
+        "summary": "该样式片段仅修改主题颜色和代码块外观，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:00.525Z",
+        "inputHash": "d12040560a018e7da71d9773416721719a7fd64e063f05b04cd49316665cdba4"
+      },
+      "preview": "chang-qing-lin/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Everforest",
+      "kind": "style",
+      "slots": [
+        "colors",
+        "code"
+      ],
+      "manifest": "chang-qing-lin/manifest.json"
+    },
+    {
+      "id": "chuang-kou-dai-ma-kuai",
+      "name": "窗口代码块",
+      "description": "窗口代码块：代码块变成带红黄绿三色点的圆角窗口卡片，亮暗双版，语法色跟随当前主题。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "e69d4a93dab20dda77664830e5b2c3a22cde914038500b05e090ba8e09ade8f6",
+        "chuang-kou-dai-ma-kuai/modules/code.css": "468183e582b6085db3b53be739d2a52c6b585d65a2e67a1da972b2f9af9d8849",
+        "chuang-kou-dai-ma-kuai/modules/code-dark.css": "5d832e9421ef97a34fde6e30dccd59291d908f774b0870c56220332157492380"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅为纯 CSS 样式片段，无 JavaScript 执行能力",
+          "未包含任何网络请求、外链资源、@import 或 url() 调用",
+          "仅定义 CSS 变量和类选择器样式，不涉及 DOM 结构修改或敏感数据访问",
+          "manifest 声明 kind 为 style，与代码内容完全一致",
+          "无任何混淆、动态加载或破坏性操作"
+        ],
+        "summary": "纯样式片段，仅修改代码块视觉外观，无安全风险",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:03.018Z",
+        "inputHash": "788dc8c7442e1ca4076dd096cd3862dfbf2274f1eccb52990e0419db0d8218e0"
+      },
+      "preview": "chuang-kou-dai-ma-kuai/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Window Code Block",
+      "kind": "style",
+      "slots": [
+        "code"
+      ],
+      "manifest": "chuang-kou-dai-ma-kuai/manifest.json"
+    },
+    {
+      "id": "fu-gu-dai-ma",
+      "name": "复古代码",
+      "description": "复古代码：暖灰代码底与复古红绿黄橙语法色。配色源自 Gruvbox（MIT），只换代码槽位，不动纸面。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "ff1707aa278c86d2f9bd6590803510bc04882c04213716281633f91ebabc11d0",
+        "fu-gu-dai-ma/modules/code.css": "0c7a802a0c10a322459b674b9172c0febbc2da106a3ee88353d65ea54545c78a",
+        "fu-gu-dai-ma/modules/code-dark.css": "aa0ab60e0f98470ee51629deb5cb1aaa3e96c5012dba8bf287c8b48427eaf340"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 片段，仅修改 CodeMirror 变量与代码块样式，无 JS 执行逻辑",
+          "无外链资源、无 @import、无 url() 网络请求",
+          "无破坏性 DOM 操作或遮挡布局的代码"
+        ],
+        "summary": "安全的样式主题片段，符合预期",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:05.748Z",
+        "inputHash": "c89f8b233470d2df0a36f74fea97dbb11bac0b3b1e357f68e0cf63e0a1af1b76"
+      },
+      "preview": "fu-gu-dai-ma/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Retro Code",
+      "kind": "style",
+      "slots": [
+        "code"
+      ],
+      "manifest": "fu-gu-dai-ma/manifest.json"
+    },
+    {
+      "id": "gong-wen-ceng-ji",
+      "name": "公文层级",
+      "description": "公文层级：一级黑体、二级楷体、三级仿宋的字体层级与字号阶梯，可选红色分隔线。不做自动编号（编号需手动书写），不承诺打印版式合规。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "8a75f8e04479dfb7975db88a98c983b72f08efcdbaa243ca3277cecda12a197e",
+        "gong-wen-ceng-ji/modules/headings.css": "f6a313be82a22b8d17c0179b97bc3467dbbfee5a1962b6e303aa14ddb9fc4a75"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅包含 CSS 样式定义，无 JavaScript 逻辑或网络请求。",
+          "未使用任何外部资源链接（@import 或 url()）。",
+          "样式修改局限于标题字体、大小和可选边框，符合 'style' 类型预期。"
+        ],
+        "summary": "纯 CSS 样式片段，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:08.118Z",
+        "inputHash": "b92009c4fde19298c5c0f9638451025443c89383a39fcb1391ebec114d83063b"
+      },
+      "preview": "gong-wen-ceng-ji/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Official Document Hierarchy",
+      "kind": "style",
+      "slots": [
+        "headings"
+      ],
+      "manifest": "gong-wen-ceng-ji/manifest.json"
+    },
+    {
+      "id": "gong-zhong-hao-se-kuai",
+      "name": "公众号色块标题",
+      "description": "公众号色块标题：H2 橙红色块标签、H3 左竖条、H1 居中大标题，营造公众号排版观感。只承诺编辑器内观感，不承诺复制到公众号后保留样式。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "05ffef36d4ee12485331b8103e174dc6187438de5aa88da64e9c716319933f35",
+        "gong-zhong-hao-se-kuai/modules/headings.css": "0212d7cc86b7f02817f6a87090484a4e16c687586b687a5b3db0e1f662a064ad",
+        "gong-zhong-hao-se-kuai/modules/headings-dark.css": "45a8d4e1b696b74b3ce539ba0c9fec4aaeb9507a8d01744c32ca2884aa68fa1e"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 样式片段，无 JavaScript 执行",
+          "无外链、无 @import、无 url() 引用外部资源",
+          "仅修改 #write 区域内标题的视觉样式，无破坏性操作"
+        ],
+        "summary": "安全通过的样式片段，仅调整编辑器内标题外观。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:10.307Z",
+        "inputHash": "006313c1d5aa54e639735d608b90a4b8178fad456ae549ce07e2a4285c353abb"
+      },
+      "preview": "gong-zhong-hao-se-kuai/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "WeChat Block Headings",
+      "kind": "style",
+      "slots": [
+        "headings"
+      ],
+      "manifest": "gong-zhong-hao-se-kuai/manifest.json"
+    },
+    {
+      "id": "lun-wen-san-xian-biao",
+      "name": "论文三线表",
+      "description": "论文三线表：表顶表底粗线、表头下细线、无竖线无斑马纹的学术三线表，与中文论文排版成套。用核心变量适配明暗。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "3d2aaa6bfb99e6b8c1516b3cb21c9d2d896b5d08063b9dca10f25dfcb8e36d82",
+        "lun-wen-san-xian-biao/modules/tables.css": "d7db1e17840e1738e042d80c5cd9ad873044636aefe9924c94e3b10276c6e7ad"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "summary": "纯样式片段，仅调整表格边框与背景，无网络请求、脚本执行或危险操作。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:11.594Z",
+        "inputHash": "b5468e1749da6eda74ebb10c136c6e11404386e1f10e2620a2e11482a64e1b86"
+      },
+      "preview": "lun-wen-san-xian-biao/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Booktabs Table",
+      "kind": "style",
+      "slots": [
+        "tables"
+      ],
+      "manifest": "lun-wen-san-xian-biao/manifest.json"
+    },
+    {
+      "id": "nai-ka-fen-cai",
+      "name": "奶咖粉彩",
+      "description": "奶咖粉彩：柔和粉彩纸面与同族代码语法色，亮暗成对。配色源自 Catppuccin（MIT），Latte 亮色 + Mocha 暗色。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "51342aa70bd0979b439861dc5fcccf2cb413a9acbfe234557d188ccb023d054a",
+        "nai-ka-fen-cai/modules/colors.css": "85b820a6d297ba9758e934c47bceee8ddd3f0f2cb7762e295b15f03ce5458e17",
+        "nai-ka-fen-cai/modules/colors-dark.css": "5e2cbb3b5e128bcc285dc7fec29ad1f962094ff8f542de3c40ef07c0c66c7c39",
+        "nai-ka-fen-cai/modules/code.css": "e88fbed1739336cdef0e1d4677d985a28de2458a60d334b421c19f156161423e",
+        "nai-ka-fen-cai/modules/code-dark.css": "f1814172bd4edc2360270a5ce43671f7705fe02f056c79ee5dbd0249a2823432"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅包含 CSS 变量定义和样式规则，无 JavaScript 或动态执行逻辑。",
+          "未发现外链、@import 或 url() 等可疑网络资源加载行为。",
+          "manifest 声明 kind 为 style，且 slots 明确限制为 colors 和 code，与代码内容完全一致。",
+          "颜色值来源于 Catppuccin 开源项目（MIT 协议），合规且透明。"
+        ],
+        "summary": "纯 CSS 样式插件，无网络请求或动态代码执行，权限与行为一致，安全。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:18.381Z",
+        "inputHash": "29ab2e80ddad186ccf53a3b475df8d7cc36be00667c6d49d0c0d76504e82a988"
+      },
+      "preview": "nai-ka-fen-cai/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Catppuccin Pastel",
+      "kind": "style",
+      "slots": [
+        "colors",
+        "code"
+      ],
+      "manifest": "nai-ka-fen-cai/manifest.json"
+    },
+    {
+      "id": "nuan-hui-gong-zuo-tai",
+      "name": "暖灰工作台",
+      "description": "暖灰工作台：暖白纸、暖黑字、发丝边框与单一蓝色强调，侧栏略灰，适合长时间整理与写作。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "94c2d028cfd80b16e474759d9f17bbccbb2f05f91d95970ad5d7168786f543f2",
+        "nuan-hui-gong-zuo-tai/modules/colors.css": "5ca5d01f78906d9bb0fc4968e9dd300db7286fa251ca1caaeb8fcdece12e7be4",
+        "nuan-hui-gong-zuo-tai/modules/colors-dark.css": "1a0c604269f4c5a8ee7245851c9cf0af79c541a12b2d44a297a49f3b3c043503"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯CSS代码，仅定义CSS变量，无任何JS执行风险",
+          "无网络请求、外链、@import或可疑url()",
+          "无破坏性写入或DOM操作"
+        ],
+        "summary": "安全纯样式片段，仅设置暖灰配色变量",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:29:20.220Z",
+        "inputHash": "9962140fed09ddd94c7a3e1b11089c8480f65635a9b6d452826622c26904ae9d"
+      },
+      "preview": "nuan-hui-gong-zuo-tai/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Warm Grey Desk",
+      "kind": "style",
+      "slots": [
+        "colors"
+      ],
+      "manifest": "nuan-hui-gong-zuo-tai/manifest.json"
+    },
+    {
+      "id": "rou-cai-biao-qian-jian-mao",
+      "name": "柔彩标签与键帽",
+      "description": "柔彩标签与键帽：粉彩胶囊标签、奶油高亮、立体键帽与舒服的链接下划线，亮暗成对。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "92a2ab7f9b30ecb61ba93e98264bfcfedc636a2743ac72101758f328217798dc",
+        "rou-cai-biao-qian-jian-mao/modules/misc.css": "cb36db32230db387b274914656f34df45705462b854774c0c97fed3cc29be197",
+        "rou-cai-biao-qian-jian-mao/modules/misc-dark.css": "b46f04b2bdffd73a09183604a864f1c4cc9436938ebdd1457d8fa94cae868c52"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 样式片段，无任何 JavaScript 代码",
+          "仅定义 CSS 变量和选择器，无网络请求或动态执行",
+          "无外部资源引用（无 @import、url() 等可疑链接）",
+          "权限范围限于样式渲染，符合 manifest 声明的 kind: style"
+        ],
+        "summary": "纯样式片段，无安全威胁",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:03.689Z",
+        "inputHash": "4fff5331e3d0b7cce1b69f7163be8cbffad90e1ca5f509c7708b1135ed20e5c4"
+      },
+      "preview": "rou-cai-biao-qian-jian-mao/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Pastel Tags & Keys",
+      "kind": "style",
+      "slots": [
+        "misc"
+      ],
+      "manifest": "rou-cai-biao-qian-jian-mao/manifest.json"
+    },
+    {
+      "id": "rou-cai-ti-shi-ka",
+      "name": "柔彩提示卡",
+      "description": "柔彩提示卡：15 类提示块换成低饱和粉彩卡片，大圆角、无重左条，普通引用同族柔底，亮暗成对。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "c8ae07e84af07211b1ae44d2455c590260de6f5d61855627a0dd16ce37db3b25",
+        "rou-cai-ti-shi-ka/modules/quote.css": "1cda6370108b081f74f21631d21ddca83ab41dc67711007654314dca02ab704a",
+        "rou-cai-ti-shi-ka/modules/quote-dark.css": "2d206a696e7595a881f0002f662f2fb4605904c0eaf862f8aaa5e184586dfd8b"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "仅包含CSS样式定义，无JavaScript执行风险",
+          "使用!important覆盖颜色值属于正常样式定制",
+          "无外部链接、@import或url()引用可疑资源",
+          "符合style类型插件预期行为"
+        ],
+        "summary": "纯CSS样式插件，行为安全符合预期",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:08.776Z",
+        "inputHash": "0268d842048f2f16bced7e4202440bb677a236cf9c1767d5223279e6ab9dc4e3"
+      },
+      "preview": "rou-cai-ti-shi-ka/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Pastel Callout Cards",
+      "kind": "style",
+      "slots": [
+        "quote"
+      ],
+      "manifest": "rou-cai-ti-shi-ka/manifest.json"
+    },
+    {
+      "id": "wa-kong-tu-hei",
+      "name": "挖空涂黑",
+      "description": "挖空涂黑：把高亮文字涂成黑块，鼠标悬停才显形，适合背诵挖空与自测；另有模糊档可选。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "38896fb560f5ae825ea7fe955fbc30f7bbf49faf426a65ba8327fd82ede3d8c1",
+        "wa-kong-tu-hei/modules/misc.css": "88112cb4014dce8b10256b138308393d30d5bb36d0d6c4524e677f343321103b",
+        "wa-kong-tu-hei/modules/misc-dark.css": "4ae56924c606fb79b8cf1b75353306471c4ee5e2f374c7e8b3c97e972e171c12"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 样式片段，无 JavaScript 代码或网络请求。",
+          "仅使用 CSS 变量（var）和标准属性修改 mark 标签样式。",
+          "无外链、@import 或 url() 加载外部资源。",
+          "代码逻辑清晰，符合 manifest 中 'style' 类型的定义。"
+        ],
+        "summary": "该插件为纯样式片段，仅通过 CSS 修改高亮文字视觉效果，无安全隐患。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:10.824Z",
+        "inputHash": "b67d9f6db539512441859901893e8f3af73a91112cb1131e61ad5a67b72b4ff5"
+      },
+      "preview": "wa-kong-tu-hei/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Cloze Blackout",
+      "kind": "style",
+      "slots": [
+        "misc"
+      ],
+      "manifest": "wa-kong-tu-hei/manifest.json"
+    },
+    {
+      "id": "yi-biao-zhuang-tai-lan",
+      "name": "仪表状态栏",
+      "description": "仪表状态栏：等宽大写宽字距的状态栏，像仪表读数；只改外观。移动端无状态栏区域时不生效。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "bc720a27c9e31a73ff37393454663ba358ed98b514213342165a9600d2976e88",
+        "yi-biao-zhuang-tai-lan/modules/statusbar.css": "626389a3b2ffc01b95ae7015ff4a6fd1cf24898a9133ad58f61ec80ab277e470"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅包含CSS样式定义，无JavaScript逻辑",
+          "未使用动态代码执行或网络请求",
+          "manifest声明为style类型且slots明确",
+          "权限范围与代码行为一致（纯视觉修改）",
+          "无混淆或可疑字符串"
+        ],
+        "summary": "纯CSS样式片段，仅修改状态栏外观，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:12.296Z",
+        "inputHash": "63c4cb81a529e7ef4812120b240b13dbf15270bb29d3e9edb05b8585267cdbad"
+      },
+      "preview": "yi-biao-zhuang-tai-lan/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Instrument Statusbar",
+      "kind": "style",
+      "slots": [
+        "statusbar"
+      ],
+      "manifest": "yi-biao-zhuang-tai-lan/manifest.json"
+    },
+    {
+      "id": "yu-yi-ren-wu-pi-fu",
+      "name": "语义任务皮肤",
+      "description": "语义任务皮肤：待办/进行中/完成/取消四种状态各有颜色与标记，三档外形可选。只换皮肤，不新增任务语义。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "0067e0370c6c0c97cbce226539c4b0d8f143927c6dbc394531ead12ebae70a67",
+        "yu-yi-ren-wu-pi-fu/modules/lists.css": "cc786d243bfdd7a2cab793b6838dbd05c7f379b215d36016b9c8ad80c9b519d0",
+        "yu-yi-ren-wu-pi-fu/modules/lists-dark.css": "46f7c52b2d43b2ff963350d728ae6615324f1a11d74b5a6b0b0323bf0b698af9"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "summary": "纯 CSS 样式片段，无网络、动态执行或破坏性操作，权限与行为一致。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:17.328Z",
+        "inputHash": "b07af0e56d2dad5d37a5d062b419f766fef81a21688acaf0cd200ed965a89390"
+      },
+      "preview": "yu-yi-ren-wu-pi-fu/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Semantic Task Skin",
+      "kind": "style",
+      "slots": [
+        "lists"
+      ],
+      "manifest": "yu-yi-ren-wu-pi-fu/manifest.json"
+    },
+    {
+      "id": "yue-bai-dai-lan",
+      "name": "月白·黛蓝",
+      "description": "月白·黛蓝：宣纸月白为底、黛蓝立结构、朱砂只作小面积点缀的原创中国传统色；暗色为松烟墨。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "a73c94a6520b91c83a5ac7d97e11cc0d76bce543bdd994b7865a3e340f845807",
+        "yue-bai-dai-lan/modules/colors.css": "a95e3957a5e1f12e76c446eabb8c7873af1b9d446ccde03e916c3798cd299777",
+        "yue-bai-dai-lan/modules/colors-dark.css": "5d800e5bf35f7c227893b9f2e61f53fe105c14daae60c632e515f0503fa0d6ab"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅包含 CSS 变量定义（:root），无 JavaScript 逻辑。",
+          "无网络请求、动态加载或 DOM 操作。",
+          "无外链、@import 或 url() 指向可疑资源。",
+          "Manifest 声明 kind 为 style，与代码内容完全一致。"
+        ],
+        "summary": "这是一个纯样式插件，仅定义亮/暗模式颜色变量，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:19.204Z",
+        "inputHash": "6a4b8c6d7ed86a8dcc4cfce0eb01a689c88e012bee0bf069c9022f3d80c05bf8"
+      },
+      "preview": "yue-bai-dai-lan/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Moon White & Indigo",
+      "kind": "style",
+      "slots": [
+        "colors"
+      ],
+      "manifest": "yue-bai-dai-lan/manifest.json"
+    },
+    {
+      "id": "zhong-wen-lun-wen-pai-ban",
+      "name": "中文论文排版",
+      "description": "中文论文排版：中文衬线、两端对齐、宽松行高。段落首行缩进与行宽请配合编辑器自带设置（本片段不重复设置，也不覆盖你的行宽偏好）。",
+      "author": "Morz",
+      "repo": "cumany/morz-style-fragments",
+      "version": "1.0.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "f5d3cd37c05e47930a1811f47f48302ef6aaa941ce384186153e24b804ec3ae8",
+        "zhong-wen-lun-wen-pai-ban/modules/typography.css": "8f59723b1a7e462c4037864575609ec0b0d04fa12f1643a2efc61fa19ce6c081"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-26T17:20:13Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "manifest 声明 kind 为 style，与代码内容（纯 CSS）一致",
+          "代码仅包含 CSS 变量和排版规则，无任何 JavaScript 执行或网络请求",
+          "未使用 @import、url() 等加载外部资源或远程内容",
+          "样式规则未包含破坏性操作或敏感 DOM 修改"
+        ],
+        "summary": "纯 CSS 样式片段，行为与声明一致，无安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:30:20.891Z",
+        "inputHash": "f4d7c3924dc777fbb658241d06cd1f79a9595d9f3234428f6012e1650d7e4e0c"
+      },
+      "preview": "zhong-wen-lun-wen-pai-ban/preview.png",
+      "tag": "v1.0.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Chinese Academic Typesetting",
+      "kind": "style",
+      "slots": [
+        "typography"
+      ],
+      "manifest": "zhong-wen-lun-wen-pai-ban/manifest.json"
+    },
     {
       "id": "wallpaper-engine",
       "name": "壁纸引擎",
@@ -1013,14 +1801,14 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "Manifest 仅声明 theme 相关字段（modes, dark, preview），无 JS 权限或网络访问声明，符合主题规范。",
-          "CSS 代码中所有资源引用均为本地相对路径（assets/light/1.jpg 等），未发现外链、@import 外部域名或可疑的 url()。",
-          "未包含任何 JavaScript 逻辑、动态执行代码、混淆内容或数据外传行为，纯样式定义。",
-          "使用 CSS 变量和标准属性（backdrop-filter, color-mix）实现视觉效果，无破坏性 DOM 操作或同步阻塞行为。"
+          "纯 CSS 主题文件，无 JavaScript 执行逻辑",
+          "资源引用均为相对路径（assets/...），未检测到外部 URL 或数据外传",
+          "使用了 !important 强制覆盖界面背景及透明化组件（.app, .titlebar 等），属于视觉强干预但非恶意破坏"
         ],
-        "summary": "纯 CSS 主题文件，资源引用安全，无 JS 逻辑，权限与行为一致，通过审查。",
+        "summary": "该文件为纯样式主题，无网络请求、动态代码执行或数据窃取行为，风险极低。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-25T09:53:04.347Z"
+        "at": "2026-12-26T17:30:30.084Z",
+        "inputHash": "d244365f02267a9ff7adfa02a705220cdb393d1e0458ca7bddf3235392242818"
       },
       "preview": "preview.png",
       "tag": "1.0.9",
@@ -1049,14 +1837,14 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码为纯 CSS 文件，不包含任何 JavaScript 逻辑、网络请求或动态执行代码。",
-          "使用 Base64 嵌入的 woff2 字体，仅用于本地主题渲染，无外部数据回传风险。",
-          "样式修改严格限定在 UI 视觉层面（背景、颜色、字体），未涉及 DOM 结构破坏或全屏遮挡。",
-          "未发现外链、可疑 @import 或 url() 指向外部恶意资源。"
+          "代码为纯 CSS 样式定义，未包含 JavaScript 逻辑",
+          "未发现网络请求、文件读写或动态代码执行",
+          "无外部资源加载或混淆代码"
         ],
-        "summary": "该主题仅包含视觉样式定义和本地嵌入字体，无恶意行为或越权操作。",
+        "summary": "这是一个安全的第三方亮色主题，仅通过 CSS 变量和样式规则定制界面外观，无恶意行为。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:04:49.509Z"
+        "at": "2026-12-26T17:30:54.520Z",
+        "inputHash": "8bde098d31bab15e9adde2faaae863381827ce30d26fe555c96d62650b932c02"
       },
       "preview": "preview.webp",
       "tag": "v1.1.3",
@@ -1084,15 +1872,16 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码为纯 CSS，仅包含颜色变量定义和样式选择器，无 JavaScript 逻辑",
-          "未使用 @import、url() 或任何外部链接，完全符合 theme 审查标准",
-          "无内联 SVG 数据 URI 之外的网络请求，data URI 仅用于图标 mask，属合法静态资源",
-          "manifest 仅声明 theme 相关元数据，无 permissions 字段，行为与权限一致",
-          "代码结构清晰，无混淆、动态执行或破坏性操作"
+          "纯 CSS 主题文件，仅包含变量定义与选择器样式",
+          "无 JavaScript 代码、无网络请求、无 DOM 修改操作",
+          "manifest 仅声明主题元数据与预览图，无权限声明",
+          "使用标准 CSS 特性（color-mix、grid、:is 等），无危险功能",
+          "代码结构清晰，所有类名与选择器均符合前端样式规范"
         ],
-        "summary": "纯 CSS 主题文件，无任何安全风险，符合社区插件规范。",
+        "summary": "纯 CSS 主题文件，行为安全，无网络或执行风险。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:05:11.251Z"
+        "at": "2026-12-26T17:31:13.173Z",
+        "inputHash": "fe6f8eda61f0ccab3e468447cddf54f8fea3cc5359b3453d1ef9cd8ce933e60f"
       },
       "preview": "preview.png",
       "commit": "e42f2fecc169fbfb3299d9be74e088952ca30155",
@@ -1121,15 +1910,14 @@
         "status": "pass",
         "risk": "low",
         "reasons": [
-          "代码为纯 CSS 样式表，未包含任何 JavaScript 逻辑或动态执行风险。",
-          "未发现网络请求、外部资源加载或数据窃取行为。",
-          "未使用 innerHTML 或破坏性 DOM 操作，仅通过 CSS 选择器和变量控制外观。",
-          "代码结构清晰，注释详尽，遵循良好的 CSS 实践，包含对旧版浏览器特性（如 color-mix）的降级处理。",
-          "manifest 声明为 theme，行为与类型一致，无越权操作。"
+          "纯 CSS 主题代码，无 JavaScript 逻辑",
+          "未包含外链、@import 或 url() 指向外部资源",
+          "使用 data URI SVG 作为 mask-image，内容为本地波形，无风险"
         ],
-        "summary": "纯 CSS 主题文件，无安全风险，代码质量良好。",
+        "summary": "这是一个安全的纯 CSS 主题插件，仅通过样式变量和类选择器改变界面外观，无网络请求、动态代码执行或数据窃取行为。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-24T05:05:32.200Z"
+        "at": "2026-12-26T17:31:33.208Z",
+        "inputHash": "7cab9853d5aaef0c5e20d01c15d79c3280c2ee6c1c1f8dc7f566b3a78a1ee3a0"
       },
       "preview": "preview.jpg",
       "tag": "v1.0.2",

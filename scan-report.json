@@ -1,201 +1,309 @@
 {
-  "generatedAt": "2026-12-26T09:23:58.922Z",
+  "generatedAt": "2026-12-26T17:31:33.219Z",
   "log": [
     {
       "level": "INFO",
       "repo": "morz-plugin",
       "message": "发现 23 个仓库",
-      "at": "2026-12-26T09:22:53.060Z"
+      "at": "2026-12-26T17:21:02.563Z"
     },
     {
       "level": "INCLUDE",
       "repo": "Quorafind/rune-canvas-morz",
-      "message": "v0.8.3 @ v0.8.3 · AI pass/low (未知权限: ai)",
-      "at": "2026-12-26T09:23:15.990Z"
+      "message": "v0.8.3 @ v0.8.3 · AI warn/medium (未知权限: ai) · WARN 1",
+      "at": "2026-12-26T17:21:27.041Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-folder-icons",
       "message": "v1.0.2 @ v1.0.2 · AI pass/low",
-      "at": "2026-12-26T09:23:39.191Z"
+      "at": "2026-12-26T17:21:50.384Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-plugin",
-      "message": "v1.0.8 @ 1.0.8 · AI warn/medium",
-      "at": "2026-12-26T09:23:40.586Z"
+      "message": "v1.0.8 @ 1.0.8 · AI pass/low",
+      "at": "2026-12-26T17:22:13.307Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-calendar-task",
-      "message": "v0.4.0 @ v0.4.0 · AI pass/low",
-      "at": "2026-12-26T09:23:41.253Z"
+      "message": "v0.4.0 @ v0.4.0 · AI warn/medium · WARN 2",
+      "at": "2026-12-26T17:23:12.346Z"
     },
     {
       "level": "WARN",
       "repo": "juestchaos/morz-banners",
       "message": "外部域名: api.pexels.com, api.unsplash.com, pixabay.com, www.flickr.com, live.staticflickr.com, example.com",
-      "at": "2026-12-26T09:23:41.856Z"
+      "at": "2026-12-26T17:23:32.508Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-banners",
-      "message": "v0.6.10 @ v0.6.10 · AI pass/low",
-      "at": "2026-12-26T09:23:41.856Z"
+      "message": "v0.6.10 @ v0.6.10 · AI warn/medium",
+      "at": "2026-12-26T17:23:32.509Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-buttons-panel-plugin",
       "message": "v1.0.3 @ 1.0.3 · AI pass/low",
-      "at": "2026-12-26T09:23:42.441Z"
+      "at": "2026-12-26T17:23:50.975Z"
     },
     {
       "level": "INCLUDE",
       "repo": "Blontern/morz-keyboard-binding",
       "message": "v1.1.0 @ v1.1.0 · AI pass/low",
-      "at": "2026-12-26T09:23:43.023Z"
+      "at": "2026-12-26T17:24:09.452Z"
     },
     {
       "level": "INCLUDE",
       "repo": "asbg-bxzz/morz-pinout",
-      "message": "v0.1.0 @ v0.1.0 · AI warn/medium",
-      "at": "2026-12-26T09:23:43.689Z"
+      "message": "v0.1.0 @ v0.1.0 · AI warn/low",
+      "at": "2026-12-26T17:24:30.560Z"
     },
     {
       "level": "WARN",
       "repo": "liuke101/morz-local-attachments",
       "message": "外部域名: images.weserv.nl, example",
-      "at": "2026-12-26T09:23:44.351Z"
+      "at": "2026-12-26T17:24:49.466Z"
     },
     {
       "level": "INCLUDE",
       "repo": "liuke101/morz-local-attachments",
-      "message": "v1.1.2 @ v1.1.2 · AI warn/medium",
-      "at": "2026-12-26T09:23:44.351Z"
+      "message": "v1.1.2 @ v1.1.2 · AI pass/low",
+      "at": "2026-12-26T17:24:49.466Z"
     },
     {
       "level": "INCLUDE",
       "repo": "liuke101/morz-number-headings",
-      "message": "v1.3.0 @ v1.3.0 · AI pass/low",
-      "at": "2026-12-26T09:23:45.074Z"
+      "message": "v1.3.0 @ v1.3.0 · AI warn/medium",
+      "at": "2026-12-26T17:25:12.077Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-weather-plugin",
-      "message": "v1.0.4 @ 1.0.4 · AI pass/low",
-      "at": "2026-12-26T09:23:45.743Z"
+      "message": "v1.0.4 @ 1.0.4 · AI warn/medium",
+      "at": "2026-12-26T17:25:31.471Z"
     },
     {
       "level": "INCLUDE",
       "repo": "Moyf/morz-easy-copy",
       "message": "v1.0.0 @ v1.0.0 · AI pass/low",
-      "at": "2026-12-26T09:23:47.405Z"
+      "at": "2026-12-26T17:25:38.982Z"
     },
     {
       "level": "INCLUDE",
       "repo": "xhuajin/css-snippets",
-      "message": "v1.0.0 @ 03711ec8bd13f0021d4a546792e6fb74e893ca95 · AI pass/low",
-      "at": "2026-12-26T09:23:48.294Z"
+      "message": "v1.0.0 @ 03711ec8bd13f0021d4a546792e6fb74e893ca95 · AI warn/low",
+      "at": "2026-12-26T17:25:58.571Z"
     },
     {
       "level": "WARN",
       "repo": "ChaoQiezi/morz-inktrans",
       "message": "外部域名: platform.deepseek.com, api.deepseek.com, cloud.siliconflow.cn, api.siliconflow.cn, openrouter.ai, platform.moonshot.cn, api.moonshot.cn, open.bigmodel.cn, console.volcengine.com, ark.cn-beijing.volces.com, console.groq.com, api.groq.com",
-      "at": "2026-12-26T09:23:49.401Z"
+      "at": "2026-12-26T17:26:20.130Z"
     },
     {
       "level": "INCLUDE",
       "repo": "ChaoQiezi/morz-inktrans",
-      "message": "v2.3.0 @ v2.3.0 · AI pass/low",
-      "at": "2026-12-26T09:23:49.401Z"
+      "message": "v2.3.0 @ v2.3.0 · AI warn/medium",
+      "at": "2026-12-26T17:26:20.130Z"
     },
     {
       "level": "INCLUDE",
       "repo": "6dooo/morz-html-viewer",
-      "message": "v1.1.1 @ v1.1.1 · AI pass/low",
-      "at": "2026-12-26T09:23:50.036Z"
+      "message": "v1.1.1 @ v1.1.1 · AI warn/medium",
+      "at": "2026-12-26T17:26:30.902Z"
     },
     {
       "level": "INCLUDE",
       "repo": "dacarota/easy-note-font",
-      "message": "v1.0.2 @ v1.0.2 · AI pass/low",
-      "at": "2026-12-26T09:23:50.663Z"
+      "message": "v1.0.2 @ v1.0.2 · AI warn/medium",
+      "at": "2026-12-26T17:26:46.273Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-zh-segmenter",
-      "message": "v1.0.0 @ v1.0.0 · AI pass/low (未知权限: editor:word-segmenter)",
-      "at": "2026-12-26T09:23:51.778Z"
+      "message": "v1.0.0 @ v1.0.0 · AI pass/low (未知权限: editor:word-segmenter) · WARN 1",
+      "at": "2026-12-26T17:27:09.658Z"
     },
     {
       "level": "INCLUDE",
       "repo": "Immortal-Sty/morz-neovim",
-      "message": "v0.3.2 @ v0.3.2 · AI warn/medium (未知权限: tools)",
-      "at": "2026-12-26T09:23:52.492Z"
+      "message": "v0.3.2 @ v0.3.2 · AI warn/medium (未知权限: tools) · WARN 1",
+      "at": "2026-12-26T17:27:29.919Z"
     },
     {
       "level": "INCLUDE",
       "repo": "6dooo/morz-title-filename",
       "message": "v1.1.0 @ v1.1.0 · AI pass/low",
-      "at": "2026-12-26T09:23:53.072Z"
+      "at": "2026-12-26T17:27:40.707Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-smart-filter",
-      "message": "v1.0.1 @ v1.0.1 · AI pass/low",
-      "at": "2026-12-26T09:23:53.673Z"
+      "message": "v1.0.1 @ v1.0.1 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:28:00.107Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-reading-progress",
       "message": "v1.0.1 @ v1.0.1 · AI pass/low",
-      "at": "2026-12-26T09:23:54.258Z"
+      "at": "2026-12-26T17:28:04.159Z"
     },
     {
       "level": "INCLUDE",
       "repo": "juestchaos/morz-ribbon-style-toolbar",
-      "message": "v0.1.5 @ v0.1.5 · AI pass/low",
-      "at": "2026-12-26T09:23:54.896Z"
+      "message": "v0.1.5 @ v0.1.5 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:28:23.254Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-side-by-side-diff",
-      "message": "v1.0.0 @ v1.0.0 · AI pass/low",
-      "at": "2026-12-26T09:23:55.506Z"
+      "message": "v1.0.0 @ v1.0.0 · AI warn/medium",
+      "at": "2026-12-26T17:28:41.505Z"
     },
     {
       "level": "INFO",
       "repo": "morz-theme",
-      "message": "发现 4 个仓库",
-      "at": "2026-12-26T09:23:55.803Z"
+      "message": "发现 5 个仓库",
+      "at": "2026-12-26T17:28:41.810Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#cai-hong-biao-ti",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:28:49.052Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#cai-hong-wen-jian-jia",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:28:54.546Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#cai-se-ding-lan",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:28:57.197Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#chang-qing-lin",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:00.525Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#chuang-kou-dai-ma-kuai",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:03.018Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#fu-gu-dai-ma",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:05.748Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#gong-wen-ceng-ji",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:08.118Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#gong-zhong-hao-se-kuai",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:10.307Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#lun-wen-san-xian-biao",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:11.594Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#nai-ka-fen-cai",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:18.381Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#nuan-hui-gong-zuo-tai",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:29:20.220Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#rou-cai-biao-qian-jian-mao",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:03.689Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#rou-cai-ti-shi-ka",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:08.776Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#wa-kong-tu-hei",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:10.824Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#yi-biao-zhuang-tai-lan",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:12.296Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#yu-yi-ren-wu-pi-fu",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:17.328Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#yue-bai-dai-lan",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:19.204Z"
+    },
+    {
+      "level": "INCLUDE",
+      "repo": "cumany/morz-style-fragments#zhong-wen-lun-wen-pai-ban",
+      "message": "v1.0.0 @ v1.0.0 · style · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:20.891Z"
     },
     {
       "level": "INCLUDE",
       "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "message": "v1.0.9 @ 1.0.9 · AI pass/low",
-      "at": "2026-12-26T09:23:56.387Z"
+      "message": "v1.0.9 @ 1.0.9 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:30.084Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-gray-paper",
-      "message": "v1.1.3 @ v1.1.3 · AI pass/low",
-      "at": "2026-12-26T09:23:57.436Z"
+      "message": "v1.1.3 @ v1.1.3 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:30:54.520Z"
     },
     {
       "level": "INCLUDE",
       "repo": "xhuajin/morz-catppuccin",
-      "message": "v1.0.3 @ e42f2fecc169fbfb3299d9be74e088952ca30155 · AI pass/low",
-      "at": "2026-12-26T09:23:58.341Z"
+      "message": "v1.0.3 @ e42f2fecc169fbfb3299d9be74e088952ca30155 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:31:13.173Z"
     },
     {
       "level": "INCLUDE",
       "repo": "cumany/morz-bluetopaz",
-      "message": "v1.0.2 @ v1.0.2 · AI pass/low",
-      "at": "2026-12-26T09:23:58.920Z"
+      "message": "v1.0.2 @ v1.0.2 · AI pass/low · WARN 2",
+      "at": "2026-12-26T17:31:33.208Z"
     }
   ],
   "counts": {
     "plugins": 23,
-    "themes": 4
+    "themes": 22
   }
 }
