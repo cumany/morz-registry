@@ -6,24 +6,28 @@
 
 ## 作者发布步骤（全部自助，零排队）
 
-1. 插件根目录放 `manifest.json`（id/name/version/sdk:1/permissions）+ `main.js`
-2. 仓库加 topic：插件 `morz-plugin`，主题 `morz-theme`
+1. 插件根目录放 `manifest.json`（id/name/version/sdk:1/permissions）+ `main.js`；主题/单包样式片段同样在根目录放 `manifest.json`。
+   多个样式片段可以放在同一个仓库：根目录**不放** `manifest.json`，每个片段一个顶层子目录（各自 `manifest.json` + `modules/<slot>.css` + 可选预览图）。
+2. 仓库加 topic：插件 `morz-plugin`，主题与样式片段 `morz-theme`
 3. 打 `v*` tag 发 Release（推荐；没有 Release 时索引会钉默认分支 commit）
 4. 完事——下一次扫描（每天 03:00 UTC）自动进索引
 
 ## 校验规则（确定性，失败不进索引）
 
-- manifest.json 合法 JSON：id 规范、name、semver version、`sdk: 1`
-- `main.js` 存在、≤5MB、含 `activate` 入口
+- manifest.json 合法 JSON：id 规范、name、semver version、`sdk: 1`（插件）
+- 样式片段（`kind: "style"`）：`slots` 非空且全是已知槽位、`minAppVersion >= 0.4.0`；
+  每个槽位必须有非空 `modules/<slot>.css`（+ 可选 `-dark/-light.css`）；合集仓库的子目录必须是 style
+- `main.js` 存在、≤5MB、含 `activate` 入口（插件）；主题 `theme.css` 非空
 - 确定性危险模式：`eval(` / `new Function(` 命中即排除
 - 声明 `vault:read` 却调用 `ctx.vault` 写操作 → 排除
-- 通过的条目自动带 `sha256`（客户端安装时校验，审过的内容 = 发布的内容）
+- 通过的条目自动带 `sha256`（客户端安装时校验，审过的内容 = 发布的内容）；合集仓库的条目带
+  `manifest` 子路径、仓库根相对 `preview` 与按子目录路径记录的模块哈希
 
 ## AI 审核（可选门禁）
 
 `scripts/review.mjs` 把 manifest + 入口代码（长文件截断）交给 OpenAI 兼容模型，
 按固定 rubric 输出 `pass / warn / reject`。`reject` 或审核失败（配置了 key 但 API 出错）
-**不进入索引**；同一 repo + commit + sha256 复用上次结论，避免每天重复付费。
+**不进入索引**；同一 repo + 片段 manifest 路径 + commit + 内容哈希复用上次结论，避免每天重复付费，也避免同仓库多个片段串用审核结果。
 
 GitHub Actions 需要：
 

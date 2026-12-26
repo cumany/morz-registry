@@ -32,7 +32,7 @@ const SYSTEM = `你是 Morz 插件的安全审查员。输入是公开 GitHub �
 - 不要因为“代码很长/是打包产物”直接 reject；长代码最多给 warn，并说明无法完整审查。
 - manifest 未声明 permissions 在 Morz 里等于允许全部 L1/L2；这属于高风险，至少 warn。
 - 社区插件不允许 Node/Electron、window.app、.view-content 补丁、全屏遮挡 DOM、同步阻塞主线程；发现即 warn，严重时 reject。
-- theme 只审 CSS/manifest：检查外链、@import、url() 是否可疑；不要求 JS 规则。`;
+- theme / style（样式片段）只审 CSS/manifest：检查外链、@import、url() 是否可疑；不要求 JS 规则。`;
 
 function clip(code) {
   if (typeof code !== "string") return "";
