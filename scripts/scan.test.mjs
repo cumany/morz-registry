@@ -1,4 +1,4 @@
-// 扫描器测试：用本地 mock GitHub API 验证样式片段单包与合集仓库被正确收录。
+// 扫描器测试：用本地 mock GitHub API 验证普通主题、模块化主题、样式片段与合集仓库被正确收录。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -45,6 +45,21 @@ const repos = {
         id: "root-theme", name: "Root Theme", version: "1.0.0", description: "Theme", author: "Tester",
       }),
       "theme.css": "#write { --primary-color: #123456; }",
+    },
+  },
+  "tester/modular-theme": {
+    release: "v1.1.0",
+    root: ["manifest.json", "theme.css", "modules", "preview.jpg"],
+    files: {
+      "manifest.json": JSON.stringify({
+        id: "modular-theme", name: "Modular Theme", version: "1.1.0", description: "Module theme",
+        author: "Tester", preview: "preview.jpg", minAppVersion: "0.4.0",
+        slots: ["colors", "headings"],
+      }),
+      "theme.css": ":root { --ui-font: sans-serif; }",
+      "modules/colors.css": "#write { --bg-color: #fafafa; }",
+      "modules/colors-dark.css": "#write { --bg-color: #111111; }",
+      "modules/headings.css": "#write h1 { color: #123456; }",
     },
   },
   "tester/style-root": {
@@ -200,6 +215,16 @@ test("扫描器：单包样式片段 + 合集仓库多片段 + 字段门禁", as
     // 单包仓库（插件 / 主题）不受影响
     assert.deepEqual(index.plugins.map(entry => entry.id), ["morz.plugin-one"]);
     assert.ok(index.themes.some(entry => entry.id === "root-theme" && entry.tag === "v1.0.0" && entry.preview === "preview.png"));
+
+    // 模块化完整主题：索引带 slots，manifest/主题/模块（含明暗补丁）都进入 sha256
+    const modularTheme = index.themes.find(entry => entry.id === "modular-theme");
+    assert.ok(modularTheme, "modular theme missing");
+    assert.equal(modularTheme.kind, undefined);
+    assert.equal(modularTheme.tag, "v1.1.0");
+    assert.deepEqual(modularTheme.slots, ["colors", "headings"]);
+    assert.ok(modularTheme.sha256.manifest && modularTheme.sha256["theme.css"]);
+    assert.ok(modularTheme.sha256["modules/colors.css"] && modularTheme.sha256["modules/colors-dark.css"]);
+    assert.ok(modularTheme.sha256["modules/headings.css"]);
 
     // 根目录单包样式片段
     const rootSnippet = index.themes.find(entry => entry.id === "root-snippet");

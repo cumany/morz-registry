@@ -191,17 +191,18 @@ function validateManifest(raw, repo, kind, options = {}) {
     if (options.requireStyle && !style) {
       errors.push('合集仓库里的子目录片段必须声明 kind: "style"');
     }
+    const modularTheme = !style && Array.isArray(manifest.slots) && manifest.slots.length > 0;
     if (style || manifest.slots !== undefined) {
       if (!Array.isArray(manifest.slots) || manifest.slots.length === 0) {
-        errors.push("style 片段必须写非空 slots 数组");
+        errors.push("声明 slots 时必须写非空数组（样式片段必填）");
       } else {
         const bad = manifest.slots.filter(slot => typeof slot !== "string" || !THEME_SLOT_SET.has(slot));
         if (bad.length) errors.push(`slots 含未知槽位: ${bad.map(String).join(", ")}（允许：${THEME_SLOTS.join(", ")}）`);
         else if (new Set(manifest.slots).size !== manifest.slots.length) errors.push("slots 不能重复");
       }
     }
-    if (style && (typeof manifest.minAppVersion !== "string" || !versionAtLeast(manifest.minAppVersion, STYLE_MIN_APP_VERSION))) {
-      errors.push(`style 片段必须写 minAppVersion >= ${STYLE_MIN_APP_VERSION}`);
+    if ((style || modularTheme) && (typeof manifest.minAppVersion !== "string" || !versionAtLeast(manifest.minAppVersion, STYLE_MIN_APP_VERSION))) {
+      errors.push(`${style ? "style 片段" : "模块化主题"}必须写 minAppVersion >= ${STYLE_MIN_APP_VERSION}`);
     }
     if (manifest.modes !== undefined && (!Array.isArray(manifest.modes) || manifest.modes.some(mode => mode !== "light" && mode !== "dark"))) {
       errors.push('modes 只能是 "light" / "dark" 的数组');
@@ -330,6 +331,7 @@ async function scanKind(kind, topic, previous) {
           const id = String(manifest.id);
           if (seenEntryIds.has(id)) { log("EXCLUDE", label, `id 与本次扫描的其它条目重复: ${id}`); continue; }
           const style = kind === "themes" && manifest.kind === "style";
+          const modularTheme = kind === "themes" && !style && Array.isArray(manifest.slots) && manifest.slots.length > 0;
 
           let mainForReview = "";
           let hashes = {};
@@ -347,10 +349,10 @@ async function scanKind(kind, topic, previous) {
             }
             mainForReview = mainJs;
             hashes = { [mainPath]: mainCheck.sha256 };
-          } else if (style) {
+          } else if (style || modularTheme) {
             modSlots = manifest.slots;
             const parts = [];
-            const styleHashes = { manifest: sha256(pkg.manifestRaw) };
+            const moduleHashes = {};
             let failed = false;
             for (const slot of modSlots) {
               const modulePath = `${dir}modules/${slot}.css`;
@@ -360,21 +362,31 @@ async function scanKind(kind, topic, previous) {
                 failed = true;
                 break;
               }
-              styleHashes[modulePath] = sha256(modCss);
+              moduleHashes[modulePath] = sha256(modCss);
               parts.push(modCss);
               for (const variant of ["dark", "light"]) {
                 const variantPath = `${dir}modules/${slot}-${variant}.css`;
                 if (pkg.fileSet && !pkg.fileSet.has(variantPath)) continue;
                 const variantCss = await readRepoFile(fullName, ref, variantPath);
                 if (variantCss && variantCss.trim()) {
-                  styleHashes[variantPath] = sha256(variantCss);
+                  moduleHashes[variantPath] = sha256(variantCss);
                   parts.push(variantCss);
                 }
               }
             }
             if (failed) continue;
-            hashes = styleHashes;
-            mainForReview = parts.join("\n");
+            if (style) {
+              hashes = { manifest: sha256(pkg.manifestRaw), ...moduleHashes };
+              mainForReview = parts.join("\n");
+            } else {
+              // 模块化完整主题：theme.css 保底 + manifest/模块全部纳入校验与审核
+              const mainPath = manifest.theme ?? "theme.css";
+              const mainCss = await readRepoFile(fullName, ref, mainPath);
+              const mainCheck = validateMainJs(mainCss, kind);
+              if (!mainCheck.ok) { log("EXCLUDE", label, mainCheck.errors.join("; ")); continue; }
+              hashes = { manifest: sha256(pkg.manifestRaw), [mainPath]: mainCheck.sha256, ...moduleHashes };
+              mainForReview = `${mainCss}\n${parts.join("\n")}`;
+            }
           } else {
             const mainPath = manifest.theme ?? "theme.css";
             const mainCss = await readRepoFile(fullName, ref, mainPath);
@@ -455,14 +467,15 @@ async function scanKind(kind, topic, previous) {
               entry.kind = "style";
               entry.slots = [...modSlots];
               if (dir) entry.manifest = pkg.manifestPath;
-            } else if (manifest.styles) {
-              entry.styles = String(manifest.styles);
+            } else {
+              if (modSlots.length) entry.slots = [...modSlots];
+              if (manifest.styles) entry.styles = String(manifest.styles);
             }
           }
           if (manifest.changelog) entry.changelog = String(manifest.changelog).slice(0, MAX_CHANGELOG);
           entries.push(entry);
           seenEntryIds.add(id);
-          log("INCLUDE", label, `v${manifest.version} @ ${ref}${style ? " · style" : ""} · AI ${review.status}${review.risk ? "/" + review.risk : ""}${unknownPerms.length ? ` (未知权限: ${unknownPerms.join(",")})` : ""}${warnings.length ? ` · WARN ${warnings.length}` : ""}`);
+          log("INCLUDE", label, `v${manifest.version} @ ${ref}${style ? " · style" : modularTheme ? ` · ${modSlots.length} slots` : ""} · AI ${review.status}${review.risk ? "/" + review.risk : ""}${unknownPerms.length ? ` (未知权限: ${unknownPerms.join(",")})` : ""}${warnings.length ? ` · WARN ${warnings.length}` : ""}`);
         } catch (error) {
           log("EXCLUDE", label, error instanceof Error ? error.message : String(error));
         }

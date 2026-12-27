@@ -15,13 +15,13 @@
 ## 校验规则（确定性，失败不进索引）
 
 - manifest.json 合法 JSON：id 规范、name、semver version、`sdk: 1`（插件）
-- 样式片段（`kind: "style"`）：`slots` 非空且全是已知槽位、`minAppVersion >= 0.4.0`；
+- 样式片段（`kind: "style"`）与模块化完整主题（声明 `slots` 的 `kind: "theme"`）：`slots` 非空且全是已知槽位、`minAppVersion >= 0.4.0`；
   每个槽位必须有非空 `modules/<slot>.css`（+ 可选 `-dark/-light.css`）；合集仓库的子目录必须是 style
 - `main.js` 存在、≤5MB、含 `activate` 入口（插件）；主题 `theme.css` 非空
 - 确定性危险模式：`eval(` / `new Function(` 命中即排除
 - 声明 `vault:read` 却调用 `ctx.vault` 写操作 → 排除
-- 通过的条目自动带 `sha256`（客户端安装时校验，审过的内容 = 发布的内容）；合集仓库的条目带
-  `manifest` 子路径、仓库根相对 `preview` 与按子目录路径记录的模块哈希
+- 通过的条目自动带 `sha256`（客户端安装时校验，审过的内容 = 发布的内容）；模块化主题与样式片段带
+  `manifest`、入口与全部模块（含明暗补丁）哈希，合集仓库的条目另带 `manifest` 子路径与仓库根相对 `preview`
 
 ## AI 审核（可选门禁）
 
