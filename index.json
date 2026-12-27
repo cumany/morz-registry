@@ -1,8 +1,57 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798306293209,
+  "updatedAt": 1798364901169,
   "plugins": [
+    {
+      "id": "morz-translate",
+      "name": "墨译 InkTrans",
+      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+      "nameI18n": {
+        "zh": "墨译",
+        "en": "InkTrans"
+      },
+      "descriptionI18n": {
+        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
+        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
+      },
+      "author": "ChaoQiezi",
+      "repo": "ChaoQiezi/morz-inktrans",
+      "version": "2.4.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "http",
+        "views"
+      ],
+      "sha256": {
+        "main.js": "2e32bdf19fb42b835c88314eba587a99fb9b76ea72369a5ad777e2452c1635d0"
+      },
+      "stars": 2,
+      "downloads": 2,
+      "pushedAt": "2026-12-27T09:26:03Z",
+      "trust": "community",
+      "review": {
+        "status": "warn",
+        "risk": "high",
+        "reasons": [
+          "Manifest 声明了 'vault:read' 和 'vault:write' 权限，结合代码中的 'translateVaultFile' 行为，插件具备读取和修改用户所有笔记的能力，属于高危权限。",
+          "网络白名单极其庞大（超过100个域名），涵盖了所有主流 LLM API 和翻译服务，虽然符合功能描述，但攻击面极大，且部分域名使用通配符（如 '*.openai.azure.com'）。",
+          "代码为打包后的 ES5 产物，中间省略了约 1MB 的代码，无法完整审计所有网络请求细节和数据处理逻辑，存在未知风险。"
+        ],
+        "summary": "功能强大的翻译插件，但具备笔记读写权限且网络权限范围极广，代码量大且部分省略，存在较高的数据隐私风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-27T09:47:50.257Z",
+        "inputHash": "81f094e93f7373e5ab6402df67fa96e6d9c5a8eaf1d87ac48c7f8a800641016d"
+      },
+      "icon": "icon.svg",
+      "tag": "v2.4.0",
+      "main": "main.js",
+      "changelog": "v2.4.0: 统一为单一分标签设置中心并补齐全部引擎/LLM 高级参数，Morz 系统插件页收敛为极简入口彻底消除双设置与遮挡问题；升级 16 桶分片长效缓存（默认 2000 条/最高 20000 条、90 天滑动续期、付费与高频优先保护、批量/逐句局部命中、并发去重、缓存统计与 JSON 导入导出）；支持弹窗内按住 Ctrl + 滚轮实时缩放字号并自动保存。"
+    },
     {
       "id": "rune-canvas",
       "name": "Rune Canvas",
@@ -569,56 +618,6 @@
         "inputHash": "8044b968378f2baaf575a496d2dc159687df62d0badeaa1a666838ede6b89639"
       },
       "commit": "03711ec8bd13f0021d4a546792e6fb74e893ca95"
-    },
-    {
-      "id": "morz-translate",
-      "name": "墨译 InkTrans",
-      "description": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
-      "nameI18n": {
-        "zh": "墨译",
-        "en": "InkTrans"
-      },
-      "descriptionI18n": {
-        "zh": "Morz 划词翻译与多引擎对照插件：极简浮窗、48 个翻译与词典引擎（含 有道智云/百度/腾讯/阿里/DeepL/主流大模型）、公式保护与整篇双语翻译。",
-        "en": "Selection translation and multi-engine comparison plugin for Morz with 48 engines, dictionaries, LaTeX/Markdown protection, and bilingual note translation."
-      },
-      "author": "ChaoQiezi",
-      "repo": "ChaoQiezi/morz-inktrans",
-      "version": "2.3.0",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "editor:insert",
-        "editor:direct",
-        "settings",
-        "http",
-        "views"
-      ],
-      "sha256": {
-        "main.js": "c742c997c25a8a8d58c7a40a3363f48f104944a522e2eb703f9344975e622019"
-      },
-      "stars": 2,
-      "downloads": 3,
-      "pushedAt": "2026-12-21T02:26:31Z",
-      "trust": "community",
-      "review": {
-        "status": "warn",
-        "risk": "medium",
-        "reasons": [
-          "manifest 声明了 'vault:write' 和 'editor:direct' 权限，允许插件直接修改用户笔记，权限偏大。",
-          "代码为 esbuild 打包产物，中间省略了约 1.1MB 字节，无法完整审查所有网络请求逻辑，存在隐藏行为风险。",
-          "network 列表包含 localhost/127.0.0.1，可能用于连接本地服务（如 Pot 桌面应用），需确认是否有本地文件读写风险。",
-          "插件支持大量 LLM API 引擎，用户提供的 API Key 存储在本地设置中，需确认传输和存储的安全性。"
-        ],
-        "summary": "翻译插件功能丰富但权限偏大，且代码打包且部分省略，无法完全排除风险，建议谨慎使用。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:26:20.129Z",
-        "inputHash": "ef11dda0b69758a0c46b0157743a781b4622fc82cf108f5866a4e370f1cdc60c"
-      },
-      "icon": "icon.svg",
-      "tag": "v2.3.0",
-      "main": "main.js",
-      "changelog": "v2.3.0: 支持表格单元格、PDF 与 TXT 划词翻译并深度优化 PDF 双栏/连字/断词文本；新增悬浮图标与修饰键两种防打扰触发方式；词典弹窗升级层层递进展示；新增分标签设置中心（含应用不关窗、未保存确认、各引擎 API 控制台一键直达）与内置新手帮助；彻底修复设置界面排版重叠、弹窗被设置遮挡及底部通知被遮挡等层级问题。"
     },
     {
       "id": "morz.html-viewer",
