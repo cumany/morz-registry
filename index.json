@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798364901169,
+  "updatedAt": 1798383537001,
   "plugins": [
     {
       "id": "morz-translate",
@@ -1010,6 +1010,79 @@
   ],
   "themes": [
     {
+      "id": "blue-topaz",
+      "name": "蓝托帕石",
+      "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
+      "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
+      "repo": "cumany/morz-bluetopaz",
+      "version": "1.1.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "a366f91c863be7dce3f013616e1f275dad6f8a244dde4f7f2b6b80676d91d622",
+        "theme.css": "bc13e79def2755f7b22dc9fca772056debce89d15b68d7d13eac1180b2be07c4",
+        "modules/colors.css": "26be1a601114bb258d494ceda96de5bf2e5aab2e82155fd8a2c0dddaedcdf067",
+        "modules/colors-dark.css": "89ade9fd17a76068f4bdfc71e62eb910eefcf4b5c51f6799262332c7c58902f8",
+        "modules/typography.css": "369b25d89bdcddfb3aa44670c77b9bf3e346219abb64eb4639eb95615e31f09d",
+        "modules/headings.css": "195c6cd013475ef0bd39286f39b55cb593808d878cef5f496039a827c4c575e5",
+        "modules/headings-dark.css": "dddf33dcf6fc3aa891da6af1e1d3596382ffa42c820edd289909e66bee054002",
+        "modules/code.css": "b26d2cba0b3b1b50eadb1fef586a665ae4a120ff5982c1eb6d3de41bf26328c9",
+        "modules/code-dark.css": "86cb869002d25ec09f7f7b99043f35061788d9dfd256f086146809749be23542",
+        "modules/lists.css": "b0d305238fc53ffe0e9c0bf0c9158bfc037e1c4f5037997d2aaa98a58aa7a05b",
+        "modules/lists-dark.css": "29c236a14c6110525a311e6ed770c0e7a805a108e106d8b901f01afdd0f9f029",
+        "modules/quote.css": "500be3717c54df652f417db64c4cd4108b92b20bac834277815b1fe188a99b5c",
+        "modules/quote-dark.css": "bb2f41dc9f8f1258f3cba9c252718d6b93ee28ebfd9b86971f135ef72e6220db",
+        "modules/tables.css": "fc9792c237dfbb28aa1c4b3738bea389d38fcd4d4201a3604bdc33aa451222b7",
+        "modules/tables-dark.css": "d0483d10f96a462b4a3951a5230cd6ce5ca84f10d027c1bbf41908e915c7db42",
+        "modules/misc.css": "ffbcf385df05542f2142dfd993c1153f619fea0370970dae7fb6cea5b6a3623e",
+        "modules/misc-dark.css": "0aa33da065bc30069bed958b97df537a2f4f76e3f7c02e7206c3c68f8b9804e1",
+        "modules/sidebar.css": "a24660d2357fe96bccc2b4213bbe5ffa9ebaf58a17f53243456e1b226f964ccc",
+        "modules/sidebar-dark.css": "67f5adfb27e9a60f036d1eef9fc55cdb44453c77f3012985c257fb762edbb5fc",
+        "modules/titlebar.css": "4f7b49b5519458ddd295ce73156759c7c977b40650d57b09ed90f38b785c38b9",
+        "modules/titlebar-dark.css": "e44ba0a00736a27ec948d1f241f06668a126324f7966199d7fd3038062b8a221",
+        "modules/statusbar.css": "1e94747d40ada1b8a25ccb566afae11ed117a6bc5ba62b84c087e6dcb2bb1867",
+        "modules/statusbar-dark.css": "85e23cd95b2b8261a5bec3d69299cdf9db02a69e6c5f2c1a765687d9ea8bb8c2"
+      },
+      "stars": 1,
+      "pushedAt": "2026-12-27T14:55:24Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "manifest.json 正确声明了 theme 类型、文件路径及 slots，未申请任何 L1/L2 敏感权限，权限与行为一致。",
+          "code 字段包含大量 CSS 代码（拼接在 theme.css/theme-dark.css 中），仅包含样式声明、CSS 变量、动画关键帧及数据 URI（SVG 波浪），无外部网络请求。",
+          "CSS 中使用了 data URI 加载 SVG 蒙版（mask-image），该数据完全内嵌，不存在数据外传或远程代码加载风险。",
+          "无 JS 逻辑（纯 CSS 主题），无法执行动态代码、修改 DOM 结构或访问敏感数据。"
+        ],
+        "summary": "该插件为纯 CSS 主题，manifest 权限声明准确，代码中无网络外传、动态执行或破坏性操作，安全。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-27T14:58:48.995Z",
+        "inputHash": "12703fb5050de8dc0d10a33c87061cda5ff04fc3c9bc7415f7913cca265ae1cb"
+      },
+      "preview": "preview.jpg",
+      "tag": "v1.1.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Blue Topaz",
+      "slots": [
+        "colors",
+        "typography",
+        "headings",
+        "code",
+        "lists",
+        "quote",
+        "tables",
+        "misc",
+        "sidebar",
+        "titlebar",
+        "statusbar"
+      ],
+      "changelog": "1.1.0：按 11 个槽位模块拆分，支持主题混搭；可按槽位借用或被其它底主题混入，主题设置按槽位分组。"
+    },
+    {
       "id": "cai-hong-biao-ti",
       "name": "彩虹标题",
       "description": "彩虹标题：H1–H6 低饱和六色阶，两档可选——彩字或正文色加彩色下划线，设置页带色卡预览。",
@@ -1889,42 +1962,6 @@
         "dark"
       ],
       "nameEn": "Catppuccin"
-    },
-    {
-      "id": "blue-topaz",
-      "name": "蓝托帕石",
-      "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
-      "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
-      "repo": "cumany/morz-bluetopaz",
-      "version": "1.0.2",
-      "permissions": [],
-      "sha256": {
-        "theme.css": "52b795c9ff8180bc853635107b26d949ca3d0a4ee9e9984d20a8442d7ab49889"
-      },
-      "stars": 1,
-      "downloads": 3,
-      "pushedAt": "2026-11-29T04:50:59Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "纯 CSS 主题代码，无 JavaScript 逻辑",
-          "未包含外链、@import 或 url() 指向外部资源",
-          "使用 data URI SVG 作为 mask-image，内容为本地波形，无风险"
-        ],
-        "summary": "这是一个安全的纯 CSS 主题插件，仅通过样式变量和类选择器改变界面外观，无网络请求、动态代码执行或数据窃取行为。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:31:33.208Z",
-        "inputHash": "7cab9853d5aaef0c5e20d01c15d79c3280c2ee6c1c1f8dc7f566b3a78a1ee3a0"
-      },
-      "preview": "preview.jpg",
-      "tag": "v1.0.2",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "nameEn": "Blue Topaz"
     }
   ]
 }
