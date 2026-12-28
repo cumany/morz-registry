@@ -1,8 +1,95 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798383537001,
+  "updatedAt": 1798454998881,
   "plugins": [
+    {
+      "id": "morz-calendar-tasks",
+      "name": "日历与任务 Calendar & Tasks",
+      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；全库任务看板（多视图独立筛选、规则列自动归类、状态列拖卡切换、右键改状态与优先级并直达来源、列内排序、卡片与列配色、WIP 上限）；统一工具行（结果数/Sort/Filter/Properties/Search/New）、可命名视图预设、紧凑属性行与周历条密度点、任务级快捷键；单一工具行合并看板视图标签（结果数只显示一处）、浮层锚定、工作台行排版、属性列九列对齐、周历条翻",
+      "author": "PKMer",
+      "repo": "juestchaos/morz-calendar-task",
+      "version": "5.12.0",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "views",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "1a24901bc9131e7f9432ed70e7a94df5eb29cc763c80aa907b9ed7ba46135126"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-28T09:04:00Z",
+      "trust": "community",
+      "review": {
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "声明了 vault:write 权限并执行文件写入/修改（如任务状态切换、删除），属于破坏性写操作，需用户明确授权。",
+          "使用 document.body.appendChild 创建菜单/浮层并监听 document mousedown/keydown，可能干扰宿主 UI 焦点或事件传播。",
+          "访问 window.localStorage 获取语言设置及采样宿主 DOM 属性（document.querySelectorAll），超出典型插件数据访问范围。",
+          "代码中间省略了约 660KB 字节，无法完整审查被省略部分的网络请求或动态执行逻辑，存在盲区。",
+          "使用 ctx.vault.read/attachments 读取文件列表及内容，虽然限于本地，但结合写权限构成完整的数据读写能力。"
+        ],
+        "summary": "功能完整且主要逻辑本地化，但权限较宽（读写库）、DOM 操作侵入性较强且代码存在大量省略无法全量审计。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-28T10:48:50.413Z",
+        "inputHash": "b42dbc03d9874827163858124a04dae109baaaf7b9112796ca71e5915a27862d"
+      },
+      "icon": "icon.svg",
+      "tag": "v5.12.0",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.ribbon-toolbar",
+      "name": "Ribbon Toolbar",
+      "description": "Turns the single-row formatting bar into a two-row grouped Ribbon; hides the native format bar when enabled and folds groups automatically on narrow screens.",
+      "nameI18n": {
+        "zh": "Ribbon 工具栏"
+      },
+      "descriptionI18n": {
+        "zh": "把单行格式栏重排为两行分组 Ribbon，启用即隐藏原生格式栏，窄屏自动折叠"
+      },
+      "author": "PKMer",
+      "repo": "juestchaos/morz-ribbon-style-toolbar",
+      "version": "0.2.0",
+      "minAppVersion": "0.1.0",
+      "permissions": [
+        "workspace",
+        "views",
+        "editor:insert",
+        "editor:direct",
+        "settings",
+        "vault:write"
+      ],
+      "sha256": {
+        "main.js": "0069e32bbf93b520b56971a2ace210c67ff8326c1c1f1498b833f9a1735956ff"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-28T05:50:34Z",
+      "trust": "community",
+      "review": {
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "权限声明包含 'vault:write' 和 'workspace'，范围偏大。代码中仅使用 'vault:writeBlob' 用于插入本地图片到 'assets/' 目录，未执行其他破坏性写入操作，但权限与最小化原则不符。",
+          "使用 document.querySelector('.editor-pane') 直接操作宿主 DOM 结构。虽然是为了挂载 Ribbon，但这种行为依赖于宿主内部实现细节，若宿主结构变更可能导致插件失效或产生不可预期的视觉覆盖。",
+          "代码中多处使用 innerHTML 构建 DOM 节点（如 buildHTML, openMenu, openEmoji）。虽然当前数据来源为内部硬编码常量（GROUPS, MENUS, EMOJIS），风险较低，但使用 innerHTML 属于不安全的 DOM 操作实践，在复杂场景下可能引入 XSS 风险。",
+          "使用了 ResizeObserver 和 setInterval (400ms 心跳) 来监控视图状态。虽然代码做了去重优化，但在低端设备上持续轮询和观察可能带来轻微的 CPU/内存开销。",
+          "存在针对宿主特定 DOM 类名 (如 .toolbar-top, .cm-editor, .editor-pane) 的依赖。若 Morz 宿主升级更改了这些类名或结构，插件的隐藏原生工具栏和挂载逻辑将会失效。"
+        ],
+        "summary": "代码逻辑清晰且无恶意行为，但权限声明偏大，且深度依赖宿主内部 DOM 结构，属于需关注的兼容性/安全规范问题。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-28T10:49:11.249Z",
+        "inputHash": "b9d7ebf86528b827727250fde3fb3228bbbb986ef9d62edc29333b873f0c91e4"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.2.0",
+      "main": "main.js"
+    },
     {
       "id": "morz-translate",
       "name": "墨译 InkTrans",
@@ -185,45 +272,6 @@
       },
       "icon": "icon.svg",
       "tag": "1.0.8"
-    },
-    {
-      "id": "morz-calendar-tasks",
-      "name": "日历与任务 Calendar & Tasks",
-      "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；右栏今日工作台（快捷输入、今天/逾期/未排期分组、就地完成与改期）；界面跟随 Morz 中英文自动切换。",
-      "author": "PKMer",
-      "repo": "juestchaos/morz-calendar-task",
-      "version": "0.4.0",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "views",
-        "settings",
-        "editor:insert"
-      ],
-      "sha256": {
-        "main.js": "31b2a8820040cc0a96315eee87ae9e9d58f9113bf31a7f0f27e9b40ce758558b"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-25T05:21:31Z",
-      "trust": "community",
-      "review": {
-        "status": "warn",
-        "risk": "medium",
-        "reasons": [
-          "代码量巨大且被截断（省略 165KB），无法完整审计所有逻辑，存在潜在未审查区域。",
-          "使用 `ctx.vault.read` 读取本地 ICS 文件，虽然限制在本地库内，但 `icsAutoScan` 开启时会扫描全库，增加了读取范围的不确定性。",
-          "依赖 `localStorage` (`morz.language`) 和宿主全局变量 (`window.morzApp`) 进行语言检测，存在与宿主版本兼容性风险。",
-          "动态生成 SVG 路径和 DOM 元素，虽未见明显注入，但复杂 UI 逻辑可能带来维护性风险。"
-        ],
-        "summary": "功能完善的本地日历插件，无恶意外传行为，但代码过长且包含大量 DOM 操作，无法完全排除未审计区域的风险，建议作为 warn 通过并关注版本更新。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:23:12.345Z",
-        "inputHash": "61b1848f70058da8f833d62791e35811f682e3489d45830b1a09b9101788f793"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.4.0",
-      "main": "main.js"
     },
     {
       "id": "morz-banners",
@@ -775,7 +823,7 @@
         "main.js": "c1869c025fe1e55d46ded54d5877b53dd5813a036d89b3581afe5669e211477f"
       },
       "stars": 2,
-      "pushedAt": "2026-12-13T09:17:54Z",
+      "pushedAt": "2026-12-28T08:52:53Z",
       "trust": "community",
       "review": {
         "status": "warn",
@@ -922,47 +970,6 @@
       "tag": "v1.0.1"
     },
     {
-      "id": "morz-ribbon",
-      "name": "Ribbon 工具栏",
-      "description": "把单行格式栏重排为两行分组 Ribbon，启用即隐藏原生格式栏，窄屏自动折叠",
-      "author": "PKMer",
-      "repo": "juestchaos/morz-ribbon-style-toolbar",
-      "version": "0.1.5",
-      "minAppVersion": "0.3.0",
-      "permissions": [
-        "workspace",
-        "views",
-        "editor:insert",
-        "editor:direct",
-        "settings",
-        "vault:write"
-      ],
-      "sha256": {
-        "main.js": "39b626e0a0b178791c4c4c159bf0424f6c70cbcf53a5b83f0d6e6c4baf08c50f"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-09T07:18:12Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "manifest 声明的 permissions（workspace, views, editor:insert, editor:direct, settings, vault:write）与代码行为一致，vault:write 用于图片插入功能",
-          "代码结构清晰可读，无混淆、无动态 eval/Function、无远程代码加载",
-          "无网络外传行为：insertImage 仅使用本地文件选择器和 ctx.vault.writeBlob 写入本地 vault",
-          "DOM 操作限于注入 Ribbon 工具栏 UI，通过 CSS 隐藏原生格式栏，未破坏文档内容或文件系统",
-          "使用 innerHTML 仅用于构建静态 SVG 图标和 UI 结构，数据来源为硬编码常量，无 XSS 风险"
-        ],
-        "summary": "纯 UI 重构插件，将单行工具栏重排为 Ribbon 布局，权限匹配、代码可读、无恶意行为",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:28:23.254Z",
-        "inputHash": "8da0d1d1dc11aecbf12a64add6440016269b7c5cce9a93b19adf2b6bf834c9fa"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.1.5",
-      "main": "main.js"
-    },
-    {
       "id": "morz.side-by-side-diff",
       "name": "Side-by-side diff",
       "description": "Compare two notes or a local text file side by side, line by line, with optional weak-difference filtering.",
@@ -1010,6 +1017,72 @@
   ],
   "themes": [
     {
+      "id": "wallpaper-engine",
+      "name": "壁纸引擎",
+      "description": "多款壁纸，随心切换",
+      "author": "Kevin",
+      "repo": "TracingOrigins/morz-wallpaper-engine-theme",
+      "version": "1.1.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "c4b07b6fd886cda0a09018168a94af04413799d4329ae30a6248fd3484cee9ad",
+        "theme.css": "fbfddd5e99cb27f53e758843ce1ba992a5168aa8fd215eeda19b451e1fee105e",
+        "modules/colors.css": "3b984a8a38b635d2ace72a82d15d8c0dab5778079984c02bec3bb3e726d5c638",
+        "modules/colors-dark.css": "bf47046d34e9c3fdaa65cb6b59983d52761760f7d1274ff1cd77486aa4d197de",
+        "modules/typography.css": "4e65ef7f7b1183b25da31452256348cf96ef1e1d19c95ab9fc0afa254bbae775",
+        "modules/headings.css": "8fe6f326821d8cd5ad27a5a3aab437de0ef8b6062b5ad91a77743cf208915067",
+        "modules/headings-dark.css": "342f26392e0da2aa842e48c838b4fa8dad0959ed0035ddddd20988693fa43614",
+        "modules/code.css": "a96f1753d4b4cb60ad65a368f0ed60376c458901b8ff46b4b62a200e9c59815d",
+        "modules/lists.css": "1f1f66323fbe5bedd9efe5f8dd5373c439ad128235c8a19558936fe50576f7c0",
+        "modules/quote.css": "29d0378295673787c953405cb03c0fc6de7aabdbdf6b7b93b13c64b28f24f6a2",
+        "modules/tables.css": "2b5b17f9498cf9720ef6859cbfd1627b647b393d2e9f34eda112959e3d36cefc",
+        "modules/misc.css": "9a26183407708c2936e34ff6261f20755a53d2ea0045fc892f2a8bdc60364a4a",
+        "modules/sidebar.css": "0c2459e875edb49a04199575c8470613992d56574b5b06e01302925584d5e5e9",
+        "modules/titlebar.css": "549aa8e963e6fa68f9b5ad86ec155974115d3955bae1295349995a3c61b7c66d",
+        "modules/statusbar.css": "2cbc2968f5b6230041867a4627ea853900f68a379cb782078997c531d6910b24"
+      },
+      "stars": 2,
+      "downloads": 1,
+      "pushedAt": "2026-12-27T16:13:35Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯CSS主题，无JavaScript执行风险",
+          "所有图片资源引用本地assets/目录，无外链或网络请求",
+          "仅使用CSS变量和标准样式属性，无破坏性操作",
+          "manifest结构规范，无异常权限声明",
+          "代码清晰可读，无混淆或隐藏逻辑"
+        ],
+        "summary": "纯CSS壁纸主题，无安全风险，建议通过",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-28T10:49:42.370Z",
+        "inputHash": "f5a46a3df5855252b4f8c5157d05112f83c37785ceef1eb49a95b4b0e14ed63c"
+      },
+      "preview": "preview.png",
+      "tag": "1.1.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Wallpaper Engine",
+      "slots": [
+        "colors",
+        "typography",
+        "headings",
+        "code",
+        "lists",
+        "quote",
+        "tables",
+        "misc",
+        "sidebar",
+        "titlebar",
+        "statusbar"
+      ]
+    },
+    {
       "id": "blue-topaz",
       "name": "蓝托帕石",
       "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
@@ -1044,6 +1117,7 @@
         "modules/statusbar-dark.css": "85e23cd95b2b8261a5bec3d69299cdf9db02a69e6c5f2c1a765687d9ea8bb8c2"
       },
       "stars": 1,
+      "downloads": 6,
       "pushedAt": "2026-12-27T14:55:24Z",
       "trust": "community",
       "review": {
@@ -1853,42 +1927,6 @@
         "typography"
       ],
       "manifest": "zhong-wen-lun-wen-pai-ban/manifest.json"
-    },
-    {
-      "id": "wallpaper-engine",
-      "name": "壁纸引擎",
-      "description": "多款壁纸，随心切换",
-      "author": "Kevin",
-      "repo": "TracingOrigins/morz-wallpaper-engine-theme",
-      "version": "1.0.9",
-      "permissions": [],
-      "sha256": {
-        "theme.css": "fab7a8338678ee86e9cb07c024f01be0df209bb1405a105cc812531c2c282738"
-      },
-      "stars": 1,
-      "downloads": 1,
-      "pushedAt": "2026-12-25T08:20:05Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "纯 CSS 主题文件，无 JavaScript 执行逻辑",
-          "资源引用均为相对路径（assets/...），未检测到外部 URL 或数据外传",
-          "使用了 !important 强制覆盖界面背景及透明化组件（.app, .titlebar 等），属于视觉强干预但非恶意破坏"
-        ],
-        "summary": "该文件为纯样式主题，无网络请求、动态代码执行或数据窃取行为，风险极低。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:30:30.084Z",
-        "inputHash": "d244365f02267a9ff7adfa02a705220cdb393d1e0458ca7bddf3235392242818"
-      },
-      "preview": "preview.png",
-      "tag": "1.0.9",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "nameEn": "Wallpaper Engine"
     },
     {
       "id": "morz-gray-paper",
