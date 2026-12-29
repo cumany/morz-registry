@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798454998881,
+  "updatedAt": 1798539953361,
   "plugins": [
     {
       "id": "morz-calendar-tasks",
@@ -9,7 +9,7 @@
       "description": "Morz 原生日历与任务插件：放大日历、农历与节日、彩色任务块与重叠分栏、Day Planner 日视图、多语法任务兼容与写回；本地 ICS 订阅（文件清单可配）；周/月/季/年周期笔记（路径与模板可配、未排期任务自动落位）；全库任务看板（多视图独立筛选、规则列自动归类、状态列拖卡切换、右键改状态与优先级并直达来源、列内排序、卡片与列配色、WIP 上限）；统一工具行（结果数/Sort/Filter/Properties/Search/New）、可命名视图预设、紧凑属性行与周历条密度点、任务级快捷键；单一工具行合并看板视图标签（结果数只显示一处）、浮层锚定、工作台行排版、属性列九列对齐、周历条翻",
       "author": "PKMer",
       "repo": "juestchaos/morz-calendar-task",
-      "version": "5.12.0",
+      "version": "5.13.5",
       "permissions": [
         "vault:read",
         "vault:write",
@@ -19,28 +19,74 @@
         "editor:insert"
       ],
       "sha256": {
-        "main.js": "1a24901bc9131e7f9432ed70e7a94df5eb29cc763c80aa907b9ed7ba46135126"
+        "main.js": "eb741edcf56d729c064de1f7d7bd2191d38ea47a323c4b36f285e5cbb26cf990"
       },
       "stars": 0,
-      "pushedAt": "2026-12-28T09:04:00Z",
+      "pushedAt": "2026-12-29T07:01:32Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明包含 vault:write 和 editor:insert，与代码中任务写回、删除及创建功能相符，未发现越权外传行为",
+          "代码中仅使用本地 ICS 解析与 vault 本地读取，未发现网络请求、远程代码加载或混淆逻辑",
+          "DOM 操作主要使用 document.createElement 和 textContent，未检测到 innerHTML 注入风险",
+          "破坏性操作（如删除任务）实现了本地二次确认机制，未涉及文件系统破坏或数据外泄"
+        ],
+        "summary": "代码为本地优先的日历与任务插件，权限与行为一致，无恶意或严重越权风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-29T10:24:04.840Z",
+        "inputHash": "0a81bc2de9da0591f6217668f67f6968b7013c5af8bc72ddf6de24e8694ab81b"
+      },
+      "icon": "icon.svg",
+      "tag": "v5.13.5",
+      "main": "main.js"
+    },
+    {
+      "id": "morz.neovim",
+      "name": "Morz Neovim",
+      "description": "Use a real Neovim for source-mode editing in Morz",
+      "nameI18n": {
+        "zh": "Morz Neovim"
+      },
+      "descriptionI18n": {
+        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
+      },
+      "author": "morz.neovim contributors",
+      "repo": "Immortal-Sty/morz.neovim",
+      "version": "0.4.0",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "tools",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "f6cfc08474949ca029a276023bc855807007e8c2fc2f206f14bf63f86a45a259"
+      },
+      "stars": 2,
+      "pushedAt": "2026-12-29T00:48:18Z",
       "trust": "community",
       "review": {
         "status": "warn",
         "risk": "medium",
         "reasons": [
-          "声明了 vault:write 权限并执行文件写入/修改（如任务状态切换、删除），属于破坏性写操作，需用户明确授权。",
-          "使用 document.body.appendChild 创建菜单/浮层并监听 document mousedown/keydown，可能干扰宿主 UI 焦点或事件传播。",
-          "访问 window.localStorage 获取语言设置及采样宿主 DOM 属性（document.querySelectorAll），超出典型插件数据访问范围。",
-          "代码中间省略了约 660KB 字节，无法完整审查被省略部分的网络请求或动态执行逻辑，存在盲区。",
-          "使用 ctx.vault.read/attachments 读取文件列表及内容，虽然限于本地，但结合写权限构成完整的数据读写能力。"
+          "代码量巨大（约 198KB 被省略），包含复杂的 Neovim 消息包编解码和 Lua 脚本注入逻辑，无法完整静态审查，存在潜在逻辑漏洞风险。",
+          "插件声明了 'tools' 权限用于驱动外部 Neovim 进程，虽然通过 Host 管理进程，但涉及进程启动和标准输入输出交互，属于高权限行为。",
+          "代码中通过 `ctx.editor.registerExtension` 注册了全局的 `keydown` 事件监听器（捕获阶段），并直接操作 DOM 元素（如 gutter 行号），虽然用于编辑器同步，但直接 DOM 操作可能在特定场景下引起兼容性问题或性能开销。",
+          "存在 `window.addEventListener` 等全局事件监听，且插件深度介入宿主编辑器的内部状态（CodeMirror API），耦合度极高，一旦宿主升级或 API 变更，插件极易失效或产生副作用。",
+          "插件功能涉及复杂的快捷键映射和模式同步，虽然未发现明确恶意意图，但其对键盘输入的全局拦截逻辑复杂，若处理不当可能导致宿主应用无法响应正常按键。"
         ],
-        "summary": "功能完整且主要逻辑本地化，但权限较宽（读写库）、DOM 操作侵入性较强且代码存在大量省略无法全量审计。",
+        "summary": "这是一个功能极其复杂且高耦合的 Neovim 集成插件，代码量大且涉及全局事件监听与 DOM 操作，因无法完整审查庞大代码及潜在的宿主兼容性问题，予以警告。",
         "model": "agnes-2.5-flash",
-        "at": "2026-12-28T10:48:50.413Z",
-        "inputHash": "b42dbc03d9874827163858124a04dae109baaaf7b9112796ca71e5915a27862d"
+        "at": "2026-12-29T10:24:27.173Z",
+        "inputHash": "723d2f8cf23c10e9bb69f5b2e5975676820f60a37c447284e9283416c4f4e929"
       },
       "icon": "icon.svg",
-      "tag": "v5.12.0",
+      "tag": "0.4.0",
       "main": "main.js"
     },
     {
@@ -798,52 +844,6 @@
       "tag": "v1.0.0"
     },
     {
-      "id": "morz-neovim",
-      "name": "Morz Neovim",
-      "description": "Use a real Neovim for source-mode editing in Morz",
-      "nameI18n": {
-        "zh": "Morz Neovim"
-      },
-      "descriptionI18n": {
-        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
-      },
-      "author": "morz-neovim contributors",
-      "repo": "Immortal-Sty/morz-neovim",
-      "version": "0.3.2",
-      "minAppVersion": "0.3.16",
-      "permissions": [
-        "tools",
-        "workspace",
-        "editor:insert",
-        "editor:direct",
-        "views",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "c1869c025fe1e55d46ded54d5877b53dd5813a036d89b3581afe5669e211477f"
-      },
-      "stars": 2,
-      "pushedAt": "2026-12-28T08:52:53Z",
-      "trust": "community",
-      "review": {
-        "status": "warn",
-        "risk": "medium",
-        "reasons": [
-          "插件申请了 'workspace' 权限，但代码中仅处理 Neovim 缓冲区同步和 UI 渲染，未发现实际的文件系统读写逻辑，权限使用边界不明确。",
-          "使用 ctx.tools 托管 Neovim 进程进行远程交互，涉及进程生命周期管理，依赖宿主 API 的稳定性与安全性。",
-          "通过 'editor:direct' 权限深度介入 CodeMirror 编辑器的 ViewPlugin 和底层 DOM 事件（keydown），直接修改编辑器状态，存在干扰宿主编辑器核心逻辑的风险。",
-          "代码量大且包含部分省略逻辑，部分深层交互逻辑无法完整人工审计，难以完全排除潜在的边界情况下的逻辑漏洞。"
-        ],
-        "summary": "逻辑严谨的 Neovim 插件，但 'workspace' 权限声明与实际功能表现不符，且深度操控编辑器 DOM 存在较高维护与安全风险。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:27:29.918Z",
-        "inputHash": "52a61b8ce30a7843316db00a1186001aa54010e345c0cc3a7624e39dacc46047"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.3.2",
-      "main": "main.js"
-    },
-    {
       "id": "morz.title-filename",
       "name": "Title and filename",
       "description": "One title per document: use the first H1 when it exists, otherwise the file name, and rename the file when the H1 changes",
@@ -1017,6 +1017,161 @@
   ],
   "themes": [
     {
+      "id": "sparkles",
+      "name": "星芒",
+      "description": "Obsidianite 的 Morz 适配版：深紫黑底上的青色与粉红霓虹、渐隐标题线、色带链接和居中 § 分隔线，并附同风格亮色。",
+      "nameI18n": {
+        "zh": "星芒",
+        "en": "Sparkles"
+      },
+      "descriptionI18n": {
+        "zh": "Obsidianite 的 Morz 适配版：深紫黑底上的青色与粉红霓虹、渐隐标题线、色带链接和居中 § 分隔线，并附同风格亮色。",
+        "en": "A Morz adaptation of Obsidianite: cyan and pink neon on a deep violet-black canvas, fading heading rules, banded links, and a matching light variant."
+      },
+      "author": "windily-cloud (Morz adaptation), Benny Guo (upstream Obsidianite)",
+      "repo": "windily-cloud/morz-theme-sparkles",
+      "version": "1.0.1",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "0c0e1916f881ccb8c7b98c3ddc94bb080009916cefdd9e7545be5f1e364d4854",
+        "theme.css": "d75def9539fd39a0c3112c4fc39176bc6bfa42bb6e9665d03bd96984d7410c60",
+        "modules/colors.css": "213ef621645b7642967f4ae25ffbf7bf9de94d132fa8ac249ee9c7551754cc92",
+        "modules/colors-light.css": "af694699b00b0f5081523abaa99a0eae1a58869d10807b372195076950b1e2af",
+        "modules/typography.css": "b82e9f43f8a3b0181849af19f22f7e9533a85782cc870e5be4aa97c8c941f12b",
+        "modules/headings.css": "2292c8f706485e5b5eb6d86ef0cdef4de21a2c070194b14523c3a5573d8572f6",
+        "modules/headings-light.css": "91ba0211464a492ae2a35111887cda67a8d7fbf58ea8c8063520e5837b3868a3",
+        "modules/code.css": "85ae66255541044236f7268cb7f267a514134ee39b94a9c4a2fe4227447843d7",
+        "modules/code-light.css": "05eb5d3ee57b24c4bd0e1e0a186daaf1023d8c470403c42faa0bfda3770da0b4",
+        "modules/lists.css": "24587b67b1596771d5125a39f2a127f4b13245b9dda7ff524ed8f3821fe94d21",
+        "modules/lists-light.css": "a15f91b9d269ccbf3b6efffced6992ab0c69eeb74c3e40de623121fdaf8b8bea",
+        "modules/quote.css": "8635f4927e836278f8f01066f9828721bbb031a728560cac556836e4beca8f9a",
+        "modules/quote-light.css": "9250158cde9b65a4ec55421aa4da3681acc5d0ab6dd1dee839c6c2f080255edd",
+        "modules/tables.css": "8ca37e5d0fdfdc9ff41584cbd03ad46ef877cb0214fd0990e32a157eecdb9cfa",
+        "modules/tables-light.css": "0a1ad491d68885afcbe0283a112f241020b5c04384a89d35c65cfc2331e389a0",
+        "modules/misc.css": "f704d8bcaa5614b3ebde170bdbf1c5d0fd4d08315e0d0985d69b2766140dfbe1",
+        "modules/misc-light.css": "8e5861f85b02a62c9e4bbd4c4a04816faec7824017aeebb1fdd5f1028f71a93c",
+        "modules/sidebar.css": "b6370e957227ffd2630ba54bed6705d97d0e6160a06059a9479f7278290f2493",
+        "modules/sidebar-light.css": "78711ef22a23438e6a8dca357d266d04a2d40f2bc836bd0dd7796a3c1cb7e596",
+        "modules/titlebar.css": "abd047e5a4243e0bbc8b656ae60ca2bd17f0712d45d1845c518d20c160813a32",
+        "modules/titlebar-light.css": "63bcf9809596a3d2be539d8bd22eacb3ce3d6c1abdbb8dde21ca48884e631227",
+        "modules/statusbar.css": "8520c5a000fc360c6eb4e3a602f18cbaf849b381932a0e487c6a49cbfbbdc892",
+        "modules/statusbar-light.css": "86d281a7758af972e83312c7e5666988546767a7fd7a80fbbb9e4f522870dc03"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-29T08:47:31Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "纯 CSS 主题文件，仅包含视觉样式和字体定义，无 JavaScript 逻辑。",
+          "字体引用使用相对路径 `../assets/...woff2`，指向本地文件，无外链或远程加载行为。",
+          "未使用 `innerHTML`、动态执行代码或任何网络请求接口。",
+          "manifest 声明 `kind: theme`，代码行为与主题身份一致，无越权操作。"
+        ],
+        "summary": "该主题为纯 CSS 视觉插件，代码安全可读，无恶意或越权行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-29T10:25:14.167Z",
+        "inputHash": "e26667f47cab366f9ce00ede26b1bd415be4031a365aea117c0cba5389d12f18"
+      },
+      "preview": "preview.png",
+      "tag": "v1.0.1",
+      "modes": [
+        "dark",
+        "light"
+      ],
+      "nameEn": "Sparkles",
+      "slots": [
+        "colors",
+        "typography",
+        "headings",
+        "code",
+        "lists",
+        "quote",
+        "tables",
+        "misc",
+        "sidebar",
+        "titlebar",
+        "statusbar"
+      ],
+      "changelog": "1.0.1：更新主题预览图，同时展示暗色与亮色效果。"
+    },
+    {
+      "id": "blue-topaz",
+      "name": "蓝托帕石",
+      "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
+      "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
+      "repo": "cumany/morz-bluetopaz",
+      "version": "1.1.1",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "57280471a3c956251740243cb0e7571456a18a47c00aa5cac3f1c4047656ae80",
+        "theme.css": "bc13e79def2755f7b22dc9fca772056debce89d15b68d7d13eac1180b2be07c4",
+        "modules/colors.css": "26be1a601114bb258d494ceda96de5bf2e5aab2e82155fd8a2c0dddaedcdf067",
+        "modules/colors-dark.css": "89ade9fd17a76068f4bdfc71e62eb910eefcf4b5c51f6799262332c7c58902f8",
+        "modules/typography.css": "369b25d89bdcddfb3aa44670c77b9bf3e346219abb64eb4639eb95615e31f09d",
+        "modules/headings.css": "195c6cd013475ef0bd39286f39b55cb593808d878cef5f496039a827c4c575e5",
+        "modules/headings-dark.css": "dddf33dcf6fc3aa891da6af1e1d3596382ffa42c820edd289909e66bee054002",
+        "modules/code.css": "b26d2cba0b3b1b50eadb1fef586a665ae4a120ff5982c1eb6d3de41bf26328c9",
+        "modules/code-dark.css": "86cb869002d25ec09f7f7b99043f35061788d9dfd256f086146809749be23542",
+        "modules/lists.css": "b0d305238fc53ffe0e9c0bf0c9158bfc037e1c4f5037997d2aaa98a58aa7a05b",
+        "modules/lists-dark.css": "29c236a14c6110525a311e6ed770c0e7a805a108e106d8b901f01afdd0f9f029",
+        "modules/quote.css": "500be3717c54df652f417db64c4cd4108b92b20bac834277815b1fe188a99b5c",
+        "modules/quote-dark.css": "bb2f41dc9f8f1258f3cba9c252718d6b93ee28ebfd9b86971f135ef72e6220db",
+        "modules/tables.css": "fc9792c237dfbb28aa1c4b3738bea389d38fcd4d4201a3604bdc33aa451222b7",
+        "modules/tables-dark.css": "d0483d10f96a462b4a3951a5230cd6ce5ca84f10d027c1bbf41908e915c7db42",
+        "modules/misc.css": "ffbcf385df05542f2142dfd993c1153f619fea0370970dae7fb6cea5b6a3623e",
+        "modules/misc-dark.css": "0aa33da065bc30069bed958b97df537a2f4f76e3f7c02e7206c3c68f8b9804e1",
+        "modules/sidebar.css": "e115eac89ef6012a0e2be5e723bbab2f3ad3ff85ea960c40f34c0bec6cd6ebca",
+        "modules/sidebar-dark.css": "67f5adfb27e9a60f036d1eef9fc55cdb44453c77f3012985c257fb762edbb5fc",
+        "modules/titlebar.css": "4f7b49b5519458ddd295ce73156759c7c977b40650d57b09ed90f38b785c38b9",
+        "modules/titlebar-dark.css": "e44ba0a00736a27ec948d1f241f06668a126324f7966199d7fd3038062b8a221",
+        "modules/statusbar.css": "1e94747d40ada1b8a25ccb566afae11ed117a6bc5ba62b84c087e6dcb2bb1867",
+        "modules/statusbar-dark.css": "85e23cd95b2b8261a5bec3d69299cdf9db02a69e6c5f2c1a765687d9ea8bb8c2"
+      },
+      "stars": 1,
+      "downloads": 3,
+      "pushedAt": "2026-12-28T11:41:52Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "Manifest declares theme type with no permissions, consistent with pure CSS styling behavior.",
+          "Code contains only CSS rules, variable definitions, and @supports blocks; no JavaScript or dynamic execution.",
+          "No network requests, external resource loading (except inline SVG data URIs for masks), or file access.",
+          "Styles target specific UI components (.editor-pane, .titlebar, .sidebar, etc.) without modifying content data or using innerHTML."
+        ],
+        "summary": "Safe CSS-only theme with no malicious behavior or permission misuse.",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-29T10:25:38.928Z",
+        "inputHash": "207ce652d88792712f1841e21477316a607d7b0e607e968a6f1972816fe0cee4"
+      },
+      "preview": "preview.jpg",
+      "tag": "v1.1.1",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Blue Topaz",
+      "slots": [
+        "colors",
+        "typography",
+        "headings",
+        "code",
+        "lists",
+        "quote",
+        "tables",
+        "misc",
+        "sidebar",
+        "titlebar",
+        "statusbar"
+      ],
+      "changelog": "1.1.1：修复「文件树文件 · 行圆角 / 胶囊」样式影响独立窗口列表页卡片的问题，文件树行本身的圆角与选中底色保持不变。"
+    },
+    {
       "id": "wallpaper-engine",
       "name": "壁纸引擎",
       "description": "多款壁纸，随心切换",
@@ -1081,80 +1236,6 @@
         "titlebar",
         "statusbar"
       ]
-    },
-    {
-      "id": "blue-topaz",
-      "name": "蓝托帕石",
-      "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
-      "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
-      "repo": "cumany/morz-bluetopaz",
-      "version": "1.1.0",
-      "minAppVersion": "0.4.0",
-      "permissions": [],
-      "sha256": {
-        "manifest": "a366f91c863be7dce3f013616e1f275dad6f8a244dde4f7f2b6b80676d91d622",
-        "theme.css": "bc13e79def2755f7b22dc9fca772056debce89d15b68d7d13eac1180b2be07c4",
-        "modules/colors.css": "26be1a601114bb258d494ceda96de5bf2e5aab2e82155fd8a2c0dddaedcdf067",
-        "modules/colors-dark.css": "89ade9fd17a76068f4bdfc71e62eb910eefcf4b5c51f6799262332c7c58902f8",
-        "modules/typography.css": "369b25d89bdcddfb3aa44670c77b9bf3e346219abb64eb4639eb95615e31f09d",
-        "modules/headings.css": "195c6cd013475ef0bd39286f39b55cb593808d878cef5f496039a827c4c575e5",
-        "modules/headings-dark.css": "dddf33dcf6fc3aa891da6af1e1d3596382ffa42c820edd289909e66bee054002",
-        "modules/code.css": "b26d2cba0b3b1b50eadb1fef586a665ae4a120ff5982c1eb6d3de41bf26328c9",
-        "modules/code-dark.css": "86cb869002d25ec09f7f7b99043f35061788d9dfd256f086146809749be23542",
-        "modules/lists.css": "b0d305238fc53ffe0e9c0bf0c9158bfc037e1c4f5037997d2aaa98a58aa7a05b",
-        "modules/lists-dark.css": "29c236a14c6110525a311e6ed770c0e7a805a108e106d8b901f01afdd0f9f029",
-        "modules/quote.css": "500be3717c54df652f417db64c4cd4108b92b20bac834277815b1fe188a99b5c",
-        "modules/quote-dark.css": "bb2f41dc9f8f1258f3cba9c252718d6b93ee28ebfd9b86971f135ef72e6220db",
-        "modules/tables.css": "fc9792c237dfbb28aa1c4b3738bea389d38fcd4d4201a3604bdc33aa451222b7",
-        "modules/tables-dark.css": "d0483d10f96a462b4a3951a5230cd6ce5ca84f10d027c1bbf41908e915c7db42",
-        "modules/misc.css": "ffbcf385df05542f2142dfd993c1153f619fea0370970dae7fb6cea5b6a3623e",
-        "modules/misc-dark.css": "0aa33da065bc30069bed958b97df537a2f4f76e3f7c02e7206c3c68f8b9804e1",
-        "modules/sidebar.css": "a24660d2357fe96bccc2b4213bbe5ffa9ebaf58a17f53243456e1b226f964ccc",
-        "modules/sidebar-dark.css": "67f5adfb27e9a60f036d1eef9fc55cdb44453c77f3012985c257fb762edbb5fc",
-        "modules/titlebar.css": "4f7b49b5519458ddd295ce73156759c7c977b40650d57b09ed90f38b785c38b9",
-        "modules/titlebar-dark.css": "e44ba0a00736a27ec948d1f241f06668a126324f7966199d7fd3038062b8a221",
-        "modules/statusbar.css": "1e94747d40ada1b8a25ccb566afae11ed117a6bc5ba62b84c087e6dcb2bb1867",
-        "modules/statusbar-dark.css": "85e23cd95b2b8261a5bec3d69299cdf9db02a69e6c5f2c1a765687d9ea8bb8c2"
-      },
-      "stars": 1,
-      "downloads": 6,
-      "pushedAt": "2026-12-27T14:55:24Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "manifest.json 正确声明了 theme 类型、文件路径及 slots，未申请任何 L1/L2 敏感权限，权限与行为一致。",
-          "code 字段包含大量 CSS 代码（拼接在 theme.css/theme-dark.css 中），仅包含样式声明、CSS 变量、动画关键帧及数据 URI（SVG 波浪），无外部网络请求。",
-          "CSS 中使用了 data URI 加载 SVG 蒙版（mask-image），该数据完全内嵌，不存在数据外传或远程代码加载风险。",
-          "无 JS 逻辑（纯 CSS 主题），无法执行动态代码、修改 DOM 结构或访问敏感数据。"
-        ],
-        "summary": "该插件为纯 CSS 主题，manifest 权限声明准确，代码中无网络外传、动态执行或破坏性操作，安全。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-27T14:58:48.995Z",
-        "inputHash": "12703fb5050de8dc0d10a33c87061cda5ff04fc3c9bc7415f7913cca265ae1cb"
-      },
-      "preview": "preview.jpg",
-      "tag": "v1.1.0",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "nameEn": "Blue Topaz",
-      "slots": [
-        "colors",
-        "typography",
-        "headings",
-        "code",
-        "lists",
-        "quote",
-        "tables",
-        "misc",
-        "sidebar",
-        "titlebar",
-        "statusbar"
-      ],
-      "changelog": "1.1.0：按 11 个槽位模块拆分，支持主题混搭；可按槽位借用或被其它底主题混入，主题设置按槽位分组。"
     },
     {
       "id": "cai-hong-biao-ti",
