@@ -1,8 +1,99 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798539953361,
+  "updatedAt": 1798625830509,
   "plugins": [
+    {
+      "id": "morz-banners",
+      "name": "Banners",
+      "description": "Add customizable image/video banners, page icons and effects to your notes.",
+      "nameI18n": {
+        "zh": "Banners 横幅"
+      },
+      "descriptionI18n": {
+        "zh": "为笔记添加可自定义的图片/视频横幅、页面图标与特效"
+      },
+      "author": "morz",
+      "repo": "juestchaos/morz-banners",
+      "version": "0.6.10",
+      "minAppVersion": "0.3.23",
+      "permissions": [
+        "vault:read",
+        "vault:write",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "editor:highlight",
+        "views",
+        "settings",
+        "http"
+      ],
+      "sha256": {
+        "main.js": "6ebf306bba2c5b2247d96196a2478b921bd88b54b966e70d5222857fdb78d475"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-30T02:33:12Z",
+      "trust": "community",
+      "review": {
+        "status": "warn",
+        "risk": "medium",
+        "reasons": [
+          "代码量过大（包含126KB省略），无法完整审查所有逻辑",
+          "权限偏大：同时声明了 vault:write, workspace, http 等，且网络请求包含多张图床源（Pexels/Unsplash/Pixabay/Flickr），超出单纯显示图片的范围",
+          "涉及大量 DOM 操作与 CSS 注入（injectStyle），存在潜在的 UI 干扰或样式污染风险",
+          "未声明明确的 Node/Electron 越权，但使用了 window.addEventListener 和复杂的 CM6 扩展逻辑，维护复杂度高"
+        ],
+        "summary": "功能丰富但代码庞大且权限较宽，建议关注网络请求安全与 DOM 修改的副作用。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-26T17:23:32.508Z",
+        "inputHash": "b4c038bbc2e4da9eaea90692e066109e2944a58690e472d5fc9936a5a70da66f"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.6.10"
+    },
+    {
+      "id": "morz.tabbed-blocks",
+      "name": "Tabbed Blocks",
+      "description": "Switchable content tabs written as @tab declarations inside a ````tab ```` (4-backtick) code block; add, rename, delete and drag-reorder tabs from the tab bar",
+      "nameI18n": {
+        "zh": "标签代码块"
+      },
+      "descriptionI18n": {
+        "zh": "在 ````tab ````（4 反引号）代码块内用 @tab 声明创建可切换的内容标签页；支持从标签栏新增、改名、删除和拖动排序"
+      },
+      "author": "lazyloong (Morz native port)",
+      "repo": "asbg-bxzz/morz-tabbed-blocks",
+      "version": "0.1.0",
+      "minAppVersion": "0.4.0",
+      "permissions": [
+        "workspace",
+        "editor:insert",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "a5cf056365c3573b60e953582c934e3b34d4b7e9de54b2c74c123893abf9b521"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-29T14:41:04Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅使用 document.createElement 构建 DOM，未使用 innerHTML 渲染用户输入，存在轻微 XSS 风险但已处理",
+          "网络行为：无网络请求，无数据外传",
+          "权限使用：使用了 manifest 中声明的 workspace, editor:insert, settings 权限，未越权",
+          "动态代码：无 eval, new Function 等动态执行代码",
+          "破坏性写入：通过 ctx.active.replaceRange 修改文档，有只读检查和错误处理，非恶意破坏"
+        ],
+        "summary": "功能实现规范，无恶意行为，权限使用合理",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-30T10:15:34.031Z",
+        "inputHash": "57792a7279cc14b869d210a6304b19a7e5d59ed8cd09d4befcfc5f0fdcd0c7f9"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.0"
+    },
     {
       "id": "morz-calendar-tasks",
       "name": "日历与任务 Calendar & Tasks",
@@ -318,54 +409,6 @@
       },
       "icon": "icon.svg",
       "tag": "1.0.8"
-    },
-    {
-      "id": "morz-banners",
-      "name": "Banners",
-      "description": "Add customizable image/video banners, page icons and effects to your notes.",
-      "nameI18n": {
-        "zh": "Banners 横幅"
-      },
-      "descriptionI18n": {
-        "zh": "为笔记添加可自定义的图片/视频横幅、页面图标与特效"
-      },
-      "author": "morz",
-      "repo": "juestchaos/morz-banners",
-      "version": "0.6.10",
-      "minAppVersion": "0.3.23",
-      "permissions": [
-        "vault:read",
-        "vault:write",
-        "workspace",
-        "editor:insert",
-        "editor:direct",
-        "editor:highlight",
-        "views",
-        "settings",
-        "http"
-      ],
-      "sha256": {
-        "main.js": "6ebf306bba2c5b2247d96196a2478b921bd88b54b966e70d5222857fdb78d475"
-      },
-      "stars": 0,
-      "pushedAt": "2026-12-25T01:06:56Z",
-      "trust": "community",
-      "review": {
-        "status": "warn",
-        "risk": "medium",
-        "reasons": [
-          "代码量过大（包含126KB省略），无法完整审查所有逻辑",
-          "权限偏大：同时声明了 vault:write, workspace, http 等，且网络请求包含多张图床源（Pexels/Unsplash/Pixabay/Flickr），超出单纯显示图片的范围",
-          "涉及大量 DOM 操作与 CSS 注入（injectStyle），存在潜在的 UI 干扰或样式污染风险",
-          "未声明明确的 Node/Electron 越权，但使用了 window.addEventListener 和复杂的 CM6 扩展逻辑，维护复杂度高"
-        ],
-        "summary": "功能丰富但代码庞大且权限较宽，建议关注网络请求安全与 DOM 修改的副作用。",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:23:32.508Z",
-        "inputHash": "b4c038bbc2e4da9eaea90692e066109e2944a58690e472d5fc9936a5a70da66f"
-      },
-      "icon": "icon.svg",
-      "tag": "v0.6.10"
     },
     {
       "id": "morz.buttons-panel",
@@ -1016,6 +1059,119 @@
     }
   ],
   "themes": [
+    {
+      "id": "morz-molan",
+      "name": "墨栏",
+      "description": "明暗双版：微颗粒墨底外框、标题栏与左右侧栏（墨底色墨炭/玄青/松烟/紫檀、强调色朱红/松绿/墨蓝均可切换），亮色暖白浮动主面板，暗色笔记区从墨底派生同系深色、侧栏不变。",
+      "author": "Morz",
+      "repo": "cumany/morz-molan",
+      "version": "1.4.4",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "theme.css": "5ff717f8fc0817e0871e25de20f5585bbd66cde66044f473006e7d422ee3268a"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-29T16:24:27Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码为纯 CSS 主题文件，仅包含样式规则，无 JavaScript 执行逻辑",
+          "使用了 Base64 内嵌 WebP 图片作为背景纹理（--ml-grain），数据简短且解码后为合法图像头，非混淆代码",
+          "通过 :root 变量覆写实现主题切换，未使用 innerHTML、动态导入或网络请求",
+          "manifest.json 符合主题规范，无异常权限声明",
+          "注释清晰说明了设计意图，无隐藏指令或恶意载荷"
+        ],
+        "summary": "这是一个安全的纯 CSS 主题插件，仅涉及样式定制，无网络通信或动态执行行为，不存在安全风险。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-30T10:16:15.115Z",
+        "inputHash": "3b2c4f7388599d9ee782ceb21b421f631af24278e18a8e8edb28de2960aa0f8d"
+      },
+      "preview": "preview.png",
+      "tag": "v1.4.4",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Molan",
+      "changelog": "1.4.4：补发布字段（repo/homepage/license/minAppVersion），样式无变化。\n1.4.3：封面右侧换真实界面截图局部（墨栏与暖白正文同框）；暗色代码块底色加固。\n1.4.2：封面图更新为局部效果设计图（墨栏夹纸面构图），不再使用界面截图。"
+    },
+    {
+      "id": "morz-qingyu",
+      "name": "清屿",
+      "description": "浅灰底上的白色浮动面板：大圆角、细描边、柔和阴影，蓝色胶囊主按钮与浅灰胶囊选中行，疏朗的现代客户端气质。明暗成对。",
+      "author": "Morz",
+      "repo": "cumany/morz-qingyu",
+      "version": "1.3.4",
+      "minAppVersion": "0.4.0",
+      "permissions": [],
+      "sha256": {
+        "manifest": "be099afd8cd4a1ec40026489cfb23678ea22c9e556f55d613f9b6a7366327b5d",
+        "theme.css": "6bcdc8ac13fc0ca0281b7340dd5f1b8be65171c9d065a884e50282a33f8f7c97",
+        "modules/colors.css": "43fa752cf69e302cc9d66e30f683a2fb8ab9c9b5fe44cb40cda099e8725a1830",
+        "modules/colors-dark.css": "c99e2b54179323a5befc13ac1a278a06d0cd02d371e8a1d20670874efa384a69",
+        "modules/typography.css": "2a6f78ffa0e5c47046fa333a17469b0663c033ede9b931912d5e85aaf9c888fc",
+        "modules/headings.css": "7de686c8faa92483b79db7e4fcf9cb9d8828e9cb2cda75051a4d45cd14c4ab3d",
+        "modules/headings-dark.css": "069afada365ba7e70b8101caa40ae2b0cc32b26ba586deaad2bfd252cc9983b5",
+        "modules/code.css": "3b4f9bf1f9d2fefcda4e1febdf1cbab21226d812b5e62cff3fffbc4f4b16f91f",
+        "modules/code-dark.css": "253ee42a783a607ea103b494442f52a55b9f138c5c2dd51f98b31f0fbe0a2c87",
+        "modules/lists.css": "e8e2a89fb3d49ecda214fb646e2f9e23268c2e3244fe46a164b42d2eeaa86f72",
+        "modules/lists-dark.css": "38ea7d908e5c7f23c5c4982beaf78729d9475c9c65215e397ef9563b13d750c8",
+        "modules/quote.css": "5e090b4f08cbba91430eab4b2ad3e76316e0223f28e787c4259c6e238587cba5",
+        "modules/quote-dark.css": "9c784e997d821ea50a4abdc84612b0725f5a21b54dfe1e4a9c98a625dbd74d91",
+        "modules/tables.css": "b5e163058a7039ba14f391e33b22ae93cb981fff90ee884b455935e99c386f0f",
+        "modules/tables-dark.css": "eb1bbf58bf3ca18941feebc8764bd094e2adb71f6a9bfb7e0682432a27000bdf",
+        "modules/misc.css": "f8a7d0ed6422c4b3c5dfa2594d8c7aa76511221fbb713240910f561dcef041fa",
+        "modules/misc-dark.css": "6e03317c270e2d556316c78502f59ef1e267e3df6b5828a56139bc3d6f4cd0e4",
+        "modules/sidebar.css": "c73fc843426cf7b61b064a5abc000f9397c880d5c0a4dd74e86ebecf73636cc3",
+        "modules/sidebar-dark.css": "8e1c4d298ad22abc3bb78b4caf2cc047747eb4e263902dd801c4075087adcd41",
+        "modules/titlebar.css": "2a3d4a917b5e1be1653f813ecc807b724ad0035947a5a9bde6de64554f7a5f12",
+        "modules/titlebar-dark.css": "d66cc72809bcbd2036f27cfe8ffc62b04f6089f129e79a802ce207d2275e4cfe",
+        "modules/statusbar.css": "41c7f0c08e94ce3d3df7b3336874886a345f27fd8db983f756547d0a3696f7a0",
+        "modules/statusbar-dark.css": "63017e002e5481750ae9d513d42ab979c84c9bc3a64e466e9e5a9af79455b582"
+      },
+      "stars": 0,
+      "downloads": 1,
+      "pushedAt": "2026-12-29T16:24:22Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码仅包含CSS样式定义，未包含任何JavaScript逻辑，无网络请求或数据外传风险",
+          "CSS中未发现外链、@import或可疑的url()资源引用",
+          "变量定义与类名覆盖均在正常样式范围内，未发现针对应用内部DOM结构的破坏性操作"
+        ],
+        "summary": "纯CSS主题插件，无脚本执行与网络行为，安全风险低",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-30T10:16:44.778Z",
+        "inputHash": "217626e7f36e28fa85fb149b7b4e26ffe9cd556f30e68e6638f7b72a71d025e8"
+      },
+      "preview": "preview.png",
+      "tag": "v1.3.4",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "nameEn": "Qingyu",
+      "slots": [
+        "colors",
+        "typography",
+        "headings",
+        "code",
+        "lists",
+        "quote",
+        "tables",
+        "misc",
+        "sidebar",
+        "titlebar",
+        "statusbar"
+      ],
+      "changelog": "1.3.4：修复槽位归属（右栏/菜单弹窗/工作区按钮/通用输入框归 colors 槽，侧栏搜索/筛选归 sidebar 槽），默认外观不变；补发布字段（repo/homepage/license/minAppVersion）。\n1.3.3：封面右侧换真实界面截图局部（侧栏与正文同框）；修复暗色表格斑马纹白底、代码块白底。\n1.3.2：封面图更新为局部效果设计图（浮动面板岛屿构图），不再使用界面截图。\n1.3.1：吸顶文件夹头背景与侧栏面板同色，消除展开文件夹行外的直角色带。\n1.3.0：按 11 个槽位模块拆分，支持主题混搭；可按槽位借用或被其它底主题混入。"
+    },
     {
       "id": "sparkles",
       "name": "星芒",
