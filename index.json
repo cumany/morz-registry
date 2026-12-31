@@ -1,8 +1,93 @@
 {
   "schemaVersion": 1,
   "name": "Morz 社区索引（自动生成）",
-  "updatedAt": 1798625830509,
+  "updatedAt": 1798711787754,
   "plugins": [
+    {
+      "id": "morz.zh-segmenter",
+      "name": "Chinese segmentation",
+      "description": "More accurate Chinese word boundaries for Ctrl+B, Ctrl+Arrow and double-click word selection, powered by a bundled segmentit dictionary.",
+      "nameI18n": {
+        "zh": "中文分词"
+      },
+      "descriptionI18n": {
+        "zh": "为 Ctrl+B、Ctrl+方向键和双击选词提供更准确的中文分词（内置 segmentit 词典，不增加主包体积）。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-zh-segmenter",
+      "version": "1.0.1",
+      "minAppVersion": "0.3.18",
+      "permissions": [
+        "editor:word-segmenter",
+        "settings"
+      ],
+      "sha256": {
+        "main.js": "1ac25a2550445235fdd517a1c49ea35935128a1e3b9f2644c3785aac644c7bb6"
+      },
+      "stars": 0,
+      "downloads": 5,
+      "pushedAt": "2026-12-31T02:52:52Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "权限声明（editor:word-segmenter, settings）与代码行为严格一致",
+          "无网络请求、动态代码执行或破坏性文件写入",
+          "使用 requestIdleCallback 和 setTimeout 合理分割加载词典，避免阻塞主线程",
+          "代码结构清晰，无混淆或隐藏指令"
+        ],
+        "summary": "权限与行为匹配，无安全威胁，代码质量良好。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-31T10:08:31.051Z",
+        "inputHash": "b52e289f4b20ded795e49283dd9c509ec5b0739d42666032cd3df00540215ee2"
+      },
+      "icon": "icon.svg",
+      "tag": "v1.0.1"
+    },
+    {
+      "id": "morz-gantt-pro",
+      "name": "Advanced Gantt",
+      "description": "Advanced Gantt charts with milestones, dependencies, progress, zoom and a dedicated view",
+      "nameI18n": {
+        "zh": "高级甘特图"
+      },
+      "descriptionI18n": {
+        "zh": "支持里程碑、依赖、进度、缩放与独立视图的高级甘特图"
+      },
+      "author": "WorkBuddy",
+      "repo": "asbg-bxzz/morz-gantt-pro",
+      "version": "0.1.0",
+      "minAppVersion": "0.3.15",
+      "permissions": [
+        "workspace",
+        "views",
+        "settings",
+        "editor:insert"
+      ],
+      "sha256": {
+        "main.js": "233de1702b51fbc08fc0d8a21bb8f6f155a6599b2a76a0ea8a1b6d4dcb6eb468"
+      },
+      "stars": 0,
+      "pushedAt": "2026-12-30T18:02:58Z",
+      "trust": "community",
+      "review": {
+        "status": "pass",
+        "risk": "low",
+        "reasons": [
+          "代码逻辑清晰，主要实现甘特图解析、SVG 渲染及编辑功能，无混淆代码。",
+          "权限声明（workspace, views, settings, editor:insert）与实际使用行为（读取文档、修改文档、注册视图/面板/命令、读写设置）保持一致。",
+          "未包含任何网络请求（fetch/XHR/WebSocket），数据均存储在本地文档或内存中。",
+          "使用标准 DOM API（document.createElementNS等）构建 SVG，未使用 innerHTML 注入不可信内容。"
+        ],
+        "summary": "代码质量高，权限匹配，无恶意或高风险行为。",
+        "model": "agnes-2.5-flash",
+        "at": "2026-12-31T10:08:51.342Z",
+        "inputHash": "d95d9c1cca6207b257ca6bd4754b33980cfeb9523528fcc6e95821de4e24538a"
+      },
+      "icon": "icon.svg",
+      "tag": "v0.1.0"
+    },
     {
       "id": "morz-banners",
       "name": "Banners",
@@ -303,7 +388,7 @@
         "main.js": "47fdec6ae13fe0e01b88626c0c2297ba033b56a6674773f2a7026c0bd72781d8"
       },
       "stars": 2,
-      "downloads": 5,
+      "downloads": 9,
       "pushedAt": "2026-12-26T04:21:21Z",
       "trust": "community",
       "review": {
@@ -842,49 +927,6 @@
       "icon": "icon.svg",
       "tag": "v1.0.2",
       "main": "main.js"
-    },
-    {
-      "id": "morz.zh-segmenter",
-      "name": "Chinese segmentation",
-      "description": "More accurate Chinese word boundaries for Ctrl+B, Ctrl+Arrow and double-click word selection, powered by a bundled segmentit dictionary.",
-      "nameI18n": {
-        "zh": "中文分词"
-      },
-      "descriptionI18n": {
-        "zh": "为 Ctrl+B、Ctrl+方向键和双击选词提供更准确的中文分词（内置 segmentit 词典，不增加主包体积）。"
-      },
-      "author": "Morz",
-      "repo": "cumany/morz-zh-segmenter",
-      "version": "1.0.0",
-      "minAppVersion": "0.3.18",
-      "permissions": [
-        "editor:word-segmenter",
-        "settings"
-      ],
-      "sha256": {
-        "main.js": "2bf0d2ed3444b6e2d8f61d402eeecbceece04aabe75cb34e4d9ef600ffeb9bdd"
-      },
-      "stars": 0,
-      "downloads": 8,
-      "pushedAt": "2026-12-15T13:35:35Z",
-      "trust": "community",
-      "review": {
-        "status": "pass",
-        "risk": "low",
-        "reasons": [
-          "代码无网络请求，无动态代码执行（eval/Function），无文件破坏操作",
-          "行为与 manifest 权限一致：仅使用 ctx.wordSegmenter 和 ctx.settings",
-          "内联词典数据虽大但为静态字符串，非混淆规避",
-          "插件功能明确：注册分词器提供中文词边界",
-          "生命周期清理逻辑规范"
-        ],
-        "summary": "安全的中文分词插件，无恶意行为，权限使用恰当",
-        "model": "agnes-2.5-flash",
-        "at": "2026-12-26T17:27:09.657Z",
-        "inputHash": "db4e39d695641a9c05650266cc26f7f7d46a88ca393bac1d66ab96bf0450653f"
-      },
-      "icon": "icon.svg",
-      "tag": "v1.0.0"
     },
     {
       "id": "morz.title-filename",
